@@ -10,7 +10,7 @@
     "preview": "node scripts/preview.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:db": "node --test scripts/test-db-workflows.mjs",
+    "test:db": "node --test scripts/test-db-workflows.mjs scripts/test-newsletter-db.mjs",
     "test:smoke": "node scripts/smoke.mjs",
     "test:production": "node scripts/test-production.mjs",
     "test:ui:inquiry": "node scripts/test-inquiry-ui.mjs",

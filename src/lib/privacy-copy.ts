@@ -1,3 +1,5 @@
+import { getAnalyticsPrivacy } from '../analytics/privacy';
+import { getNewsletterCopy } from '../newsletter/copy';
 export type PrivacyCopy = {
   linkLabel: string;
   opensInNewTab: string;
@@ -477,5 +479,7 @@ const notices: Record<string, PrivacyCopy> = {
 
 export function getPrivacyCopy(language: string): PrivacyCopy {
   const base = language.toLowerCase().replace('_', '-').split('-')[0];
-  return Object.hasOwn(notices, base) ? notices[base] : notices.en;
+  const notice = Object.hasOwn(notices, base) ? notices[base] : notices.en;
+  const newsletter = getNewsletterCopy(base);
+  return { ...notice, sections: [...notice.sections.slice(0, -1), getAnalyticsPrivacy(base), { heading: newsletter.privacyTitle, paragraphs: [newsletter.privacyText] }] };
 }

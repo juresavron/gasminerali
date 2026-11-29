@@ -7,6 +7,8 @@
  */
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import { readFile } from 'node:fs/promises'
+import { auditScreenshot } from './audit-screenshot.mjs'
 
 const base = process.env.ADMIN_TEST_BASE_URL || process.env.UI_BASE_URL || process.env.SMOKE_BASE_URL || 'http://localhost:3000'
 
@@ -23,7 +25,7 @@ function installMock() {
   }))
   const state = {
     session: sessionFor(config.initialUser === undefined ? 'admin-a' : config.initialUser),
-    rows, requests: [], aborted: 0, loginCalls: 0, logoutCalls: 0, instanceId: crypto.randomUUID(),
+    rows, newsletterRows: Array.from({length:3},(_,i)=>({id:'subscriber-'+i,email:'weekly'+i+'@example.invalid',site_id:i%2?'it':'si',language:i%2?'it':'sl',status:i===2?'unsubscribed':'active',consent_at:'2026-11-29T12:00:00Z',created_at:'2026-11-29T12:00:00Z',unsubscribed_at:i===2?'2026-11-29T13:00:00Z':null,unsubscribe_token:String(i).repeat(64)})), rpcs: [], requests: [], aborted: 0, loginCalls: 0, logoutCalls: 0, instanceId: crypto.randomUUID(),
     failInboxStatus: 0, failUpdate: false, missingUpdate: false,
     updateDelay: 0, loginDelay: 0, loginError: false, logoutDelay: 0, logoutError: false,
     inboxDelay: 0, roleError: false,
@@ -46,6 +48,8 @@ function installMock() {
     select() { return this }
     eq(key, value) { this.filters[key] = value; return this }
     order() { return this }
+    lte() { return this }
+    ilike(_key,value) { this.search=value; return this }
     range(start, end) { this.start = start; this.end = end; return this }
     or(value) { this.search = value; return this }
     update(value) { this.operation = 'update'; this.patch = value; return this }
@@ -60,7 +64,12 @@ function installMock() {
         if (state.roleError) return failure(500)
         return response(id?.startsWith('admin-') ? [{ role: 'admin' }] : [])
       }
-      if (this.table === 'sites') { await delay(0, this.signal); return response([{ id: 'si', name: 'Slovenija' }, { id: 'it', name: 'Italia' }]) }
+      if (this.table === 'sites') { await delay(0, this.signal); return response([{ id: 'si', name: 'Slovenija', domain:'slovenia.example.invalid' }, { id: 'it', name: 'Italia', domain:'italy.example.invalid' }]) }
+      if(this.table === 'pet_newsletter_subscribers') {
+        if(state.failNewsletterStatus) return failure(state.failNewsletterStatus,state.failNewsletterStatus===401?'PGRST301':'42501')
+        if(this.operation==='update') { const row=state.newsletterRows.find(r=>r.id===this.filters.id); if(!row)return failure(404);row.status=this.patch.status;row.unsubscribed_at=new Date().toISOString();return response({...row}) }
+        let selected=state.newsletterRows.filter(row=>Object.entries(this.filters).every(([key,value])=>row[key]===value));const needle=this.search?.replaceAll('%','').toLowerCase();if(needle)selected=selected.filter(row=>row.email.includes(needle));return response(selected.slice(this.start,this.end+1).map(row=>({...row})),selected.length)
+      }
       if (this.table !== 'pet_inquiries') return failure(400)
       if (this.operation === 'update') {
         await delay(state.updateDelay, this.signal)
@@ -83,6 +92,7 @@ function installMock() {
   }
   const client = {
     from: table => new Builder(table),
+    rpc(name,params) {state.rpcs.push({name,params});return {abortSignal:async signal=>{await delay(0,signal);if(state.failDashboard)return failure(state.failDashboard,state.failDashboard===401?'PGRST301':state.failDashboard===403?'42501':'TEST_ERROR');const days=params._days;return response({totals:{pageViews:96,inquiries:12,sellerOffers:7,buyerRequests:5,newSubscribers:8,activeSubscribers:24,unsubscribed:2,openInquiries:4},series:Array.from({length:days},(_,i)=>({day:new Date(Date.UTC(2026,10,29-days+1+i)).toISOString().slice(0,10),views:i%9,inquiries:i%3,signups:i%2})),pages:[{page:'/',views:60},{page:'/buy-pet',views:36}],sources:[{source:'search',views:70},{source:'direct',views:26}],devices:[{device:'mobile',views:71},{device:'desktop',views:25}],markets:[{site_id:'si',views:80},{site_id:'it',views:16}],latestViewAt:'2026-11-29T12:00:00Z'})}} },
     auth: {
       onAuthStateChange(callback) {
         callbacks.add(callback)
@@ -116,8 +126,10 @@ function installMock() {
 const moduleSource = configured => `(${installMock.toString()})();\nexport const isSupabaseConfigured = () => ${configured};\nexport const getSupabase = () => window.__adminMock.client;`
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-gpu'] })
 let checks = 0
+const scenarioFailures = []
 
 async function scenario(config, run) {
+  const scenarioNumber = checks + scenarioFailures.length + 1
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, hasTouch: Boolean(config.touch) })
   const errors = []
   const blocked = []
@@ -132,7 +144,7 @@ async function scenario(config, run) {
     await context.route('**/src/integrations/supabase/client.ts*', route => route.fulfill({ contentType: 'application/javascript', body: moduleSource(!config.unconfigured) }))
     const page = await context.newPage()
     page.on('pageerror', error => errors.push(error.message))
-    await page.goto(`${base}/admin`, { waitUntil: 'networkidle' })
+    await page.goto(`${base}/admin#${config.startView || 'inbox'}`, { waitUntil: 'networkidle' })
     await page.waitForFunction(() => window.__adminMock)
     const documentId = await page.evaluate(() => window.__adminMock.state.instanceId)
     try { await run(page) } catch (error) {
@@ -145,6 +157,9 @@ async function scenario(config, run) {
     assert.deepEqual(blocked, [], 'No hosted service requests')
     checks++
     console.log(`Admin isolated scenario ${checks} passed.`)
+  } catch (error) {
+    scenarioFailures.push(`Scenario ${scenarioNumber}: ${error.stack || error.message}`)
+    console.error(scenarioFailures.at(-1))
   } finally { await context.close() }
 }
 
@@ -320,7 +335,8 @@ try {
       await page.setViewportSize(viewport)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `No admin page overflow at ${viewport.width}x${viewport.height}`)
       for (const control of await page.locator('.admin-shell input,.admin-shell select').all()) {
-        assert.ok(await control.evaluate(el => Number.parseFloat(getComputedStyle(el).fontSize) >= 16), `Native control is readable at ${viewport.width}x${viewport.height}`)
+        const typography=await control.evaluate(el=>({font:getComputedStyle(el).fontSize,name:el.id||el.name||el.tagName}))
+        assert.ok(Number.parseFloat(typography.font)>=16, `Native control ${typography.name} (${typography.font}) is readable at ${viewport.width}x${viewport.height}`)
         assert.ok((await control.boundingBox()).height >= 48)
       }
       const table = page.locator('.admin-table-wrap')
@@ -352,9 +368,53 @@ try {
       assert.ok(await control.evaluate(el => Number.parseFloat(getComputedStyle(el).fontSize) >= 16), 'Touch controls stay readable even above phone breakpoints')
       assert.ok((await control.boundingBox()).height >= 48)
     }
-    for (const button of await page.locator('.admin-button,.admin-icon-button').all()) assert.ok((await button.boundingBox()).height >= 44)
+    for (const button of await page.locator('.admin-button:visible,.admin-icon-button:visible').all()) assert.ok((await button.boundingBox()).height >= 44)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
   })
 
+  await scenario({startView:'overview'},async page=>{
+    await page.getByRole('heading',{name:'Pregled poslovanja',exact:true}).waitFor()
+    for(const viewport of [{width:320,height:900},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]) {
+      await page.setViewportSize(viewport)
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Dashboard fits each viewport')
+      if(viewport.width===390||viewport.width===1440) await auditScreenshot(page,`admin-overview-${viewport.width===390?'mobile':'desktop'}`)
+    }
+    await page.setViewportSize({width:390,height:844})
+    await page.getByRole('button',{name:'Odpri meni portala',exact:true}).click()
+    await page.getByRole('dialog').waitFor()
+    await page.getByRole('dialog').getByRole('button',{name:'Analitika',exact:true}).click()
+    await page.getByRole('heading',{name:'Analitika spletnih strani',exact:true}).waitFor()
+    assert.equal(await page.getByRole('dialog').count(),0)
+    await page.getByLabel('Obdobje',{exact:true}).selectOption('7')
+    await page.waitForFunction(()=>window.__adminMock.state.rpcs.some(r=>r.params._days===7))
+    await page.getByLabel('Izberi trg',{exact:true}).selectOption('it')
+    await page.waitForFunction(()=>window.__adminMock.state.rpcs.some(r=>r.params._site_id==='it'&&r.params._days===7))
+    await page.getByText('Prikaži podatke',{exact:true}).click()
+    assert.equal(await page.locator('.dashboard-data tbody tr').count(),7)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+    await state(page,s=>{s.failDashboard=500})
+    await page.getByRole('button',{name:'Osveži analitiko',exact:true}).click()
+    await page.getByRole('heading',{name:'Podatkov trenutno ni mogoče naložiti.',exact:true}).waitFor()
+    assert.equal(await page.locator('.dashboard-kpi').count(),0,'Error must not become fabricated zero metrics')
+  })
+  await scenario({startView:'subscribers'},async page=>{
+    await page.getByRole('heading',{name:'Naročniki tedenske ponudbe',exact:true}).waitFor()
+    await page.getByRole('link',{name:'weekly0@example.invalid',exact:true}).waitFor()
+    await page.setViewportSize({width:390,height:844})
+    await auditScreenshot(page,'admin-subscribers-mobile')
+    for(const viewport of [{width:320,height:900},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]){await page.setViewportSize(viewport);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Subscriber list fits each viewport')}
+    await page.getByRole('button',{name:'Odjavi naročnika weekly0@example.invalid',exact:true}).click()
+    await page.getByRole('link',{name:'weekly0@example.invalid',exact:true}).waitFor({state:'detached'})
+    const downloadPromise=page.waitForEvent('download')
+    await page.getByRole('button',{name:'Izvozi aktivne',exact:true}).click()
+    const download=await downloadPromise;const csv=await readFile(await download.path(),'utf8')
+    assert.match(csv,/weekly1@example.invalid/);assert.doesNotMatch(csv,/weekly0@example.invalid|weekly2@example.invalid/);assert.match(csv,/https:\/\/italy.example.invalid\/unsubscribe#token=/)
+    await state(page,s=>{s.failNewsletterStatus=403})
+    await page.getByRole('button',{name:'Osveži naročnike',exact:true}).click()
+    await page.getByRole('heading',{name:'Dostopa ni mogoče potrditi.',exact:true}).waitFor()
+    assert.equal(await page.locator('.subscriber-table').count(),0,'Subscriber data disappears on access loss')
+  })
+
+  if(scenarioFailures.length) throw new AggregateError(scenarioFailures.map(message=>new Error(message)),`${scenarioFailures.length} admin scenarios failed; ${checks} passed.`)
   console.log(`${checks} admin UI scenarios passed with isolated local Supabase mocks, including the unconfigured UI branch. No hosted authentication, database writes or authorization claim.`)
 } finally { await browser.close() }

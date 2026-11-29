@@ -181,11 +181,17 @@ try {
   await page.locator('.main-nav').getByRole('link').nth(2).click();
   await page.waitForURL(/nakup-pet/);
   await page.goto(`${base}/admin`,{waitUntil:'networkidle'});
-  await page.getByRole('heading',{name:'Portal še ni povezan.'}).waitFor();
-  assert.equal(await page.locator('input[type="password"]').count(),0,'No fake admin login while unconfigured');
+  // A production build may contain its public Supabase configuration even
+  // while this runner disables the server's local intake bindings. Verify
+  // its actual entry state without submitting any hosted credentials.
+  const entry=page.getByRole('heading',{name:/^(Portal še ni povezan\.|Dobrodošli nazaj\.)$/});
+  await entry.waitFor();
+  const configuredEntry=(await entry.innerText())==='Dobrodošli nazaj.';
+  assert.equal(await page.locator('input[type="password"]').count(),configuredEntry?1:0,'The login fields match the actual browser configuration');
+  assert.equal(await page.locator('.workspace-sidebar').count(),0,'Private workspace is not visible before authentication');
   await page.setViewportSize({width:1440,height:1000});await page.goto(base,{waitUntil:'networkidle'});
   assert.equal(await page.locator('.material-panel').count(),3,'Two supply forms and purchase-only preforms are visible');
-  assert.equal(await page.locator('main > section').count(),3,'Homepage has three clear sections');
+  assert.equal(await page.evaluate(()=>document.querySelector('#contact').getBoundingClientRect().top<document.querySelector('.blog-preview').getBoundingClientRect().top),true,'Commercial journeys appear before the blog');
   assert.equal(await page.locator('.material-inquiry').count(),0,'Home material entries focus on discovery');
   assert.equal(await page.locator('a[href*="#process"]').count(),0,'No orphan process navigation');
   await page.locator('.material-card-link').nth(1).click();
