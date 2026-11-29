@@ -73,15 +73,20 @@ describe('production SEO for configured country domains', () => {
     expect(isIndexable(TENANTS.it, 'https://www.it.pet.example/')).toBe(true);
   });
 
-  it('limits every native sitemap to the current public pages and correct alternates', async () => {
-    const { MARKETS, PUBLIC_ROUTES, canonicalUrl, sitemapXml, robotsText } = await configured();
+  it('keeps native sitemaps as readable XML and preserves language alternates in page heads', async () => {
+    const { MARKETS, PUBLIC_ROUTES, canonicalUrl, sitemapXml, robotsText, buildSeo } = await configured();
     for (const market of MARKETS) {
       const xml = sitemapXml(market, `https://${market.domain}/sitemap.xml`);
       expect(xml.match(/<url>/g)).toHaveLength(PUBLIC_ROUTES.length);
       const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
       expect(new Set(locations).size).toBe(PUBLIC_ROUTES.length);
       expect(locations).toEqual(PUBLIC_ROUTES.map(path => canonicalUrl(market, path)));
-      expect(xml.match(/<xhtml:link /g)).toHaveLength(PUBLIC_ROUTES.length * 11);
+      expect(xml).not.toContain('xhtml');
+      expect(xml).toContain('\n  <url>\n    <loc>');
+      for (const path of PUBLIC_ROUTES) {
+        const seo = buildSeo({ market, path, title: 'PET', description: 'PET', url: canonicalUrl(market, path)! });
+        expect(seo.links.filter(link => link.rel === 'alternate')).toHaveLength(11);
+      }
       expect(xml).not.toContain('/admin');
       expect(xml).not.toContain('/api/');
       expect(locations).toContain(canonicalUrl(market, '/materials/pet-preforms'));
