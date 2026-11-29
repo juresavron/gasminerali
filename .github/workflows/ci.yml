@@ -1,0 +1,56 @@
+name: Verify Gas Minerali
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # This pipeline validates an unconfigured local fixture, never a hosted
+    # database or a deployable set of domains/credentials.
+    env:
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_PUBLISHABLE_KEY: ''
+      VITE_MARKET_DOMAINS: '{}'
+      MOBILE_TEST_ENGINES: chromium,webkit
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+      - name: Install Chromium and WebKit for browser checks
+        run: npx playwright install --with-deps chromium webkit
+      - name: Select the Playwright Chromium executable
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { appendFileSync } from 'node:fs';
+          appendFileSync(process.env.GITHUB_ENV, `CHROMIUM_PATH=${chromium.executablePath()}\n`);
+          JS
+      - name: Build, typecheck and dry-run the Cloudflare Worker
+        run: npm run cloudflare:check
+      - name: Unit and integration tests
+        run: npm test
+      - name: Database migrations and permissions
+        run: npm run test:db
+      - name: Built Worker and isolated browser regressions
+        run: npm run test:production

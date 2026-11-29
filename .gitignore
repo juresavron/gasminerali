@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.tanstack/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+data/
+test-results/
+*.log

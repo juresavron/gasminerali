@@ -1,0 +1,24 @@
+.credits-page { width: 100%; max-width: 930px; margin: 0 auto; padding: 32px 38px 52px; color: var(--ink, #152b3a); font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
+.credits-page:focus { outline: none; }
+.credits-page > * { min-width: 0; }
+.credits-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
+.credits-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; max-width: 100%; padding-block: 10px; font-size: 14px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; }
+.credits-back svg { flex: 0 0 auto; }
+.credits-brand { flex-shrink: 0; font-weight: 650; letter-spacing: -.04em; font-size: 18px; }
+.credits-intro { max-width: 760px; margin-bottom: 38px; }
+.credits-intro h1 { font-size: clamp(31px, 4.7vw, 52px); font-weight: 500; line-height: 1.14; letter-spacing: -.04em; margin: 0 0 25px; overflow-wrap: anywhere; }
+.credits-intro p + p { margin-top: 18px; }
+.credits-item { padding: 27px 0; border-top: 1px solid var(--line, #d3e0e8); }
+.credits-item h2 { margin: 0 0 14px; font-size: 22px; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.credits-item p { margin: 0; }
+.credits-item p + p { margin-top: 6px; }
+.credits-external { display: inline-block; max-width: 100%; min-height: 44px; padding-block: 8px; line-height: 1.75; vertical-align: middle; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.credits-footer { margin-top: 12px; border-top: 1px solid var(--line, #d3e0e8); padding-top: 14px; }
+@media (max-width: 600px) {
+  .credits-page { padding: 18px 21px 34px; line-height: 1.7; }
+  .credits-header { gap: 16px; margin-bottom: 30px; }
+  .credits-brand { display: none; }
+  .credits-intro { margin-bottom: 30px; }
+  .credits-item { padding: 25px 0; }
+  .credits-item h2 { font-size: 20px; }
+}
