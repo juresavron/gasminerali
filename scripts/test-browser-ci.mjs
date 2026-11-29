@@ -1,7 +1,7 @@
 // Install missing browser libraries inside this build's disposable workspace.
 // Never requests root access or modifies the build image's system directories.
 import { spawnSync } from 'node:child_process';
-import { mkdir, readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -25,8 +25,20 @@ run('npx', ['playwright', 'install', '--no-shell', 'chromium'], { stdio: 'inheri
 if (process.platform === 'linux') {
   const initial = run('ldd', [chromium.executablePath()]);
   if (/=>\s+not found/.test(initial)) {
+    const lists = path.join(directory, 'lists');
+    await mkdir(path.join(lists, 'partial'), { recursive: true });
+    await mkdir(path.join(archives, 'partial'), { recursive: true });
+    const aptConfig = path.join(directory, 'apt.conf');
+    await writeFile(aptConfig, [
+      `Dir::State::lists "${lists}";`, `Dir::Cache::archives "${archives}";`,
+      `Dir::Cache::pkgcache "${directory}/pkgcache.bin";`,
+      `Dir::Cache::srcpkgcache "${directory}/srcpkgcache.bin";`,
+      'Debug::NoLocking "true";',
+    ].join('\n'));
+    environment.APT_CONFIG = aptConfig;
+    run('apt-get', ['update']);
     // Use Playwright's public CLI rather than its version-specific internals.
-    // --dry-run prints the official package list without invoking su or apt.
+    // --dry-run only simulates installation with our private package indexes.
     const plan = run('npx', ['playwright', 'install-deps', '--dry-run', 'chromium']);
     const packages = [...new Set(plan.match(/\blib[a-z0-9][a-z0-9+.-]+\b/g) || [])];
     if (packages.length < 10) throw new Error(`Could not read Playwright dependency plan: ${plan}`);

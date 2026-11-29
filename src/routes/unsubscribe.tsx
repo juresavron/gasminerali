@@ -39,6 +39,6 @@ function UnsubscribePage() {
     <header className="privacy-page-header"><a className="privacy-back" href={home}><ArrowLeft size={17} aria-hidden="true" />{t.back}</a><span className="privacy-brand">Gas Minerali</span></header>
     <div className="privacy-intro"><h1>{t.unsubscribeTitle}</h1><p role={state === 'success' ? 'status' : undefined}>{state === 'success' ? t.unsubscribed : t.unsubscribeText}</p></div>
     {state !== 'success' && (ready && !isUnsubscribeToken(token) ? <p className="newsletter-error" role="alert">{t.invalidLink} {contact && <a href={`mailto:${contact}`}>{contact}</a>}</p>
-      : <form onSubmit={event => void unsubscribe(event)}><button className="button button-primary" type="submit" disabled={!ready || !isUnsubscribeToken(token) || state === 'pending'}>{state === 'pending' ? t.pending : t.unsubscribeButton}</button>{error && <p className="newsletter-error" role="alert">{error}</p>}</form>)}
+      : <form onSubmit={event => void unsubscribe(event)}><button className="button button-primary" type="submit" disabled={!ready || !isUnsubscribeToken(token) || state === 'pending'}>{state === 'pending' ? `${t.unsubscribeButton} …` : t.unsubscribeButton}</button>{error && <p className="newsletter-error" role="alert">{error}</p>}</form>)}
   </main>;
 }
