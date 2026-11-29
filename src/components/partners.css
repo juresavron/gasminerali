@@ -1,4 +1,4 @@
-.partners-section { padding-top: 72px; padding-bottom: 72px; }
+.partners-section { padding-top: 56px; padding-bottom: 56px; background: var(--blue-light); border-radius: 20px; }
 .partners-heading { margin-bottom: 40px; }
 .partners-heading h2 { margin: 0; max-width: 650px; color: var(--ink); font-size: 36px; font-weight: 600; line-height: 1.2; letter-spacing: -1.2px; }
 .partner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -7,7 +7,7 @@
 .partner-card + .partner-card { padding-left: 56px; border-left: 1px solid var(--line); }
 .partner-card > .eyebrow { margin-bottom: 14px; color: var(--blue-dark); }
 .partner-card h3 { margin: 0; max-width: 500px; color: var(--ink); font-size: 30px; font-weight: 600; line-height: 1.3; letter-spacing: -.8px; }
-.partner-card > p { margin: 16px 0 0; max-width: 48ch; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.partner-card > p { margin: 16px 0 0; max-width: 48ch; color: var(--muted); font-size: 16px; line-height: 1.75; }
 .partner-actions { display: flex; width: 100%; padding-top: 28px; margin-top: auto; }
 .partner-actions > .button { justify-content: center; max-width: 100%; min-height: 48px; padding: 14px 22px; font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center; white-space: normal; }
 .partner-actions > .button > svg { display: none; }
@@ -37,7 +37,7 @@
 }
 
 @media (max-width: 700px) {
-  .partners-section { padding-top: 40px; padding-bottom: 40px; border-block: 1px solid var(--line); background: var(--blue-light); }
+  .partners-section { padding-top: 40px; padding-bottom: 40px; border-block: 1px solid var(--line); border-radius: 0; }
   .partners-heading { margin-bottom: 32px; }
   .partners-heading h2 { font-size: 28px; line-height: 1.25; letter-spacing: -.8px; text-wrap: balance; }
   .partner-card > .eyebrow { margin-bottom: 12px; font-size: 14px; font-weight: 750; letter-spacing: .07em; }
