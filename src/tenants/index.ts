@@ -1,4 +1,5 @@
-import type { InternalRouteKey, Market } from "./types";
+import type { CoreRouteKey, InternalRouteKey, Market } from "./types";
+import { BLOG_ROUTES, blogRouteMap } from '../blog/routes';
 import { isDevelopmentHost, marketIds, normalizedHost, parseMarketDomains } from "./domain-config";
 export { isDevelopmentHost, parseMarketDomains } from "./domain-config";
 
@@ -49,7 +50,7 @@ export function resolveMarketFromUrl(url: URL): Market | null {
   return requested && marketIds.has(requested) ? TENANTS[requested] : resolved;
 }
 
-const localizedRoutes: Record<string, Record<InternalRouteKey, string>> = {
+const localizedRoutes: Record<string, Record<CoreRouteKey, string>> = {
   si: { "/": "/", "/sell-pet": "/prodaja-pet", "/buy-pet": "/nakup-pet", "/materials/pet-flakes": "/materiali/pet-kosmici", "/materials/preform-regrind": "/materiali/mlete-predoblike", "/materials/pet-preforms": "/materiali/pet-predoblike" },
   it: { "/": "/", "/sell-pet": "/vendere-pet", "/buy-pet": "/acquistare-pet", "/materials/pet-flakes": "/materiali/scaglie-pet", "/materials/preform-regrind": "/materiali/macinato-preforme", "/materials/pet-preforms": "/materiali/preforme-pet" },
   hu: { "/": "/", "/sell-pet": "/pet-eladas", "/buy-pet": "/pet-vasarlas", "/materials/pet-flakes": "/anyagok/pet-pehely", "/materials/preform-regrind": "/anyagok/eloforma-daralek", "/materials/pet-preforms": "/anyagok/pet-eloformak" },
@@ -62,10 +63,10 @@ const localizedRoutes: Record<string, Record<InternalRouteKey, string>> = {
   global: { "/": "/", "/sell-pet": "/sell-pet", "/buy-pet": "/buy-pet", "/materials/pet-flakes": "/materials/pet-flakes", "/materials/preform-regrind": "/materials/preform-regrind", "/materials/pet-preforms": "/materials/pet-preforms" },
 };
 
-export const PUBLIC_ROUTES: InternalRouteKey[] = ["/", "/sell-pet", "/buy-pet", "/materials/pet-flakes", "/materials/preform-regrind", "/materials/pet-preforms"];
+export const PUBLIC_ROUTES: InternalRouteKey[] = ["/", "/sell-pet", "/buy-pet", "/materials/pet-flakes", "/materials/preform-regrind", "/materials/pet-preforms", ...BLOG_ROUTES];
 
 function rewritePath(market: Market, path: string, reverse: boolean): string {
-  const entries = Object.entries(localizedRoutes[market.id] ?? localizedRoutes.global)
+  const entries = Object.entries({ ...(localizedRoutes[market.id] ?? localizedRoutes.global), ...blogRouteMap(market.language) })
     .filter(([internal]) => internal !== "/")
     .map(([internal, external]) => reverse ? [external, internal] : [internal, external])
     .sort((a, b) => b[0].length - a[0].length);

@@ -3,6 +3,9 @@ import { Brand } from './Brand';
 import type { PageContentProps } from './types';
 import type { Market } from '../tenants';
 import { getPrivacyCopy } from '../lib/privacy-copy';
+import { getBusinessProfile } from '../lib/business';
+import { getBlogCopy } from '../blog/copy';
+import { WhatsAppContact } from './WhatsAppContact';
 import './footer.css';
 
 const labels: Record<string, { credits: string; admin: string; navigation: string; top: string }> = {
@@ -24,18 +27,26 @@ type SiteFooterProps = Pick<PageContentProps, 'copy' | 'href'> & {
 export function SiteFooter({ copy: t, href, market }: SiteFooterProps) {
   const anchor = (id: string) => href('/') + '#' + id;
   const text = labels[market.language] ?? labels.en;
+  const business = getBusinessProfile();
 
-  return <footer className="site-footer section-wrap">
+  return <footer className="site-footer section-wrap" id="company">
     <div className="footer-top">
       <div className="footer-brand">
         <a className="footer-brand-link" href={href('/')} aria-label="Gas Minerali"><Brand /></a>
         <p>{t.footer}</p>
+        <address className="footer-company">
+          {business.legalName && <strong>{business.legalName}</strong>}
+          {business.address && <span>{business.address}</span>}
+          {business.privacyEmail && <a href={`mailto:${business.privacyEmail}`}>{business.privacyEmail}<ArrowUpRight size={14} aria-hidden="true" /></a>}
+          <WhatsAppContact />
+        </address>
       </div>
       <nav className="footer-links" aria-label={text.navigation}>
         <a href={anchor('materials')}>{t.nav.materials}</a>
         <a href={href('/sell-pet')}>{t.nav.sellers}</a>
         <a href={href('/buy-pet')}>{t.nav.buyers}</a>
-        <a href="#contact">{t.nav.contact}</a>
+        <a href={href('/blog')}>{getBlogCopy(market.language).nav}</a>
+        <a href="#company">{t.nav.contact}</a>
       </nav>
 
     </div>

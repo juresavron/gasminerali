@@ -51,12 +51,13 @@ export function isIndexable(market: Market, url?: URL | string): boolean {
     && (parsed.origin === `https://${market.domain}` || parsed.origin === `https://www.${market.domain}`);
 }
 
-export function buildSeo({ market, path = "/", title, description, url }: {
+export function buildSeo({ market, path = "/", title, description, url, type = 'website' }: {
   market: Market;
   path?: string;
   title: string;
   description: string;
   url?: URL | string;
+  type?: 'website' | 'article';
 }) {
   const internal = publicInternalPath(market, path);
   const indexable = Boolean(internal) && isIndexable(market, url);
@@ -68,7 +69,7 @@ export function buildSeo({ market, path = "/", title, description, url }: {
       { title },
       { name: "description", content: description },
       { name: "robots", content: indexable ? "index, follow" : "noindex, nofollow" },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: type },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:site_name", content: "Gas Minerali" },

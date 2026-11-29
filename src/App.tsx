@@ -9,10 +9,14 @@ import { SiteFooter } from './components/SiteFooter';
 import { HomePage, TradePage, MaterialPage } from './components/PublicPages';
 import type { MaterialValue, PageKind } from './components/types';
 import { getSystemCopy } from './lib/system-copy';
+import { ArticlePage, BlogPage, BlogPreview } from './blog/BlogPages';
+import { getArticle, articleSchema } from './blog/model';
+import { WhatsAppContact } from './components/WhatsAppContact';
+import { MaterialGuide } from './blog/BlogPages';
 
-type Props = { market: Market; page?: PageKind; materialSlug?: string; requestUrl: string };
+type Props = { market: Market; page?: PageKind; materialSlug?: string; articleId?: string; requestUrl: string };
 
-export default function App({ market, page = 'home', materialSlug, requestUrl }: Props) {
+export default function App({ market, page = 'home', materialSlug, articleId, requestUrl }: Props) {
   const copy = getCopy(market.language);
   const nonce = useRouter().options.ssr?.nonce;
   const preview = isDevelopmentHost(new URL(requestUrl).hostname);
@@ -25,17 +29,22 @@ export default function App({ market, page = 'home', materialSlug, requestUrl }:
   };
   const content = { copy, href, onInquiry };
   const schemas = [organizationSchema(market), websiteSchema(market)];
+  const article = articleId ? getArticle(market.language, articleId) : undefined;
+  const structuredData = article ? [...schemas, articleSchema(market, article)] : schemas;
 
   return <>
     <a href="#main" className="skip-link">{getSystemCopy(market.language).skip}</a>
     <SiteHeader market={market} page={page} copy={copy} href={href} overlayOpen={Boolean(inquiry)} />
     <main id="main" tabIndex={-1}>
-      {page === 'home' ? <HomePage {...content} />
-        : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} />
-        : <TradePage {...content} role={page} />}
+      {page === 'home' ? <HomePage {...content} blog={<BlogPreview {...content} market={market} />} />
+        : page === 'blog' ? <BlogPage {...content} market={market} />
+        : page === 'article' && article ? <ArticlePage {...content} market={market} article={article} />
+        : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} guide={<MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} />} />
+        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} /> : null}
     </main>
     <SiteFooter copy={copy} href={href} market={market} />
+    {!inquiry && <WhatsAppContact floating />}
     {inquiry && <InquiryForm role={inquiry.role} language={market.language} initialMaterial={inquiry.material} onClose={closeInquiry} privacyHref={href('/privacy')} />}
-    <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemas) }} />
+    <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
   </>;
 }

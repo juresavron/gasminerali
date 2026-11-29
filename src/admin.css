@@ -1,5 +1,6 @@
 .admin-shell{--admin-ink:var(--ink,#152b3a);--admin-muted:var(--muted,#536774);--admin-line:var(--line,#d3e0e8);--admin-accent:var(--blue,#0077ad);--admin-accent-dark:var(--blue-dark,#005782);--admin-soft:var(--blue-light,#e7f3fa);min-height:100svh;min-height:100dvh;background:var(--paper,#f6f9fb);color:var(--admin-ink);font-family:'Manrope Variable',Arial,sans-serif;font-size:14px;line-height:1.5}
 .admin-shell *{box-sizing:border-box}
+.admin-shell .admin-login-form label { font-size: 13px; }
 .admin-shell button,.admin-shell input,.admin-shell select{font:inherit}
 .admin-shell button,.admin-shell a,.admin-shell input,.admin-shell select{outline-offset:4px}
 .admin-shell button{cursor:pointer}
@@ -319,4 +320,24 @@
   .admin-filter-search, .admin-filter-field:last-child { grid-column: auto; }
   .admin-login-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
   .admin-login-form > .admin-button { grid-column: 1 / -1; }
+}
+
+/* Comfortable desktop reading without changing touch control sizing. */
+@media (min-width: 961px) {
+  .admin-shell .admin-button, .admin-shell .admin-back, .admin-shell .admin-topbar-right,
+  .admin-shell .admin-pagination, .admin-shell .admin-detail-footer label,
+  .admin-shell .admin-detail-footer select, .admin-shell .admin-search input,
+  .admin-shell .admin-filters select, .admin-shell .admin-setup-note,
+  .admin-shell .admin-error, .admin-shell .admin-network-note small { font-size: 13px; }
+  .admin-shell .admin-filter-label, .admin-shell .admin-filter-field > label,
+  .admin-shell .admin-table th, .admin-shell .admin-table small,
+  .admin-shell .admin-detail-grid dt, .admin-shell .admin-status,
+  .admin-shell .admin-notes h3 { font-size: 12px; }
+  .admin-shell .admin-table, .admin-shell .admin-detail-grid dd,
+  .admin-shell .admin-notes p, .admin-shell .admin-page-heading .admin-muted,
+  .admin-shell .admin-empty .admin-muted { font-size: 14px; }
+  .admin-shell .admin-reference, .admin-shell .admin-brand small,
+  .admin-shell .admin-sidebar-caption { font-size: 11px; }
+  .admin-shell .admin-inbox-heading > span { font-size: 13px; }
+  .admin-shell .admin-detail-footer > span { font-size: 12px; }
 }

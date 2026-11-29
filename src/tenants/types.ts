@@ -8,10 +8,12 @@ export type Market = {
   flag: string;
 };
 
-export type InternalRouteKey =
+export type CoreRouteKey =
   | "/"
   | "/sell-pet"
   | "/buy-pet"
   | "/materials/pet-flakes"
   | "/materials/preform-regrind"
   | "/materials/pet-preforms";
+
+export type InternalRouteKey = CoreRouteKey | import('../blog/routes').BlogRouteKey;

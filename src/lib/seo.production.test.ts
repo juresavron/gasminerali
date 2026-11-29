@@ -19,7 +19,7 @@ async function configured() {
 }
 
 describe('production SEO for configured country domains', () => {
-  it('emits native self-canonicals and reciprocal hreflang for all 60 public pages', async () => {
+  it('emits native self-canonicals and reciprocal hreflang for all configured public pages', async () => {
     const { MARKETS, PUBLIC_ROUTES, localizedPath, canonicalUrl, buildSeo } = await configured();
     for (const market of MARKETS) {
       for (const route of PUBLIC_ROUTES) {
@@ -73,15 +73,15 @@ describe('production SEO for configured country domains', () => {
     expect(isIndexable(TENANTS.it, 'https://www.it.pet.example/')).toBe(true);
   });
 
-  it('limits every native sitemap to the six current pages and correct alternates', async () => {
+  it('limits every native sitemap to the current public pages and correct alternates', async () => {
     const { MARKETS, PUBLIC_ROUTES, canonicalUrl, sitemapXml, robotsText } = await configured();
     for (const market of MARKETS) {
       const xml = sitemapXml(market, `https://${market.domain}/sitemap.xml`);
-      expect(xml.match(/<url>/g)).toHaveLength(6);
+      expect(xml.match(/<url>/g)).toHaveLength(PUBLIC_ROUTES.length);
       const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-      expect(new Set(locations).size).toBe(6);
+      expect(new Set(locations).size).toBe(PUBLIC_ROUTES.length);
       expect(locations).toEqual(PUBLIC_ROUTES.map(path => canonicalUrl(market, path)));
-      expect(xml.match(/<xhtml:link /g)).toHaveLength(66);
+      expect(xml.match(/<xhtml:link /g)).toHaveLength(PUBLIC_ROUTES.length * 11);
       expect(xml).not.toContain('/admin');
       expect(xml).not.toContain('/api/');
       expect(locations).toContain(canonicalUrl(market, '/materials/pet-preforms'));
@@ -100,7 +100,7 @@ describe('production SEO for configured country domains', () => {
 
   it('publishes three procurement forms while offering only flakes and regrind for sale', async () => {
     const { MARKETS, PUBLIC_ROUTES, getCopy, organizationSchema, websiteSchema } = await configured();
-    expect(PUBLIC_ROUTES).toEqual(['/', '/sell-pet', '/buy-pet', '/materials/pet-flakes', '/materials/preform-regrind', '/materials/pet-preforms']);
+    expect(PUBLIC_ROUTES).toEqual(['/', '/sell-pet', '/buy-pet', '/materials/pet-flakes', '/materials/preform-regrind', '/materials/pet-preforms', '/blog', '/blog/pet-flakes-quality', '/blog/preform-regrind', '/blog/selling-pet-preforms']);
     for (const market of MARKETS) {
       const copy = getCopy(market.language);
       expect(copy.materials.map(material => material.slug)).toEqual(['pet-flakes', 'preform-regrind', 'pet-preforms']);

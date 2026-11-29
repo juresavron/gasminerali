@@ -83,7 +83,7 @@ describe("market SEO", () => {
     expect(seo.links).toContainEqual({ rel: "alternate", hrefLang: "x-default", href: "https://global.example/buy-pet" });
     expect(seo.meta).toContainEqual({ name: "robots", content: "index, follow" });
     expect(canonicalUrl(TENANTS.it, "//untrusted.example/path")).toBeNull();
-    expect(sitemapXml(TENANTS.it, "https://italy.example/sitemap.xml").match(/<url>/g)).toHaveLength(6);
+    expect(sitemapXml(TENANTS.it, "https://italy.example/sitemap.xml").match(/<url>/g)).toHaveLength(10);
     expect(sitemapXml(TENANTS.it, "https://italy.example/sitemap.xml")).toContain("/materiali/preforme-pet");
     expect(robotsText(TENANTS.it, "https://italy.example/robots.txt")).toContain("Sitemap: https://italy.example/sitemap.xml");
     expect(buildSeo({ market: TENANTS.it, title: "PET", description: "PET", url: "http://localhost/" }).links).toEqual([]);
