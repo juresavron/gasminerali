@@ -24,7 +24,7 @@
 .footer-contact .whatsapp-number { color: #c6d9e6; }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid #416078; color: #c6d9e6; font-size: 13px; line-height: 1.8; }
 .footer-utility { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 8px 22px; }
-.footer-utility > a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-block: 9px; }
+.footer-utility > a { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding-block: 9px; }
 .footer-utility > a > svg { flex-shrink: 0; }
 .footer-utility > .footer-back { display: inline-grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 1px solid #6a879b; border-radius: 50%; color: #f5fbff; }
 .footer-utility > .footer-back:hover { background: #26516d; border-color: #c8ebff; }

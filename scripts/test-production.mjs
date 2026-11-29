@@ -206,6 +206,15 @@ async function checkWorkerBoundary(base) {
   console.log('Built Worker status, CSP/security headers and health-after-413 probes passed.');
 }
 
+const suiteFailures = [];
+async function runSuite(script, environment, timeout, services) {
+  try { await runScript(script, environment, timeout, services); }
+  catch (error) {
+    if (abort.signal.aborted || services.some(service => service.result)) throw error;
+    suiteFailures.push(error.message);
+    console.error(`Browser suite failed; continuing independent checks: ${error.message}`);
+  }
+}
 let runDirectory;
 try {
   const workerPort = integerSetting('PRODUCTION_TEST_PORT', 3001, 1, 65_535);
@@ -261,10 +270,10 @@ try {
   await waitReady(worker, workerBase, startupTimeout);
   console.log(`Owned built Worker ready at ${workerBase}. Diagnostic logs: ${runDirectory}`);
   await checkWorkerBoundary(workerBase);
-  await runScript('scripts/smoke.mjs', { ...environment, SMOKE_BASE_URL: workerBase, REQUIRE_STRICT_CSP: 'true' }, scriptTimeout, [worker]);
-  await runScript('scripts/test-inquiry-ui.mjs', { ...environment, UI_BASE_URL: workerBase, SMOKE_BASE_URL: workerBase }, scriptTimeout, [worker]);
-  await runScript('scripts/test-newsletter-ui.mjs', { ...environment, UI_BASE_URL: workerBase }, scriptTimeout, [worker]);
-  await runScript('scripts/test-mobile-ui.mjs', { ...environment, MOBILE_TEST_BASE_URL: workerBase }, mobileTimeout, [worker]);
+  await runSuite('scripts/smoke.mjs', { ...environment, SMOKE_BASE_URL: workerBase, REQUIRE_STRICT_CSP: 'true' }, scriptTimeout, [worker]);
+  await runSuite('scripts/test-inquiry-ui.mjs', { ...environment, UI_BASE_URL: workerBase, SMOKE_BASE_URL: workerBase }, scriptTimeout, [worker]);
+  await runSuite('scripts/test-newsletter-ui.mjs', { ...environment, UI_BASE_URL: workerBase }, scriptTimeout, [worker]);
+  await runSuite('scripts/test-mobile-ui.mjs', { ...environment, MOBILE_TEST_BASE_URL: workerBase }, mobileTimeout, [worker]);
 
   // Admin's approved module replacement is a Vite DEV fixture. It must never
   // become a debug seam in a deployed client bundle or count as hosted Auth.
@@ -274,7 +283,8 @@ try {
     { ...environment, NODE_ENV: 'development' }, path.join(runDirectory, 'admin-vite.log'));
   await waitReady(admin, adminBase, startupTimeout);
   console.log(`Admin module-mock scenarios use owned DEV fixture ${adminBase}; not the production bundle.`);
-  await runScript('scripts/test-admin-ui.mjs', { ...environment, ADMIN_TEST_BASE_URL: adminBase, UI_BASE_URL: adminBase, SMOKE_BASE_URL: adminBase }, scriptTimeout, [worker, admin]);
+  await runSuite('scripts/test-admin-ui.mjs', { ...environment, ADMIN_TEST_BASE_URL: adminBase, UI_BASE_URL: adminBase, SMOKE_BASE_URL: adminBase }, scriptTimeout, [worker, admin]);
+  if (suiteFailures.length) throw new Error(`${suiteFailures.length} browser suites failed:\n${suiteFailures.join('\n')}`);
   console.log('Built Worker smoke, inquiry and touch-browser UI passed. Isolated DEV admin mocks passed. Hosted persistence and release readiness are separate checks.');
 } catch (error) {
   console.error(error.message);
