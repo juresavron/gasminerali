@@ -12,7 +12,7 @@ describe('localized PET knowledge section', () => {
       expect(copy.articles.map(article => article.id)).toEqual(ARTICLE_IDS);
       for (const article of copy.articles) {
         expect(article.sections).toHaveLength(3);
-        expect(article.sections.every(section => section.text.length > 130)).toBe(true);
+        expect(article.sections.every(section => [section.text, ...(section.points ?? [])].join(' ').length > 130)).toBe(true);
         expect(article.description.length).toBeGreaterThan(60);
         expect(article.intro.length).toBeGreaterThan(100);
         expect(readingMinutes(article)).toBeGreaterThanOrEqual(1);

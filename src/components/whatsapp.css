@@ -6,5 +6,3 @@
 .whatsapp-floating:hover { background: var(--blue-light); border-color: var(--blue); }
 .whatsapp-floating:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 @media (max-width: 700px) { .whatsapp-floating { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); min-height: 52px; padding: 12px 16px; font-size: 13px; } }
-/* Give the final links room to scroll clear of the persistent contact action. */
-.site-footer { padding-bottom: max(88px, calc(70px + env(safe-area-inset-bottom))); }

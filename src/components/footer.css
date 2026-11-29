@@ -56,3 +56,6 @@
 @media (max-width: 380px) {
   .footer-links, .footer-utility { column-gap: 16px; }
 }
+
+/* Keep the last links clear of the persistent WhatsApp action. */
+.site-footer { padding-bottom: max(88px, calc(70px + env(safe-area-inset-bottom))); }
