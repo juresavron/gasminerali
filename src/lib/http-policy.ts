@@ -61,7 +61,7 @@ function decodedPath(path: string): string | null {
 export function rejectUnusedMethod(url: URL, method: string): Response | null {
   const decoded = decodedPath(url.pathname)
   if (decoded === null) return policyError('not_found', 404)
-  if (url.pathname === '/api/inquiries') {
+  if (['/api/inquiries', '/api/newsletter/subscribe', '/api/newsletter/unsubscribe', '/api/analytics'].includes(url.pathname)) {
     return method === 'POST' ? null : policyError('method_not_allowed', 405, { Allow: 'POST' })
   }
   // Do not let decoded aliases, trailing slashes or unknown APIs reach Start.
@@ -82,7 +82,7 @@ export function canonicalBrochureUrl(url: URL, market: Market, method: string): 
   try { pathname = decodeURI(url.pathname) } catch { return null }
   const clean = pathname.replace(/\/+$/, '') || '/'
   const internal = internalPath(market, clean)
-  const auxiliary = ['/admin', '/privacy', '/photo-credits', '/robots.txt', '/sitemap.xml'].includes(clean)
+  const auxiliary = ['/admin', '/privacy', '/photo-credits', '/unsubscribe', '/robots.txt', '/sitemap.xml'].includes(clean)
   if (!auxiliary && !PUBLIC_ROUTES.includes(internal as typeof PUBLIC_ROUTES[number])) return null
   const target = new URL(url)
   target.protocol = 'https:'
@@ -97,7 +97,7 @@ function privateOrUtilityPath(path: string): boolean {
   const decoded = decodedPath(path) ?? path
   return decoded === '/admin' || decoded.startsWith('/admin/')
     || decoded === '/api' || decoded.startsWith('/api/')
-    || decoded === '/privacy' || decoded === '/photo-credits'
+    || decoded === '/privacy' || decoded === '/photo-credits' || decoded === '/unsubscribe'
 }
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, character => ({
@@ -128,7 +128,7 @@ export function withHttpPolicy(response: Response, context: HttpPolicyContext): 
   const productionHost = isConfiguredProductionHost(url, market)
   const headers = new Headers(response.headers)
   headers.set('x-content-type-options', 'nosniff')
-  headers.set('referrer-policy', 'strict-origin-when-cross-origin')
+  headers.set('referrer-policy', url.pathname === '/unsubscribe' ? 'no-referrer' : 'strict-origin-when-cross-origin')
   headers.set('x-frame-options', 'SAMEORIGIN')
   headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()')
   headers.set('content-security-policy', development

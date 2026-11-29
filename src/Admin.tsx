@@ -4,6 +4,7 @@ import type { Session } from '@supabase/supabase-js'
 import { ArrowLeft, ArrowUpRight, Building2, Check, ChevronLeft, ChevronRight, Inbox, LoaderCircle, LockKeyhole, LogOut, RefreshCw, Search, ShieldCheck, X } from 'lucide-react'
 import { getSupabase, isSupabaseConfigured } from './integrations/supabase/client'
 import { GasMark } from './components/Brand'
+import { AdminWorkspace } from './admin/AdminWorkspace'
 import './admin.css'
 
 type Inquiry = {
@@ -246,7 +247,7 @@ function AdminGate() {
 
   const allowed = session && access?.userId === session.user.id && access.token === session.access_token && roleState === 'allowed'
   if (checking || roleState === 'checking') return <main className="admin-shell admin-auth-shell"><div className="admin-loading" role="status"><LoaderCircle className="admin-spin" aria-hidden="true" /> Preverjanje dostopa …</div></main>
-  if (allowed) return <AdminInbox key={session.user.id} userId={session.user.id} email={session.user.email ?? ''} onLogout={logout} logoutPending={pending} authError={authError} onAccessLost={loseAccess} />
+  if (allowed) return <AdminWorkspace key={session.user.id} userId={session.user.id} email={session.user.email ?? ''} onLogout={logout} logoutPending={pending} authError={authError} onAccessLost={loseAccess} renderInbox={site => <AdminInbox key={session.user.id + ':' + site} userId={session.user.id} forcedSite={site} onAccessLost={loseAccess} />} />
   return <main className="admin-shell admin-auth-shell"><div className="admin-auth-card">
     <AdminBrand />
     <div className="admin-auth-icon" aria-hidden="true"><LockKeyhole size={23} /></div>
@@ -263,13 +264,13 @@ function AdminGate() {
   </div></main>
 }
 
-function AdminInbox({ userId, email, onLogout, logoutPending, authError, onAccessLost }: {
-  userId: string; email: string; onLogout: () => Promise<void>; logoutPending: boolean; authError: string
+function AdminInbox({ userId, forcedSite, onAccessLost }: {
+  userId: string; forcedSite: string;
   onAccessLost: (reason: AccessFailure) => void
 }) {
   const queryClient = useQueryClient()
   const client = getSupabase()
-  const [filters, setFilters] = useState<Filters>({ site: 'all', role: 'all', status: 'all', search: '', page: 0 })
+  const [filters, setFilters] = useState<Filters>({ site: forcedSite, role: 'all', status: 'all', search: '', page: 0 })
   const { site, role, status, search, page } = filters
   const [selected, setSelected] = useState<Inquiry | null>(null)
   const selectedRef = useRef<Inquiry | null>(null)
@@ -404,18 +405,13 @@ function AdminInbox({ userId, email, onLogout, logoutPending, authError, onAcces
   const pageCount = Math.max(1, Math.ceil((inbox.data?.count ?? 0) / pageSize))
   if (accessError) return <main className="admin-shell admin-auth-shell"><div className="admin-loading" role="status">Preverjanje dostopa …</div></main>
 
-  return <div className="admin-shell">
-    <header className="admin-topbar"><AdminBrand /><div className="admin-topbar-right"><span>{email}</span><button type="button" className="admin-icon-button" onClick={onLogout} disabled={logoutPending} aria-label="Odjava"><LogOut size={19} aria-hidden="true" /></button></div></header>
-    <div className="admin-workspace">
-      <aside className="admin-sidebar"><span className="admin-sidebar-caption">DELOVNI PROSTOR</span><div className="admin-sidebar-active"><Inbox size={19} aria-hidden="true" /> Prejeto</div><div className="admin-network-note">Ena ekipa. Vsi trgi.<small>Ponudbe in povpraševanja na enem mestu.</small></div><a href="/" className="admin-back"><ArrowLeft size={15} aria-hidden="true" /> Spletna stran</a></aside>
-      <main className="admin-main">
-        {authError && <p className="admin-error" role="alert">{authError}</p>}
+  return <main className="admin-main">
         <div className="admin-page-heading"><div><p className="admin-eyebrow">GAS MINERALI / PREJETO</p><h1>Prejete ponudbe in povpraševanja</h1><p className="admin-muted">Ponudbe prodajalcev in potrebe kupcev z vseh lokalnih strani.</p></div><button type="button" className="admin-button" onClick={() => { void inbox.refetch(); void sitesQuery.refetch() }} disabled={inbox.isFetching} aria-label="Osveži seznam povpraševanj"><RefreshCw size={16} className={inbox.isFetching ? 'admin-spin' : ''} aria-hidden="true" /> Osveži</button></div>
         <section className="admin-inbox-card" aria-label="Ponudbe in povpraševanja" aria-busy={inbox.isFetching}>
           <div className="admin-inbox-heading"><h2><Inbox size={20} aria-hidden="true" /> Prejeto</h2><span aria-live="polite" aria-atomic="true">{inbox.isError ? '—' : inbox.data?.count ?? '—'} rezultatov</span></div>
           <div className="admin-filters">
             <div className="admin-filter-field admin-filter-search"><span className="admin-filter-label">Iskanje</span><label className="admin-search"><Search size={17} aria-hidden="true" /><input type="search" aria-label="Iskanje po podjetju, kontaktu ali e-naslovu" placeholder="Podjetje, kontakt ali e-naslov …" maxLength={100} value={search} onChange={event => changeFilter('search', event.target.value)} /></label></div>
-            <div className="admin-filter-field"><label htmlFor="admin-site">Trg</label><select id="admin-site" value={site} onChange={event => changeFilter('site', event.target.value)}><option value="all">Vsi trgi</option>{sitesQuery.data?.map(entry => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></div>
+
             <div className="admin-filter-field"><label htmlFor="admin-role">Vrsta partnerja</label><select id="admin-role" value={role} onChange={event => changeFilter('role', event.target.value)}><option value="all">Vsi partnerji</option><option value="sell">Prodajalci</option><option value="buy">Kupci</option></select></div>
             <div className="admin-filter-field"><label htmlFor="admin-status">Status</label><select id="admin-status" value={status} onChange={event => changeFilter('status', event.target.value)}><option value="all">Vsi statusi</option>{Object.entries(statusLabels).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></div>
           </div>
@@ -430,7 +426,5 @@ function AdminInbox({ userId, email, onLogout, logoutPending, authError, onAcces
           {updateError && <p className="admin-error" role="alert">{updateError}</p>}
           <small className="admin-reference">Referenca: {selected.id}</small>
         </section>}
-      </main>
-    </div>
-  </div>
+  </main>
 }

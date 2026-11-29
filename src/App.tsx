@@ -13,6 +13,8 @@ import { ArticlePage, BlogPage, BlogPreview } from './blog/BlogPages';
 import { getArticle, articleSchema } from './blog/model';
 import { WhatsAppContact } from './components/WhatsAppContact';
 import { MaterialGuide } from './blog/BlogPages';
+import { NewsletterSignup } from './newsletter/NewsletterSignup';
+import { TrafficTracker } from './analytics/TrafficTracker';
 
 type Props = { market: Market; page?: PageKind; materialSlug?: string; articleId?: string; requestUrl: string };
 
@@ -34,6 +36,7 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
 
   return <>
     <a href="#main" className="skip-link">{getSystemCopy(market.language).skip}</a>
+    <TrafficTracker market={market} requestUrl={requestUrl} />
     <SiteHeader market={market} page={page} copy={copy} href={href} overlayOpen={Boolean(inquiry)} />
     <main id="main" tabIndex={-1}>
       {page === 'home' ? <HomePage {...content} blog={<BlogPreview {...content} market={market} />} />
@@ -42,6 +45,7 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
         : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} guide={<MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} />} />
         : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} /> : null}
     </main>
+    <NewsletterSignup market={market} privacyHref={href('/privacy')} />
     <SiteFooter copy={copy} href={href} market={market} />
     {!inquiry && <WhatsAppContact floating />}
     {inquiry && <InquiryForm role={inquiry.role} language={market.language} initialMaterial={inquiry.material} onClose={closeInquiry} privacyHref={href('/privacy')} />}

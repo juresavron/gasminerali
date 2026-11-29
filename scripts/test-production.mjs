@@ -263,6 +263,7 @@ try {
   await checkWorkerBoundary(workerBase);
   await runScript('scripts/smoke.mjs', { ...environment, SMOKE_BASE_URL: workerBase, REQUIRE_STRICT_CSP: 'true' }, scriptTimeout, [worker]);
   await runScript('scripts/test-inquiry-ui.mjs', { ...environment, UI_BASE_URL: workerBase, SMOKE_BASE_URL: workerBase }, scriptTimeout, [worker]);
+  await runScript('scripts/test-newsletter-ui.mjs', { ...environment, UI_BASE_URL: workerBase }, scriptTimeout, [worker]);
   await runScript('scripts/test-mobile-ui.mjs', { ...environment, MOBILE_TEST_BASE_URL: workerBase }, mobileTimeout, [worker]);
 
   // Admin's approved module replacement is a Vite DEV fixture. It must never

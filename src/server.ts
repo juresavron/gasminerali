@@ -37,7 +37,7 @@ export default {
       const request = trustedRequest(incoming, body, nonce);
       const response = await startServerEntry.fetch(request);
       // Unexpected framework failures must never expose diagnostics to visitors.
-      if (response.status === 500 || (response.status > 500 && url.pathname !== '/api/inquiries')) {
+      if (response.status === 500 || (response.status > 500 && !url.pathname.startsWith('/api/'))) {
         return finish(safeFailureResponse(incoming, market));
       }
       return finish(response);
