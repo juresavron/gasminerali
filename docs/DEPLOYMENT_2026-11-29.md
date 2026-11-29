@@ -43,8 +43,14 @@ All nine `sites.domain` rows are configured and marked live. `global` has no dom
 
 Chrome's user profile automatically translated German pages to English during inspection (`translated-ltr`). Before that browser transformation the live HTML used `de-DE` and the German content. No application-language change was made in response to browser translation.
 
-## Remaining staff setup
+## Staff access setup — completed 29 November 2026
 
-No Supabase Auth users or admin grants have been created. The user has not yet selected the operator email(s). The currently signed-in browser account cannot access this new Supabase project, so invite-only signup configuration, approved Auth redirects, operator provisioning, and authenticated admin/status-change acceptance still require the appropriate project owner session. The public site and inquiry persistence are live; do not describe authenticated administrator acceptance as completed.
+The project owner signed into the correct dashboard and privately created the selected operator account with a confirmed email and password. Administrator access was granted to that specific Auth user; no automatic first-user or email-based bootstrap was added. Operator identifiers and credentials are not recorded in this public repository.
+
+Public signups are disabled; anonymous sign-ins and manual identity linking remain disabled. Email confirmation remains enabled. The Auth Site URL is `https://petplastika-si.eu/admin`, with nine exact owned-market `/admin` URLs in the redirect allowlist and no wildcard entries.
+
+Hosted checks under the operator's authenticated database identity confirmed the admin-role query, access to all nine markets and both deployment-test receipts, and a permitted inquiry-status update. The status-update test was rolled back and both labelled test records remain closed. The administrator grant was read back and confirmed persisted.
+
+The assistant did not enter, retrieve, or test the operator's password. A real interactive password sign-in remains for the operator at https://petplastika-si.eu/admin.
 
 Search Console verification/submission and confirmed Google indexing were not performed in this deployment.
