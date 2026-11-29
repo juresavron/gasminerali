@@ -52,7 +52,7 @@ export async function assertCloudflareRoutesSafe({ accountId, token, workerName,
       const body = await response.json();
       if (controller.signal.aborted) fail('timeout', 'Cloudflare route verification timed out.');
       if (!object(body) || body.success !== true || !Array.isArray(body.result)
-        || !Array.isArray(body.errors) || body.errors.length) fail('malformed_response', 'Cloudflare route verification received an invalid API response.');
+        || (body.errors !== null && (!Array.isArray(body.errors) || body.errors.length))) fail('malformed_response', 'Cloudflare route verification received an invalid API response.');
       return body;
     } catch (error) {
       if (error?.name === 'CloudflareRouteSafetyError') throw error;
