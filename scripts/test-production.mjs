@@ -217,6 +217,8 @@ async function runSuite(script, environment, timeout, services) {
 }
 let runDirectory;
 try {
+  const scope = process.env.PRODUCTION_TEST_SCOPE || 'all';
+  assert.ok(['all', 'admin'].includes(scope), 'PRODUCTION_TEST_SCOPE supports all or admin.');
   const workerPort = integerSetting('PRODUCTION_TEST_PORT', 3001, 1, 65_535);
   const adminPort = integerSetting('ADMIN_TEST_PORT', 3002, 1, 65_535);
   const startupTimeout = integerSetting('PRODUCTION_STARTUP_TIMEOUT_MS', 60_000, 1_000, 180_000);
@@ -270,10 +272,12 @@ try {
   await waitReady(worker, workerBase, startupTimeout);
   console.log(`Owned built Worker ready at ${workerBase}. Diagnostic logs: ${runDirectory}`);
   await checkWorkerBoundary(workerBase);
+  if (scope === 'all') {
   await runSuite('scripts/smoke.mjs', { ...environment, SMOKE_BASE_URL: workerBase, REQUIRE_STRICT_CSP: 'true' }, scriptTimeout, [worker]);
   await runSuite('scripts/test-inquiry-ui.mjs', { ...environment, UI_BASE_URL: workerBase, SMOKE_BASE_URL: workerBase }, scriptTimeout, [worker]);
   await runSuite('scripts/test-newsletter-ui.mjs', { ...environment, UI_BASE_URL: workerBase }, scriptTimeout, [worker]);
   await runSuite('scripts/test-mobile-ui.mjs', { ...environment, MOBILE_TEST_BASE_URL: workerBase }, mobileTimeout, [worker]);
+  } else console.log('Admin-only validation: public browser suites are not repeated in this run.');
 
   // Admin's approved module replacement is a Vite DEV fixture. It must never
   // become a debug seam in a deployed client bundle or count as hosted Auth.
@@ -285,7 +289,7 @@ try {
   console.log(`Admin module-mock scenarios use owned DEV fixture ${adminBase}; not the production bundle.`);
   await runSuite('scripts/test-admin-ui.mjs', { ...environment, ADMIN_TEST_BASE_URL: adminBase, UI_BASE_URL: adminBase, SMOKE_BASE_URL: adminBase }, scriptTimeout, [worker, admin]);
   if (suiteFailures.length) throw new Error(`${suiteFailures.length} browser suites failed:\n${suiteFailures.join('\n')}`);
-  console.log('Built Worker smoke, inquiry and touch-browser UI passed. Isolated DEV admin mocks passed. Hosted persistence and release readiness are separate checks.');
+  console.log(scope === 'all' ? 'Built Worker smoke, inquiry and touch-browser UI passed. Isolated DEV admin mocks passed. Hosted persistence and release readiness are separate checks.' : 'Built Worker boundary and isolated DEV admin mocks passed. Public browser suites were not repeated in this run.');
 } catch (error) {
   console.error(error.message);
   process.exitCode = interruptedExitCode ?? error.exitCode ?? 1;
