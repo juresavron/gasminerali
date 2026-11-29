@@ -205,3 +205,15 @@ test('45-second deadline aborts hung reads and returns a sanitized timeout', asy
     vi.useRealTimers();
   }
 });
+
+test('accepts the hosted custom-domain API success envelope with null errors', async () => {
+  await fixture({ response: async url => {
+    if (url.pathname.endsWith('/domains')) return Response.json({ ...envelope([ownDomain]), errors: null, messages: null });
+  } }).run();
+});
+
+test('successful HTTP responses with nonempty or malformed errors still block release', async () => {
+  for (const errors of [[{ code: 1000, message: 'reported API failure' }], {}, 'invalid']) {
+    await rejectsCode(fixture({ response: async () => Response.json({ ...envelope([]), errors }) }).run(), 'malformed_response');
+  }
+});
