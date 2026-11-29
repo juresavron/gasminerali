@@ -17,8 +17,8 @@ export function GasMark(props: SVGProps<SVGSVGElement>) {
 }
 
 /** Both public uses sit inside an explicitly named home link. */
-export function Brand() {
-  return <img className="gas-brand" src="/brand/gas-minerali-compact.svg" width="172" height="52" alt="" aria-hidden="true" />;
+export function Brand({ inverse = false }: { inverse?: boolean }) {
+  return <img className="gas-brand" src={inverse ? '/brand/gas-minerali-white.svg' : '/brand/gas-minerali-compact.svg'} width={inverse ? 356 : 172} height={inverse ? 72 : 52} alt="" aria-hidden="true" />;
 }
 
 export default Brand;

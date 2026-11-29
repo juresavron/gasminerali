@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowUpRight, Clock3, Check } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, Clock3, Check } from 'lucide-react';
+import { useState } from 'react';
 import type { Market } from '../tenants';
 import { MaterialPhoto } from '../components/MaterialPhoto';
 import { materialValue, type PageContentProps } from '../components/types';
@@ -16,13 +17,13 @@ export function MaterialGuide({ market, href, materialSlug }: BlogProps & { mate
   return <section className="material-guide section-wrap" aria-labelledby="material-guide-title"><div><span className="eyebrow">{text.eyebrow}</span><h2 id="material-guide-title">{article.title}</h2><p>{article.description}</p></div><a className="button button-outline" href={href(`/blog/${article.id}`)}>{text.read}<ArrowUpRight size={18} aria-hidden="true" /></a></section>;
 }
 
-function ArticleCards({ articles, market, copy, href }: BlogProps & { articles: Article[] }) {
+function ArticleCards({ articles, market, copy, href, compact = false }: BlogProps & { articles: Article[]; compact?: boolean }) {
   const text = getBlogCopy(market.language);
-  return <div className="blog-grid">
+  return <div className={'blog-grid' + (compact ? ' blog-grid-compact' : '')}>
     {articles.map(article => {
       const material = copy.materials.find(item => item.slug === article.material)!;
       return <article className="blog-card" key={article.id}>
-        <MaterialPhoto material={material} illustrationLabel={copy.design.illustrationLabel} />
+        {!compact && <MaterialPhoto material={material} illustrationLabel={copy.design.illustrationLabel} />}
         <div className="blog-card-meta"><span>{article.category}</span><span><Clock3 size={14} aria-hidden="true" />{readingMinutes(article)} {text.minute}</span></div>
         <h3><a href={href(`/blog/${article.id}`)}>{article.title}<ArrowUpRight size={20} aria-hidden="true" /></a></h3>
         <p>{article.description}</p>
@@ -39,7 +40,7 @@ export function BlogPreview(props: BlogProps) {
       <div><span className="eyebrow">{text.eyebrow}</span><h2 id="blog-preview-title">{text.title}</h2></div>
       <a className="button button-outline" href={props.href('/blog')}>{text.all}<ArrowUpRight size={18} aria-hidden="true" /></a>
     </div>
-    <ArticleCards {...props} articles={text.articles} />
+    <ArticleCards {...props} articles={text.articles} compact />
   </section>;
 }
 
@@ -64,6 +65,7 @@ export function BlogPage(props: BlogProps) {
 }
 
 export function ArticlePage({ article, ...props }: BlogProps & { article: Article }) {
+  const [contentsOpen, setContentsOpen] = useState(false);
   const { market, href, copy, onInquiry } = props;
   const text = getBlogCopy(market.language);
   const material = copy.materials.find(item => item.slug === article.material)!;
@@ -87,7 +89,11 @@ export function ArticlePage({ article, ...props }: BlogProps & { article: Articl
           {article.id === 'pet-flakes-quality' && <div className="blog-sources"><h2>{text.sources}</h2><a href="https://www.epbp.org/design-guidelines">{text.sourceNote}<ArrowUpRight size={16} aria-hidden="true" /></a></div>}
         </div>
         <aside className="blog-sidebar" aria-label={text.contents}>
-          <nav><h2>{text.contents}</h2><ol>{article.sections.map((section, index) => <li key={section.title}><a href={`#section-${index + 1}`}><span>0{index + 1}</span>{section.title}</a></li>)}</ol></nav>
+          <nav className={'blog-contents' + (contentsOpen ? ' contents-open' : '')}>
+            <h2>{text.contents}</h2>
+            <button className="blog-contents-toggle" type="button" aria-expanded={contentsOpen} aria-controls="article-contents" onClick={() => setContentsOpen(open => !open)}>{text.contents}<ChevronDown size={18} aria-hidden="true" /></button>
+            <ol id="article-contents">{article.sections.map((section, index) => <li key={section.title}><a href={`#section-${index + 1}`}><span>0{index + 1}</span>{section.title}</a></li>)}</ol>
+          </nav>
           <div className="blog-sidebar-material"><span className="eyebrow">{text.materialLink}</span><a href={href(`/materials/${article.material}`)}>{material.name}<ArrowUpRight size={18} aria-hidden="true" /></a>
             <button type="button" className="button button-primary" onClick={() => onInquiry('sell', materialValue(article.material))}>{copy.sellCta}<ArrowUpRight size={16} aria-hidden="true" /></button>
           </div>

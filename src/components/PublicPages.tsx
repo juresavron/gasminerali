@@ -9,8 +9,8 @@ export function HomePage({ blog, ...content }: PageContentProps & { blog?: React
   return <>
     <HomeHero {...content} />
     <MaterialCatalog {...content} />
-    {blog}
     <TradePartners {...content} />
+    {blog}
   </>;
 }
 
