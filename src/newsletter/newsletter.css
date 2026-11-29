@@ -11,7 +11,7 @@
 .newsletter-fields input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .newsletter-fields > .button { width: 100%; min-height: 54px; justify-content: space-between; gap: 16px; white-space: normal; text-align: left; }
 .newsletter-consent { display: flex; align-items: start; gap: 12px; margin-top: 20px; min-height: 44px; color: var(--muted); font-size: 14px; line-height: 1.7; cursor: pointer; }
-.newsletter-consent input { flex: none; appearance: auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); }
+.newsletter-consent input { flex: none; appearance: auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); font-size: 16px; }
 .newsletter-consent input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .newsletter-privacy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 2px; color: var(--blue-dark); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .newsletter-error { margin-top: 10px; color: #a52324; font-size: 15px; line-height: 1.6; }
