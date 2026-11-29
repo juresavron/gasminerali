@@ -39,7 +39,11 @@ if (process.platform === 'linux') {
     run('apt-get', ['update']);
     // Use Playwright's public CLI rather than its version-specific internals.
     // --dry-run only simulates installation with our private package indexes.
-    const plan = run('npx', ['playwright', 'install-deps', '--dry-run', 'chromium']);
+    const simulation = spawnSync('npx', ['playwright', 'install-deps', '--dry-run', 'chromium'], { env: environment, encoding: 'utf8' });
+    const plan = `${simulation.stdout || ''}\n${simulation.stderr || ''}`;
+    // Recent Playwright versions return 1 when the simulation finds missing
+    // packages; that diagnostic is the package plan we need, not an install.
+    if (simulation.error || (simulation.status !== 0 && !/Missing system dependencies \(\d+\):/.test(plan))) throw new Error(`Cannot simulate browser dependencies: ${plan}`);
     const packages = [...new Set(plan.match(/\blib[a-z0-9][a-z0-9+.-]+\b/g) || [])];
     if (packages.length < 10) throw new Error(`Could not read Playwright dependency plan: ${plan}`);
     console.log(`Installing workspace browser packages: ${packages.join(', ')}`);
