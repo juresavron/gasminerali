@@ -4,8 +4,8 @@ import type { Session } from '@supabase/supabase-js'
 import { ArrowLeft, ArrowUpRight, Building2, Check, ChevronLeft, ChevronRight, Inbox, LoaderCircle, LockKeyhole, LogOut, RefreshCw, Search, ShieldCheck, X } from 'lucide-react'
 import { getSupabase, isSupabaseConfigured } from './integrations/supabase/client'
 import { GasMark } from './components/Brand'
-import { AdminWorkspace } from './admin/AdminWorkspace'
 import './admin.css'
+import { AdminWorkspace } from './admin/AdminWorkspace'
 
 type Inquiry = {
   id: string; site_id: string; role: 'sell' | 'buy'; company: string

@@ -126,8 +126,10 @@ function installMock() {
 const moduleSource = configured => `(${installMock.toString()})();\nexport const isSupabaseConfigured = () => ${configured};\nexport const getSupabase = () => window.__adminMock.client;`
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-gpu'] })
 let checks = 0
+const scenarioFailures = []
 
 async function scenario(config, run) {
+  const scenarioNumber = checks + scenarioFailures.length + 1
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, hasTouch: Boolean(config.touch) })
   const errors = []
   const blocked = []
@@ -155,6 +157,9 @@ async function scenario(config, run) {
     assert.deepEqual(blocked, [], 'No hosted service requests')
     checks++
     console.log(`Admin isolated scenario ${checks} passed.`)
+  } catch (error) {
+    scenarioFailures.push(`Scenario ${scenarioNumber}: ${error.stack || error.message}`)
+    console.error(scenarioFailures.at(-1))
   } finally { await context.close() }
 }
 
@@ -330,7 +335,8 @@ try {
       await page.setViewportSize(viewport)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `No admin page overflow at ${viewport.width}x${viewport.height}`)
       for (const control of await page.locator('.admin-shell input,.admin-shell select').all()) {
-        assert.ok(await control.evaluate(el => Number.parseFloat(getComputedStyle(el).fontSize) >= 16), `Native control is readable at ${viewport.width}x${viewport.height}`)
+        const typography=await control.evaluate(el=>({font:getComputedStyle(el).fontSize,name:el.id||el.name||el.tagName}))
+        assert.ok(Number.parseFloat(typography.font)>=16, `Native control ${typography.name} (${typography.font}) is readable at ${viewport.width}x${viewport.height}`)
         assert.ok((await control.boundingBox()).height >= 48)
       }
       const table = page.locator('.admin-table-wrap')
@@ -409,5 +415,6 @@ try {
     assert.equal(await page.locator('.subscriber-table').count(),0,'Subscriber data disappears on access loss')
   })
 
+  if(scenarioFailures.length) throw new AggregateError(scenarioFailures.map(message=>new Error(message)),`${scenarioFailures.length} admin scenarios failed; ${checks} passed.`)
   console.log(`${checks} admin UI scenarios passed with isolated local Supabase mocks, including the unconfigured UI branch. No hosted authentication, database writes or authorization claim.`)
 } finally { await browser.close() }
