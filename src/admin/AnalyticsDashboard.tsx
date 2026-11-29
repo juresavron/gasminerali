@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowUpRight, BarChart3, Inbox, Mail, RefreshCw, Users } from 'lucide-react';
 import { getSupabase } from '../integrations/supabase/client';
@@ -29,15 +29,25 @@ const number = (value: number) => new Intl.NumberFormat('sl-SI').format(value);
 const dayLabel = (day: string) => new Intl.DateTimeFormat('sl-SI', { day: 'numeric', month: 'short', timeZone: 'Europe/Ljubljana' }).format(new Date(day + 'T12:00:00Z'));
 
 function TrafficChart({ rows }: { rows: Summary['series'] }) {
+  const graphic = useRef<SVGSVGElement>(null);
+  const [width, setWidth] = useState(800);
+  useEffect(() => {
+    const element = graphic.current;
+    if (!element) return;
+    const observer = new ResizeObserver(entries => setWidth(Math.max(220, Math.round(entries[0].contentRect.width))));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const maximum = Math.max(1, ...rows.map(row => Number(row.views)));
-  const points = rows.map((row, index) => `${40 + index * 730 / Math.max(1, rows.length - 1)},${180 - Number(row.views) * 145 / maximum}`);
+  const x = (index: number) => 60 + index * (width - 80) / Math.max(1, rows.length - 1);
+  const points = rows.map((row, index) => `${x(index)},${180 - Number(row.views) * 145 / maximum}`);
   return <section className="dashboard-card dashboard-chart-card" aria-labelledby="traffic-chart-title">
     <div className="dashboard-card-heading"><div><h2 id="traffic-chart-title">Ogledi strani skozi čas</h2><p>Dnevni ogledi javnih strani · časovni pas Ljubljana</p></div><span className="dashboard-legend"><i />Ogledi</span></div>
-    <svg className="dashboard-chart" viewBox="0 0 800 220" role="img" aria-label="Dnevni ogledi strani. Natančne vrednosti so v razširljivi tabeli pod grafom.">
-      {[0, .5, 1].map(fraction => <g key={fraction}><line x1="40" x2="770" y1={180 - 145 * fraction} y2={180 - 145 * fraction} stroke="#dce5eb" /><text x="30" y={185 - 145 * fraction} textAnchor="end" fill="#586e7c" fontSize="11">{number(Math.round(maximum * fraction))}</text></g>)}
-      <path d={`M40,180 L${points.join(' L')} L770,180 Z`} fill="#e1f1fb" />
+    <svg ref={graphic} className="dashboard-chart" viewBox={`0 0 ${width} 220`} role="img" aria-label="Dnevni ogledi strani. Natančne vrednosti so v razširljivi tabeli pod grafom.">
+      {[0, .5, 1].map(fraction => <g key={fraction}><line x1="60" x2={width - 20} y1={180 - 145 * fraction} y2={180 - 145 * fraction} stroke="#dce5eb" /><text x="50" y={185 - 145 * fraction} textAnchor="end" fill="#586e7c" fontSize="11">{number(Math.round(maximum * fraction))}</text></g>)}
+      <path d={`M60,180 L${points.join(' L')} L${width - 20},180 Z`} fill="#e1f1fb" />
       <polyline points={points.join(' ')} fill="none" stroke="#0077ad" strokeWidth="3" strokeLinejoin="round" />
-      {rows.filter((_, index) => index === 0 || index === rows.length - 1 || index === Math.floor(rows.length / 2)).map(row => <text key={row.day} x={40 + rows.indexOf(row) * 730 / Math.max(1, rows.length - 1)} y="210" textAnchor={row === rows[0] ? 'start' : row === rows[rows.length - 1] ? 'end' : 'middle'} fill="#586e7c" fontSize="12">{dayLabel(row.day)}</text>)}
+      {rows.filter((_, index) => index === 0 || index === rows.length - 1 || index === Math.floor(rows.length / 2)).map(row => <text key={row.day} x={x(rows.indexOf(row))} y="210" textAnchor={row === rows[0] ? 'start' : row === rows[rows.length - 1] ? 'end' : 'middle'} fill="#586e7c" fontSize="12">{dayLabel(row.day)}</text>)}
     </svg>
     <details className="dashboard-data"><summary>Prikaži podatke</summary><div className="dashboard-table-wrap"><table className="dashboard-table"><caption className="admin-sr-only">Dnevni ogledi, povpraševanja in prijave</caption><thead><tr><th>Datum</th><th>Ogledi</th><th>Povpraševanja</th><th>Prijave</th></tr></thead><tbody>{rows.map(row => <tr key={row.day}><td>{dayLabel(row.day)}</td><td>{number(Number(row.views))}</td><td>{number(Number(row.inquiries))}</td><td>{number(Number(row.signups))}</td></tr>)}</tbody></table></div></details>
   </section>;
