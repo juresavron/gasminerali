@@ -44,7 +44,7 @@ if (process.platform === 'linux') {
     // Recent Playwright versions return 1 when the simulation finds missing
     // packages; that diagnostic is the package plan we need, not an install.
     if (simulation.error || (simulation.status !== 0 && !/Missing system dependencies \(\d+\):/.test(plan))) throw new Error(`Cannot simulate browser dependencies: ${plan}`);
-    const packages = [...new Set(plan.match(/\blib[a-z0-9][a-z0-9+.-]+\b/g) || [])];
+    const packages = [...new Set([...plan.matchAll(/^[ \t]*(lib[a-z0-9][a-z0-9+.-]+|mesa-libgallium)[ \t]*$/gm)].map(match => match[1]))];
     if (packages.length < 10) throw new Error(`Could not read Playwright dependency plan: ${plan}`);
     console.log(`Installing workspace browser packages: ${packages.join(', ')}`);
     run('apt-get', ['download', ...packages], { cwd: archives });
