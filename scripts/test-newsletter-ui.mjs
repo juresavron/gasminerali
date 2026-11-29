@@ -1,6 +1,7 @@
 // Isolated browser fixtures only: no live signup, email or hosted database.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { auditScreenshot } from './audit-screenshot.mjs';
 const base=process.env.UI_BASE_URL||'http://localhost:3000';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-gpu']});
 let checks=0;
@@ -16,6 +17,10 @@ try {
       assert.ok((await page.locator('.newsletter-form button[type=submit]').boundingBox()).height>=48);
     }
     const consent=page.locator('.newsletter-consent input');assert.equal(await consent.isChecked(),false);
+    if(market==='si') {
+      await page.setViewportSize({width:390,height:844});
+      await auditScreenshot(page,'newsletter-mobile',page.locator('.newsletter-panel'));
+    }
     await page.locator('#newsletter-email').fill(`weekly-${market}@example.invalid`);
     await page.locator('.newsletter-form button[type=submit]').click();assert.equal(calls.length,0,'Consent is required before a request');
     await consent.check();await page.locator('.newsletter-form button[type=submit]').click();await page.locator('.newsletter-error').waitFor();

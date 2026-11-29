@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
+import { auditScreenshot } from './audit-screenshot.mjs'
 
 const base = process.env.ADMIN_TEST_BASE_URL || process.env.UI_BASE_URL || process.env.SMOKE_BASE_URL || 'http://localhost:3000'
 
@@ -370,6 +371,7 @@ try {
     for(const viewport of [{width:320,height:900},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]) {
       await page.setViewportSize(viewport)
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Dashboard fits each viewport')
+      if(viewport.width===390||viewport.width===1440) await auditScreenshot(page,`admin-overview-${viewport.width===390?'mobile':'desktop'}`)
     }
     await page.setViewportSize({width:390,height:844})
     await page.getByRole('button',{name:'Odpri meni portala',exact:true}).click()
@@ -392,6 +394,8 @@ try {
   await scenario({startView:'subscribers'},async page=>{
     await page.getByRole('heading',{name:'Naročniki tedenske ponudbe',exact:true}).waitFor()
     await page.getByRole('link',{name:'weekly0@example.invalid',exact:true}).waitFor()
+    await page.setViewportSize({width:390,height:844})
+    await auditScreenshot(page,'admin-subscribers-mobile')
     for(const viewport of [{width:320,height:900},{width:390,height:844},{width:768,height:900},{width:1440,height:900}]){await page.setViewportSize(viewport);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Subscriber list fits each viewport')}
     await page.getByRole('button',{name:'Odjavi naročnika weekly0@example.invalid',exact:true}).click()
     await page.getByRole('link',{name:'weekly0@example.invalid',exact:true}).waitFor({state:'detached'})
