@@ -7,6 +7,7 @@ import { acquireOverlayLock } from '../lib/overlay-lock';
 import { AnalyticsDashboard, checkAdminQuery, WorkspaceAccessError, type AdminView, type AdminAccessLost } from './AnalyticsDashboard';
 import { NewsletterSubscribers } from './NewsletterSubscribers';
 import './workspace.css';
+import { INTERNAL_KEY } from '../analytics/client';
 
 const navigation = [
   { id: 'overview', label: 'Pregled', icon: LayoutDashboard }, { id: 'analytics', label: 'Analitika', icon: BarChart3 },
@@ -21,6 +22,7 @@ export function AdminWorkspace({ userId, email, onLogout, logoutPending, authErr
   userId: string; email: string; onLogout: () => Promise<void>; logoutPending: boolean; authError: string;
   onAccessLost: AdminAccessLost; renderInbox: (siteId: string) => ReactNode;
 }) {
+  useEffect(() => { try { localStorage.setItem(INTERNAL_KEY, '1'); } catch { /* Signed-in traffic is excluded by the tracker too. */ } }, []);
   const [view, setView] = useState<AdminView>(hashView);
   const [siteId, setSiteId] = useState('all');
   const [menuOpen, setMenuOpen] = useState(false);

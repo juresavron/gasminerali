@@ -15,6 +15,7 @@ import { WhatsAppContact } from './components/WhatsAppContact';
 import { MaterialGuide } from './blog/BlogPages';
 import { NewsletterSignup } from './newsletter/NewsletterSignup';
 import { TrafficTracker } from './analytics/TrafficTracker';
+import { sendTraffic } from './analytics/client';
 
 type Props = { market: Market; page?: PageKind; materialSlug?: string; articleId?: string; requestUrl: string };
 
@@ -27,6 +28,7 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
   const closeInquiry = useCallback(() => setInquiry(null), []);
   const href = (path: string) => localizedPath(market, path) + (preview ? '?market=' + market.id : '');
   const onInquiry = (role: InquiryRole, material?: MaterialValue) => {
+    if (!preview) sendTraffic(new URL(requestUrl).pathname, role === 'sell' ? 'seller_open' : 'buyer_open');
     setInquiry({ role, material });
   };
   const content = { copy, href, onInquiry };

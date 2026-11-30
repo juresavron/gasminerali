@@ -44,16 +44,28 @@ describe('weekly availability signup', () => {
   });
 });
 describe('page count intake', () => {
+  it('keeps visitor identities separate from page loads and drops bots/privacy requests', async () => {
+    const { handleTrafficRequest } = await import('./traffic');
+    const body={version:2,eventId:'10000000-0000-0000-0000-000000000001',visitorId:'20000000-0000-0000-0000-000000000001',sessionId:'30000000-0000-0000-0000-000000000001',page:'/',action:'page',source:'google',channel:'search',campaign:null,device:'mobile',email:'must-not-be-stored'};
+    const request=(headers:Record<string,string>={})=>new Request('https://italy.example/api/analytics',{method:'POST',headers:{'content-type':'application/json','user-agent':'Mozilla/5.0 Chrome/130.0','x-gas-country':'SI',...headers},body:JSON.stringify(body)});
+    expect(await (await handleTrafficRequest(request())).json()).toEqual({accepted:true});
+    expect(backend.rpc).toHaveBeenCalledWith('record_pet_traffic',{_site_id:'it',_event:{id:body.eventId,visitor_id:body.visitorId,session_id:body.sessionId,page_key:'/',action:'page',source:'google',channel:'search',campaign:null,device:'mobile',country:'SI'}});
+    backend.rpc.mockClear();
+    for(const headers of [{'user-agent':'Googlebot'},{dnt:'1'},{'sec-gpc':'1'},{'sec-fetch-site':'cross-site'}] as Record<string,string>[])expect(await (await handleTrafficRequest(request(headers))).json()).toEqual({accepted:false});
+    expect(backend.rpc).not.toHaveBeenCalled();
+    backend.abortSignal.mockResolvedValue({data:false,error:null});
+    expect(await (await handleTrafficRequest(request())).json()).toEqual({accepted:false});
+  });
   it('keeps only fixed page/source/device dimensions and actual market', async () => {
     const { handleTrafficRequest } = await import('./traffic');
-    const request=new Request('https://italy.example/api/analytics',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({eventId:'10000000-0000-0000-0000-000000000001',page:'/materiali/scaglie-pet',source:'search',device:'mobile',email:'do-not-store@example.invalid',referrer:'https://private.invalid/?email=private',site_id:'si'})});
+    const request=new Request('https://italy.example/api/analytics',{method:'POST',headers:{'content-type':'application/json','user-agent':'Mozilla/5.0 Chrome/130.0'},body:JSON.stringify({eventId:'10000000-0000-0000-0000-000000000001',page:'/materiali/scaglie-pet',source:'search',device:'mobile',email:'do-not-store@example.invalid',referrer:'https://private.invalid/?email=private',site_id:'si'})});
     expect((await handleTrafficRequest(request)).status).toBe(202);
     expect(backend.rpc).toHaveBeenCalledWith('record_pet_page_view',{_site_id:'it',_event_id:'10000000-0000-0000-0000-000000000001',_page_key:'/materials/pet-flakes',_source:'search',_device:'mobile'});
   });
   it('does not accept private pages, query strings or arbitrary source labels', async () => {
     const { handleTrafficRequest } = await import('./traffic');
     for(const patch of [{page:'/admin'},{page:'/?email=private@example.invalid'},{source:'private@example.invalid'},{eventId:'not-uuid'}]) {
-      const request=new Request('https://italy.example/api/analytics',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({eventId:'10000000-0000-0000-0000-000000000001',page:'/',source:'direct',device:'mobile',...patch})});
+      const request=new Request('https://italy.example/api/analytics',{method:'POST',headers:{'content-type':'application/json','user-agent':'Mozilla/5.0 Chrome/130.0'},body:JSON.stringify({eventId:'10000000-0000-0000-0000-000000000001',page:'/',source:'direct',device:'mobile',...patch})});
       expect((await handleTrafficRequest(request)).status).toBe(400);
     }
     expect(backend.rpc).not.toHaveBeenCalled();

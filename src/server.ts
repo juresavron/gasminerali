@@ -35,6 +35,11 @@ export default {
         if (!isBusinessProfileComplete(getBusinessProfile())) return finish(policyError('intake_unavailable', 503));
       }
       const request = trustedRequest(incoming, body, nonce);
+      // Derive coarse country at the edge; never accept client-supplied location.
+      request.headers.delete('x-gas-country');
+      const edge = (incoming as Request & { cf?: { country?: string; botManagement?: { verifiedBot?: boolean; score?: number } } }).cf;
+      if (edge?.country && /^[A-Z]{2}$/.test(edge.country) && !['XX','T1'].includes(edge.country)) request.headers.set('x-gas-country', edge.country);
+      if (url.pathname === '/api/analytics' && (edge?.botManagement?.verifiedBot || (edge?.botManagement?.score !== undefined && edge.botManagement.score < 30))) return finish(Response.json({ accepted: false }, { status: 202 }));
       const response = await startServerEntry.fetch(request);
       // Unexpected framework failures must never expose diagnostics to visitors.
       if (response.status === 500 || (response.status > 500 && !url.pathname.startsWith('/api/'))) {
