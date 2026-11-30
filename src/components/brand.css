@@ -1,0 +1,13 @@
+/* An outlined wordmark keeps optical spacing identical before and after fonts load. */
+.gas-brand {
+  display: block;
+  flex: none;
+  width: 176px;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 172 / 52;
+}
+
+@media (max-width: 960px) {
+  .gas-brand { width: 152px; }
+}
