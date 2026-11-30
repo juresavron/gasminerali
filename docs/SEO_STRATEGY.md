@@ -1,14 +1,24 @@
 # GAS Minerali: localized organic search strategy
 
-Analysis date: 29 November 2026. The user subsequently selected separate localized `.eu` domains and confirmed that GAS also buys intact preforms. Current scope: GAS purchases PET flakes, preform regrind and intact preforms; sales remain flakes/regrind to industrial buyers principally producing strapping or film. Pellets, other polymers and consumer waste collection remain outside the confirmed portfolio. The folder comparison below is an architectural analysis, not an implemented routing change.
+Updated: 30 November 2026. Current scope: GAS purchases PET flakes, preform regrind and intact preforms; sales remain flakes/regrind to industrial buyers principally producing strapping or film. Pellets, other polymers and consumer waste collection remain outside the confirmed portfolio. The accepted architecture is nine localized `.eu` market sites sharing the GAS identity and application. The original folder comparison below remains reference analysis.
+
+## Current indexing and query targeting
+
+All nine selected domains are live. On 30 November, read-only checks found their homepages, `robots.txt` and `sitemap.xml` returned HTTPS 200. Homepages have native language, self-canonicals, nine alternate-language links and index/follow metadata. Each current sitemap contains ten same-market public URLs: six commercial pages, the blog index and three native articles. Ordinary, Googlebot and Google-InspectionTool user agents received valid XML on the tested Slovenian, Italian and German domains; HEAD and compressed responses also succeeded. Simulated user agents do not prove genuine Google crawler access.
+
+The user reports the nine Search Console properties verified and sitemaps submitted, and confirms that GAS sitemaps are working. No public GAS sitemap-accessibility defect was reproduced. These checks do not establish Google-selected canonicals, indexed-page counts, keyword demand or ranking positions. Use the actual Search Console indexing and Performance reports for those measurements.
+
+The current copy change targets the broad PET-plastic phrase naturally in each language's home title, description, visible trading label and introductory paragraph. Existing material headings, commercial landing pages, purchasing permissions, routes and page structure remain intact. See [SEO_QUERY_PLAN.md](SEO_QUERY_PLAN.md) for candidate product and trading queries; the plan is editorial vocabulary, not measured search volume. The user's first-place goal is a target, not a guaranteed result. The screenshot records one Slovene search with mixed informational, engineering-plastic and packaging intent; it is not a baseline for all markets.
+
+After publication, measure query/page/country combinations and qualified inquiries. Improve relevant material documentation and genuine commercial information, and earn relevant industry references. Do not add repetitive keyword lists, unsupported local offices or rankings, or duplicate synonym pages.
 
 ## Accepted business decision — separate localized domains
 
 The user has chosen **one localized `.eu` domain per market**, sharing one codebase, Cloudflare Worker, protected admin portal and dedicated Supabase backend. This is the implementation decision for Cloudflare preparation. The original single-domain/folder recommendation and Google analysis below remain as reference analysis; separate keyword domains do not gain a promised ranking advantage.
 
-The supported ten market ids remain `si`, `it`, `hu`, `hr`, `cz`, `sk`, `rs`, `at`, `de` and international English `global`. The user reports adding the nine core market domains to Cloudflare; their selected map is recorded in `config/markets.selected.json` and prepared in the Git-ignored local production env file. The proposal in `config/markets.proposed.json` additionally contains the optional international domain, which remains unconfigured. See [CLOUDFLARE.md](CLOUDFLARE.md) for authorization and readiness checks. Domain selection does not establish authenticated account ownership, DNS/TLS readiness or a live deployment. UK is optional and is not configured.
+The supported ten market ids remain `si`, `it`, `hu`, `hr`, `cz`, `sk`, `rs`, `at`, `de` and international English `global`. The nine core market domains in `config/markets.selected.json` are live; [DEPLOYMENT_2026-11-29.md](DEPLOYMENT_2026-11-29.md) records deployment and hosted acceptance. The broader proposal additionally contains the optional international domain, which remains unconfigured. Local missing credentials/settings are not evidence that the separately configured live release is blocked. UK is optional and is not configured.
 
-Use the current hostname-based market routing and native paths for this decision. Each domain serves its assigned language; the user has removed public country/language selectors. Development market previews are not public navigation. Complete every selected market's content, canonical/hreflang and sitemap relationships; shared infrastructure does not replace localization or the work of building relevant business visibility. Cloudflare preparation is local/reviewable; live publication still requires actual domains, Supabase, controller contact details and provider authorization.
+Use the current hostname-based market routing and native paths for this decision. Each domain serves its assigned language without a public country/language selector. Development market previews are not public navigation. Native content, canonicals, hreflang and sitemaps are deployed; shared infrastructure does not replace the continuing work of building relevant business visibility. New content changes need publication through the existing reviewed deployment path before they affect the live sites.
 
 ## Selected nine-domain cart assessment
 
@@ -27,7 +37,7 @@ The cart's first-year total is €44.91 including VAT for nine registrations. It
 
 Official guidance rechecked for this assessment: [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites).
 
-## Recommendation
+## Original architecture comparison (reference)
 
 Use one durable primary business domain with permanent, fully localized market folders. `petplastic.eu` is a possible name if available and suitable for the chosen brand; this analysis has not checked availability or brand rights. A different clear brand domain can use exactly the same strategy.
 
@@ -120,7 +130,7 @@ Titles can append the chosen consistent brand. Do not force a character count or
 
 ## Keep the simple home page; deepen the useful landing pages
 
-The current architecture has six public page types per market: home, sell PET, buy PET, PET flakes, preform regrind and purchase-only intact preforms. Keep the three-section home page instead of adding a long, repetitive SEO block. Preform pages target businesses offering intact preforms to GAS, not searches for buying preforms from GAS.
+The current architecture has ten public pages per market: home, sell PET, buy PET, PET flakes, preform regrind, purchase-only intact preforms, the blog index and three material guides. Keep the existing homepage hierarchy and use the blog for longer explanations instead of adding repetitive SEO blocks. Preform pages target businesses offering intact preforms to GAS, not searches for buying preforms from GAS.
 
 | Page | Primary job | Useful substantive content |
 | --- | --- | --- |

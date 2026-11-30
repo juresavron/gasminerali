@@ -69,7 +69,7 @@ const sl: SiteCopy = {
     "materialIndex": "Materiali",
     "viewAll": "Pregled materialov",
     "materialForms": "Oblika PET-a",
-    "tradingLabel": "Odkup in prodaja PET-a",
+    "tradingLabel": "PET plastika: odkup in prodaja",
     "sellerShort": "Ponudite material",
     "buyerShort": "Povprašajte za material",
     "contactShort": "Pošljite povpraševanje",
@@ -88,7 +88,7 @@ const sl: SiteCopy = {
     "PET kosmiči.",
     "Mlete predoblike."
   ],
-  "heroDescription": "Pri polnilnicah in proizvajalcih predoblik odkupujemo PET kosmiče, mlete predoblike in cele PET predoblike. Proizvajalcem povezovalnih trakov in folij prodajamo kosmiče in mlete predoblike.",
+  "heroDescription": "Trgujemo s PET plastiko. Pri polnilnicah in proizvajalcih predoblik odkupujemo PET kosmiče, mlete predoblike in cele PET predoblike. Proizvajalcem povezovalnih trakov in folij prodajamo kosmiče in mlete predoblike.",
   "sellCta": "Prodajte nam PET",
   "buyCta": "Kupite PET pri nas",
   "explore": "Raziščite materiale",
@@ -207,8 +207,8 @@ const sl: SiteCopy = {
     }
   ],
   "seo": {
-    "homeTitle": "Odkup in prodaja PET materialov | Gas Minerali",
-    "homeDescription": "Odkup in prodaja PET kosmičev in mletih predoblik ter odkup celih PET predoblik. Materiali za proizvajalce povezovalnih trakov in folij.",
+    "homeTitle": "PET plastika – odkup in prodaja | GAS MINERALI",
+    "homeDescription": "PET plastika: odkup kosmičev, mletih in celih PET predoblik. Prodaja PET kosmičev in mletih predoblik za povezovalne trakove in folije.",
     "sellTitle": "Odkup PET kosmičev, mletih in celih predoblik | Gas Minerali",
     "sellDescription": "Prodajte nam PET kosmiče, mlete predoblike ali cele PET predoblike. Pošljite ponudbo s količino, izvorom, stanjem in lokacijo materiala.",
     "buyTitle": "Prodaja PET kosmičev za trakove in folije | Gas Minerali",
@@ -261,7 +261,7 @@ const en: SiteCopy = {
     "materialIndex": "Materials",
     "viewAll": "View materials",
     "materialForms": "PET form",
-    "tradingLabel": "We buy and sell PET",
+    "tradingLabel": "PET plastic: buying and selling",
     "sellerShort": "Offer material",
     "buyerShort": "Request material",
     "contactShort": "Send an enquiry",
@@ -280,7 +280,7 @@ const en: SiteCopy = {
     "PET flakes.",
     "Preform regrind."
   ],
-  "heroDescription": "We buy PET flakes, preform regrind and intact PET preforms from bottlers and preform manufacturers. We sell flakes and preform regrind to strapping and film manufacturers.",
+  "heroDescription": "We trade PET plastic. We buy PET flakes, preform regrind and intact PET preforms from bottlers and preform manufacturers. We sell flakes and preform regrind to strapping and film manufacturers.",
   "sellCta": "Sell PET to us",
   "buyCta": "Buy PET from us",
   "explore": "Explore our materials",
@@ -399,8 +399,8 @@ const en: SiteCopy = {
     }
   ],
   "seo": {
-    "homeTitle": "PET Flakes & Preform Regrind | Gas Minerali",
-    "homeDescription": "We buy and sell PET flakes and preform regrind, and buy intact PET preforms from bottlers and manufacturers. Materials for strapping and film production.",
+    "homeTitle": "PET plastic: buying and selling | GAS MINERALI",
+    "homeDescription": "PET plastic: we buy flakes, preform regrind and intact preforms. We sell PET flakes and preform regrind for strapping and film production.",
     "sellTitle": "Sell PET Flakes, Regrind & Preforms | Gas Minerali",
     "sellDescription": "Sell PET flakes, preform regrind or intact PET preforms to Gas Minerali. Submit the quantity, material origin, condition and location.",
     "buyTitle": "Buy PET Flakes for Strapping & Film | Gas Minerali",
@@ -453,7 +453,7 @@ const it: SiteCopy = {
     "materialIndex": "Materiali",
     "viewAll": "Tutti i materiali",
     "materialForms": "Forma del PET",
-    "tradingLabel": "Acquistiamo e vendiamo PET",
+    "tradingLabel": "Plastica PET: acquisto e vendita",
     "sellerShort": "Offri materiale",
     "buyerShort": "Richiedi materiale",
     "contactShort": "Invia una richiesta",
@@ -472,7 +472,7 @@ const it: SiteCopy = {
     "Scaglie PET.",
     "Macinato di preforme."
   ],
-  "heroDescription": "Acquistiamo scaglie PET, macinato di preforme e preforme PET intere da imbottigliatori e produttori di preforme. Vendiamo scaglie e macinato ai produttori di reggette e film.",
+  "heroDescription": "Commerciamo plastica PET. Acquistiamo scaglie PET, macinato di preforme e preforme PET intere da imbottigliatori e produttori di preforme. Vendiamo scaglie e macinato ai produttori di reggette e film.",
   "sellCta": "Vendici il PET",
   "buyCta": "Acquista PET da noi",
   "explore": "Scopri i materiali",
@@ -591,8 +591,8 @@ const it: SiteCopy = {
     }
   ],
   "seo": {
-    "homeTitle": "Scaglie PET e macinato di preforme | Gas Minerali",
-    "homeDescription": "Acquisto e vendita di scaglie PET e macinato di preforme; acquisto di preforme PET intere da imbottigliatori e produttori. Materiali per reggette e film.",
+    "homeTitle": "Plastica PET: acquisto e vendita | GAS MINERALI",
+    "homeDescription": "Plastica PET: acquistiamo scaglie, macinato di preforme e preforme intere. Vendiamo scaglie PET e macinato per reggette e film.",
     "sellTitle": "Vendere scaglie PET, macinato e preforme | Gas Minerali",
     "sellDescription": "Vendete a Gas Minerali scaglie PET, macinato di preforme o preforme PET intere. Inviate quantità, origine, condizioni e ubicazione del materiale.",
     "buyTitle": "Acquistare PET per reggette e film | Gas Minerali",
@@ -645,7 +645,7 @@ const hr: SiteCopy = {
     "materialIndex": "Materijali",
     "viewAll": "Pregled materijala",
     "materialForms": "Oblik PET-a",
-    "tradingLabel": "Otkupljujemo i prodajemo PET",
+    "tradingLabel": "PET plastika: otkup i prodaja",
     "sellerShort": "Ponudite materijal",
     "buyerShort": "Zatražite materijal",
     "contactShort": "Pošaljite upit",
@@ -664,7 +664,7 @@ const hr: SiteCopy = {
     "PET pahuljice.",
     "Mljevene predoblike."
   ],
-  "heroDescription": "Otkupljujemo PET pahuljice, mljevene predoblike i cijele PET predforme od punionica i proizvođača predoblika. Proizvođačima traka za vezivanje i folija prodajemo pahuljice i mljevene predoblike.",
+  "heroDescription": "Trgujemo PET plastikom. Otkupljujemo PET pahuljice, mljevene predoblike i cijele PET predforme od punionica i proizvođača predoblika. Proizvođačima traka za vezivanje i folija prodajemo pahuljice i mljevene predoblike.",
   "sellCta": "Prodajte nam PET",
   "buyCta": "Kupite PET od nas",
   "explore": "Istražite materijale",
@@ -783,8 +783,8 @@ const hr: SiteCopy = {
     }
   ],
   "seo": {
-    "homeTitle": "PET pahuljice i mljevene predoblike — otkup i prodaja | Gas Minerali",
-    "homeDescription": "Otkup i prodaja PET pahuljica i mljevenih predoblika te otkup cijelih PET predformi. Materijali za proizvođače traka za vezivanje i folija.",
+    "homeTitle": "PET plastika – otkup i prodaja | GAS MINERALI",
+    "homeDescription": "PET plastika: otkup pahuljica, mljevenih predoblika i cijelih predformi. Prodaja PET pahuljica i mljevenih predoblika za trake i folije.",
     "sellTitle": "Otkup PET pahuljica, mljevenih i cijelih predformi | Gas Minerali",
     "sellDescription": "Prodajte nam PET pahuljice, mljevene predoblike ili cijele PET predforme. Pošaljite količinu, podrijetlo, stanje i lokaciju materijala.",
     "buyTitle": "PET pahuljice za trake i foliju — prodaja | Gas Minerali",
@@ -837,7 +837,7 @@ const de: SiteCopy = {
     "materialIndex": "Materialien",
     "viewAll": "Materialübersicht",
     "materialForms": "PET-Form",
-    "tradingLabel": "Wir kaufen und verkaufen PET",
+    "tradingLabel": "PET-Kunststoff: An- und Verkauf",
     "sellerShort": "Material anbieten",
     "buyerShort": "Material anfragen",
     "contactShort": "Anfrage senden",
@@ -856,7 +856,7 @@ const de: SiteCopy = {
     "PET-Flakes.",
     "Preform-Mahlgut."
   ],
-  "heroDescription": "Wir kaufen PET-Flakes, Preform-Mahlgut und ganze PET-Preforms von Abfüllern und Preform-Herstellern. An Hersteller von Umreifungsbändern und Folien verkaufen wir Flakes und Preform-Mahlgut.",
+  "heroDescription": "Wir handeln mit PET-Kunststoff. Wir kaufen PET-Flakes, Preform-Mahlgut und ganze PET-Preforms von Abfüllern und Preform-Herstellern. An Hersteller von Umreifungsbändern und Folien verkaufen wir Flakes und Preform-Mahlgut.",
   "sellCta": "PET an uns verkaufen",
   "buyCta": "PET bei uns kaufen",
   "explore": "Materialien entdecken",
@@ -975,8 +975,8 @@ const de: SiteCopy = {
     }
   ],
   "seo": {
-    "homeTitle": "PET-Flakes & Preform-Mahlgut kaufen und verkaufen | Gas Minerali",
-    "homeDescription": "An- und Verkauf von PET-Flakes und Preform-Mahlgut sowie Ankauf ganzer PET-Preforms von Abfüllern und Herstellern. Materialien für Bänder und Folien.",
+    "homeTitle": "PET-Kunststoff: An- und Verkauf | GAS MINERALI",
+    "homeDescription": "PET-Kunststoff: Ankauf von Flakes, Preform-Mahlgut und ganzen Preforms. Verkauf von PET-Flakes und Preform-Mahlgut für Umreifungsbänder und Folien.",
     "sellTitle": "PET-Flakes, Mahlgut und Preforms verkaufen | Gas Minerali",
     "sellDescription": "PET-Flakes, Preform-Mahlgut oder ganze PET-Preforms an Gas Minerali verkaufen. Senden Sie Menge, Herkunft, Zustand und Standort des Materials.",
     "buyTitle": "PET-Flakes für Umreifungsbänder & Folien kaufen | Gas Minerali",
@@ -1024,7 +1024,7 @@ const additional: Record<string, SiteCopy> = {
       "PET-pehely.",
       "Előforma-darálék."
     ],
-    "heroDescription": "PET-pelyhet, előforma-darálékot és egész PET-előformákat vásárolunk palackozóktól és előformagyártóktól. Pántolószalag- és fóliagyártóknak PET-pelyhet és előforma-darálékot értékesítünk.",
+    "heroDescription": "PET műanyaggal kereskedünk. PET-pelyhet, előforma-darálékot és egész PET-előformákat vásárolunk palackozóktól és előformagyártóktól. Pántolószalag- és fóliagyártóknak PET-pelyhet és előforma-darálékot értékesítünk.",
     "sellCta": "Adjon el nekünk PET-et",
     "buyCta": "Vásároljon tőlünk PET-et",
     "explore": "Anyagok megtekintése",
@@ -1143,8 +1143,8 @@ const additional: Record<string, SiteCopy> = {
       }
     ],
     "seo": {
-      "homeTitle": "PET felvásárlás és értékesítés | Gas Minerali",
-      "homeDescription": "PET-pehely és előforma-darálék felvásárlása és értékesítése; egész PET-előformák felvásárlása palackozóktól és gyártóktól. Alapanyag pántolószalaghoz és fóliához.",
+      "homeTitle": "PET műanyag: felvásárlás és értékesítés | GAS MINERALI",
+      "homeDescription": "PET műanyag: PET-pelyhet, előforma-darálékot és egész előformákat vásárolunk. PET-pelyhet és előforma-darálékot értékesítünk pántolószalaghoz és fóliához.",
       "sellTitle": "PET-pehely, darálék és előformák felvásárlása | Gas Minerali",
       "sellDescription": "Adjon el nekünk PET-pelyhet, előforma-darálékot vagy egész PET-előformákat. Küldje el a mennyiséget, az eredetet, az állapotot és a helyszínt.",
       "buyTitle": "PET-pehely és előforma-darálék vásárlása | Gas Minerali",
@@ -1179,7 +1179,7 @@ const additional: Record<string, SiteCopy> = {
       "materialIndex": "Anyagok",
       "viewAll": "Anyagáttekintés",
       "materialForms": "PET-forma",
-      "tradingLabel": "PET-et vásárolunk és értékesítünk",
+      "tradingLabel": "PET műanyag: felvásárlás és értékesítés",
       "sellerShort": "Anyagot kínálok",
       "buyerShort": "Anyagot keresek",
       "contactShort": "Megkeresés küldése",
@@ -1215,7 +1215,7 @@ const additional: Record<string, SiteCopy> = {
       "PET vločky.",
       "Drť z předlisků."
     ],
-    "heroDescription": "Vykupujeme PET vločky, drť z předlisků a celé PET předlisky od stáčíren a výrobců předlisků. Výrobcům vázacích pásek a fólií prodáváme vločky a drť z předlisků.",
+    "heroDescription": "Obchodujeme s PET plasty. Vykupujeme PET vločky, drť z předlisků a celé PET předlisky od stáčíren a výrobců předlisků. Výrobcům vázacích pásek a fólií prodáváme vločky a drť z předlisků.",
     "sellCta": "Prodejte nám PET",
     "buyCta": "Kupte PET od nás",
     "explore": "Prohlédnout materiály",
@@ -1334,8 +1334,8 @@ const additional: Record<string, SiteCopy> = {
       }
     ],
     "seo": {
-      "homeTitle": "Výkup a prodej PET materiálů | Gas Minerali",
-      "homeDescription": "Výkup a prodej PET vloček a drti z předlisků; výkup celých PET předlisků od stáčíren a výrobců. Materiály pro výrobu vázacích pásek a fólií.",
+      "homeTitle": "PET plasty – výkup a prodej | GAS MINERALI",
+      "homeDescription": "PET plasty: vykupujeme vločky, drť z předlisků a celé PET předlisky. Prodáváme PET vločky a drť z předlisků pro výrobu vázacích pásek a fólií.",
       "sellTitle": "Výkup PET vloček, drti a předlisků | Gas Minerali",
       "sellDescription": "Prodejte nám PET vločky, drť z předlisků nebo celé PET předlisky. Pošlete nabídku s množstvím, původem, stavem a umístěním materiálu.",
       "buyTitle": "PET vločky a drť z předlisků na prodej | Gas Minerali",
@@ -1370,7 +1370,7 @@ const additional: Record<string, SiteCopy> = {
       "materialIndex": "Materiály",
       "viewAll": "Přehled materiálů",
       "materialForms": "Forma PET",
-      "tradingLabel": "Vykupujeme a prodáváme PET",
+      "tradingLabel": "PET plasty: výkup a prodej",
       "sellerShort": "Nabídnout materiál",
       "buyerShort": "Poptat materiál",
       "contactShort": "Poslat poptávku",
@@ -1406,7 +1406,7 @@ const additional: Record<string, SiteCopy> = {
       "PET vločky.",
       "Drť z predliskov."
     ],
-    "heroDescription": "Vykupujeme PET vločky, drť z predliskov a celé PET predlisky od plniarní a výrobcov predliskov. Výrobcom viazacích pások a fólií predávame vločky a drť z predliskov.",
+    "heroDescription": "Obchodujeme s PET plastmi. Vykupujeme PET vločky, drť z predliskov a celé PET predlisky od plniarní a výrobcov predliskov. Výrobcom viazacích pások a fólií predávame vločky a drť z predliskov.",
     "sellCta": "Predajte nám PET",
     "buyCta": "Kúpte PET od nás",
     "explore": "Prezrieť materiály",
@@ -1525,8 +1525,8 @@ const additional: Record<string, SiteCopy> = {
       }
     ],
     "seo": {
-      "homeTitle": "Výkup a predaj PET materiálov | Gas Minerali",
-      "homeDescription": "Výkup a predaj PET vločiek a drti z predliskov; výkup celých PET predliskov od plniarní a výrobcov. Materiály na výrobu viazacích pások a fólií.",
+      "homeTitle": "PET plasty – výkup a predaj | GAS MINERALI",
+      "homeDescription": "PET plasty: vykupujeme vločky, drť z predliskov a celé PET predlisky. Predávame PET vločky a drť z predliskov na výrobu viazacích pások a fólií.",
       "sellTitle": "Výkup PET vločiek, drti a predliskov | Gas Minerali",
       "sellDescription": "Predajte nám PET vločky, drť z predliskov alebo celé PET predlisky. Pošlite ponuku s množstvom, pôvodom, stavom a umiestnením materiálu.",
       "buyTitle": "PET vločky a drť z predliskov na predaj | Gas Minerali",
@@ -1561,7 +1561,7 @@ const additional: Record<string, SiteCopy> = {
       "materialIndex": "Materiály",
       "viewAll": "Prehľad materiálov",
       "materialForms": "Forma PET",
-      "tradingLabel": "Vykupujeme a predávame PET",
+      "tradingLabel": "PET plasty: výkup a predaj",
       "sellerShort": "Ponúknuť materiál",
       "buyerShort": "Dopytovať materiál",
       "contactShort": "Poslať dopyt",
@@ -1597,7 +1597,7 @@ const additional: Record<string, SiteCopy> = {
       "PET pahuljice.",
       "Mlevene predforme."
     ],
-    "heroDescription": "Otkupljujemo PET pahuljice, mlevene predforme i cele PET predforme od punionica i proizvođača predformi. Proizvođačima traka za vezivanje i folija prodajemo pahuljice i mlevene predforme.",
+    "heroDescription": "Trgujemo PET plastikom. Otkupljujemo PET pahuljice, mlevene predforme i cele PET predforme od punionica i proizvođača predformi. Proizvođačima traka za vezivanje i folija prodajemo pahuljice i mlevene predforme.",
     "sellCta": "Prodajte nam PET",
     "buyCta": "Kupite PET od nas",
     "explore": "Pogledajte materijale",
@@ -1716,8 +1716,8 @@ const additional: Record<string, SiteCopy> = {
       }
     ],
     "seo": {
-      "homeTitle": "Otkup i prodaja PET materijala | Gas Minerali",
-      "homeDescription": "Otkup i prodaja PET pahuljica i mlevenih predformi, kao i otkup celih PET predformi. Materijali za proizvođače traka za vezivanje i folija.",
+      "homeTitle": "PET plastika – otkup i prodaja | GAS MINERALI",
+      "homeDescription": "PET plastika: otkup pahuljica, mlevenih i celih PET predformi. Prodaja PET pahuljica i mlevenih predformi za trake za vezivanje i folije.",
       "sellTitle": "Otkup PET pahuljica, mlevenih i celih predformi | Gas Minerali",
       "sellDescription": "Prodajte nam PET pahuljice, mlevene predforme ili cele PET predforme. Pošaljite količinu, poreklo, stanje i lokaciju materijala.",
       "buyTitle": "PET pahuljice i mlevene predforme na prodaju | Gas Minerali",
@@ -1752,7 +1752,7 @@ const additional: Record<string, SiteCopy> = {
       "materialIndex": "Materijali",
       "viewAll": "Pregled materijala",
       "materialForms": "Oblik PET-a",
-      "tradingLabel": "Otkupljujemo i prodajemo PET",
+      "tradingLabel": "PET plastika: otkup i prodaja",
       "sellerShort": "Ponudite materijal",
       "buyerShort": "Zatražite materijal",
       "contactShort": "Pošaljite upit",
