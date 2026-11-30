@@ -272,6 +272,7 @@ try {
   await waitReady(worker, workerBase, startupTimeout);
   console.log(`Owned built Worker ready at ${workerBase}. Diagnostic logs: ${runDirectory}`);
   await checkWorkerBoundary(workerBase);
+  await runSuite('scripts/test-offers-ui.mjs', { ...environment, UI_BASE_URL: workerBase }, scriptTimeout, [worker]);
   if (scope === 'all') {
   await runSuite('scripts/smoke.mjs', { ...environment, SMOKE_BASE_URL: workerBase, REQUIRE_STRICT_CSP: 'true' }, scriptTimeout, [worker]);
   await runSuite('scripts/test-inquiry-ui.mjs', { ...environment, UI_BASE_URL: workerBase, SMOKE_BASE_URL: workerBase }, scriptTimeout, [worker]);

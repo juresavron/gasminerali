@@ -1,5 +1,5 @@
 import type { MaterialSlug, SiteCopy } from '../i18n/copy';
-import type { InquiryRole } from '../InquiryForm';
+import type { InquiryRole, InquiryDefaults } from '../InquiryForm';
 
 export type MaterialValue = 'flakes' | 'regrind' | 'preforms';
 
@@ -14,5 +14,5 @@ export type PageKind = 'home' | 'sell' | 'buy' | 'material' | 'blog' | 'article'
 export type PageContentProps = {
   copy: SiteCopy;
   href: (path: string) => string;
-  onInquiry: (role: InquiryRole, material?: MaterialValue) => void;
+  onInquiry: (role: InquiryRole, material?: MaterialValue, defaults?: InquiryDefaults) => void;
 };

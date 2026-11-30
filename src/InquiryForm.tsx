@@ -8,11 +8,13 @@ import './inquiry.css';
 
 export type InquiryRole = 'sell' | 'buy';
 export type InquiryMaterial = 'flakes' | 'regrind' | 'preforms';
+export type InquiryDefaults = { quantityTonnes: number; color: 'clear'; notes: string };
 
 type InquiryFormProps = {
   role: InquiryRole;
   language: string;
   initialMaterial?: InquiryMaterial;
+  initialDetails?: InquiryDefaults;
   privacyHref?: string;
   onClose: () => void;
 };
@@ -359,7 +361,7 @@ const colorValues = ['clear', 'light-blue', 'green', 'mixed', 'other'];
 const sourceValues = ['bottler', 'preform-manufacturer', 'processor', 'other'];
 const applicationValues = ['strapping', 'film', 'other'];
 
-export default function InquiryForm({ role, language, initialMaterial, privacyHref = '/privacy', onClose }: InquiryFormProps) {
+export default function InquiryForm({ role, language, initialMaterial, initialDetails, privacyHref = '/privacy', onClose }: InquiryFormProps) {
   const t = translations[language] ?? en;
   const selling = role === 'sell';
   const availableMaterials = materialValues.filter(material => selling || material !== 'preforms');
@@ -606,10 +608,10 @@ export default function InquiryForm({ role, language, initialMaterial, privacyHr
               <legend>{t.materialSection}</legend>
               <div className="inquiry-grid">
                 <label>{t.material} *<select key={role} name="material" required defaultValue={selectedInitialMaterial}><option value="" disabled>{t.select}</option>{availableMaterials.map(material => <option key={material} value={material}>{t.materials[materialValues.indexOf(material)]}</option>)}</select></label>
-                <label>{t.quantity} *<input type="number" name="quantityTonnes" required min="0.001" max="1000000" step="any" inputMode="decimal" placeholder="24" /></label>
-                <label>{t.color} *<select name="color" required defaultValue=""><option value="" disabled>{t.select}</option>{t.colors.map((color, index) => <option key={colorValues[index]} value={colorValues[index]}>{color}</option>)}</select></label>
+                <label>{t.quantity} *<input type="number" name="quantityTonnes" required min="0.001" max="1000000" step="any" inputMode="decimal" placeholder="24" defaultValue={initialDetails?.quantityTonnes} /></label>
+                <label>{t.color} *<select name="color" required defaultValue={initialDetails?.color ?? ''}><option value="" disabled>{t.select}</option>{t.colors.map((color, index) => <option key={colorValues[index]} value={colorValues[index]}>{color}</option>)}</select></label>
                 <label>{selling ? t.source : t.application} *<select key={role} name="application" required defaultValue=""><option value="" disabled>{t.select}</option>{(selling ? t.sources : t.applications).map((application, index) => <option key={application} value={(selling ? sourceValues : applicationValues)[index]}>{application}</option>)}</select></label>
-                <label className="inquiry-full">{t.notes} <span className="inquiry-optional">({t.optional})</span><textarea name="notes" rows={3} maxLength={2000} placeholder={selling ? t.sellNotes : t.buyNotes} /></label>
+                <label className="inquiry-full">{t.notes} <span className="inquiry-optional">({t.optional})</span><textarea name="notes" rows={3} maxLength={2000} placeholder={selling ? t.sellNotes : t.buyNotes} defaultValue={initialDetails?.notes} /></label>
               </div>
             </fieldset>
             <fieldset className="inquiry-section">

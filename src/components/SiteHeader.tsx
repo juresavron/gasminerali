@@ -5,6 +5,7 @@ import type { Market } from '../tenants';
 import { Brand } from './Brand';
 import { acquireOverlayLock } from '../lib/overlay-lock';
 import { getBlogCopy } from '../blog/copy';
+import { getOffersCopy } from '../offers/copy';
 import type { PageKind } from './types';
 import './header.css';
 
@@ -70,7 +71,7 @@ export function SiteHeader({ market, page, copy: t, href, overlayOpen = false }:
     const closeOutside = (event: PointerEvent | FocusEvent) => {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) closeMenu();
     };
-    const desktop = window.matchMedia('(min-width: 1101px)');
+    const desktop = window.matchMedia('(min-width: 1201px)');
     const closeOnResize = () => { if (desktop.matches) closeMenu(); };
     window.addEventListener('keydown', closeOnEscape);
     document.addEventListener('pointerdown', closeOutside);
@@ -91,6 +92,7 @@ export function SiteHeader({ market, page, copy: t, href, overlayOpen = false }:
     <div id="header-navigation" className="header-navigation">
       <nav ref={navigationRef} id="main-navigation" className={'main-nav' + (mobileOpen ? ' nav-open' : '')} aria-label={labels.navigation}>
         <a href={anchor('materials')} onClick={() => closeMenu()}>{t.nav.materials}</a>
+        <a href={anchor('current-offers')} onClick={() => closeMenu()}>{getOffersCopy(market.language).nav}</a>
         <a href={href('/sell-pet')} onClick={() => closeMenu()} aria-current={page === 'sell' ? 'page' : undefined}>{t.nav.sellers}</a>
         <a href={href('/buy-pet')} onClick={() => closeMenu()} aria-current={page === 'buy' ? 'page' : undefined}>{t.nav.buyers}</a>
         <a href={href('/blog')} onClick={() => closeMenu()} aria-current={page === 'blog' || page === 'article' ? 'page' : undefined}>{getBlogCopy(market.language).nav}</a>

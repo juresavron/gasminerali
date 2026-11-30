@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useRouter } from '@tanstack/react-router';
-import InquiryForm, { type InquiryRole } from './InquiryForm';
+import InquiryForm, { type InquiryRole, type InquiryDefaults } from './InquiryForm';
 import { getCopy } from './i18n/copy';
 import { localizedPath, isDevelopmentHost, type Market } from './tenants';
 import { jsonLd, organizationSchema, websiteSchema } from './lib/seo';
@@ -16,6 +16,7 @@ import { MaterialGuide } from './blog/BlogPages';
 import { NewsletterSignup } from './newsletter/NewsletterSignup';
 import { TrafficTracker } from './analytics/TrafficTracker';
 import { sendTraffic } from './analytics/client';
+import { CurrentOffers } from './offers/CurrentOffers';
 
 type Props = { market: Market; page?: PageKind; materialSlug?: string; articleId?: string; requestUrl: string };
 
@@ -24,12 +25,12 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
   const nonce = useRouter().options.ssr?.nonce;
   const preview = isDevelopmentHost(new URL(requestUrl).hostname);
   const materialIndex = Math.max(0, copy.materials.findIndex(material => material.slug === materialSlug));
-  const [inquiry, setInquiry] = useState<{ role: InquiryRole; material?: MaterialValue } | null>(null);
+  const [inquiry, setInquiry] = useState<{ role: InquiryRole; material?: MaterialValue; defaults?: InquiryDefaults } | null>(null);
   const closeInquiry = useCallback(() => setInquiry(null), []);
   const href = (path: string) => localizedPath(market, path) + (preview ? '?market=' + market.id : '');
-  const onInquiry = (role: InquiryRole, material?: MaterialValue) => {
+  const onInquiry = (role: InquiryRole, material?: MaterialValue, defaults?: InquiryDefaults) => {
     if (!preview) sendTraffic(new URL(requestUrl).pathname, role === 'sell' ? 'seller_open' : 'buyer_open');
-    setInquiry({ role, material });
+    setInquiry({ role, material, defaults });
   };
   const content = { copy, href, onInquiry };
   const schemas = [organizationSchema(market), websiteSchema(market)];
@@ -41,16 +42,16 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
     <TrafficTracker market={market} requestUrl={requestUrl} />
     <SiteHeader market={market} page={page} copy={copy} href={href} overlayOpen={Boolean(inquiry)} />
     <main id="main" tabIndex={-1}>
-      {page === 'home' ? <HomePage {...content} blog={<BlogPreview {...content} market={market} />} />
+      {page === 'home' ? <HomePage {...content} offers={<CurrentOffers {...content} market={market} />} blog={<BlogPreview {...content} market={market} />} />
         : page === 'blog' ? <BlogPage {...content} market={market} />
         : page === 'article' && article ? <ArticlePage {...content} market={market} article={article} />
         : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} guide={<MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} />} />
-        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} /> : null}
+        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} offers={page === 'buy' ? <CurrentOffers {...content} market={market} /> : undefined} /> : null}
     </main>
     <NewsletterSignup market={market} privacyHref={href('/privacy')} />
     <SiteFooter copy={copy} href={href} market={market} />
     {!inquiry && <WhatsAppContact floating />}
-    {inquiry && <InquiryForm role={inquiry.role} language={market.language} initialMaterial={inquiry.material} onClose={closeInquiry} privacyHref={href('/privacy')} />}
+    {inquiry && <InquiryForm role={inquiry.role} language={market.language} initialMaterial={inquiry.material} initialDetails={inquiry.defaults} onClose={closeInquiry} privacyHref={href('/privacy')} />}
     <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
   </>;
 }

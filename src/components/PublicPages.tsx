@@ -5,9 +5,10 @@ import { materialValue, type PageContentProps } from './types';
 import type { ReactNode } from 'react';
 
 /** Three sections: what GAS trades, the materials, and the two commercial journeys. */
-export function HomePage({ blog, ...content }: PageContentProps & { blog?: ReactNode }) {
+export function HomePage({ blog, offers, ...content }: PageContentProps & { blog?: ReactNode; offers?: ReactNode }) {
   return <>
     <HomeHero {...content} />
+    {offers}
     <MaterialCatalog {...content} />
     <TradePartners {...content} />
     {blog}
@@ -15,9 +16,10 @@ export function HomePage({ blog, ...content }: PageContentProps & { blog?: React
 }
 
 /** Keep every inquiry action on a commercial landing page in the visitor's chosen role. */
-export function TradePage({ role, ...content }: PageContentProps & { role: 'sell' | 'buy' }) {
+export function TradePage({ role, offers, ...content }: PageContentProps & { role: 'sell' | 'buy'; offers?: ReactNode }) {
   return <>
     <InnerHero {...content} page={role} materialIndex={0} />
+    {offers}
     <MaterialCatalog {...content} inquiryRole={role} enableInquiry excludePurchaseOnly={role === 'buy'} />
     <TradeContact copy={content.copy} onInquiry={content.onInquiry} role={role} />
   </>;
