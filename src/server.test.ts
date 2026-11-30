@@ -16,6 +16,16 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs())
 
 describe('Worker dispatch boundary', () => {
+  it('uses edge country instead of injected headers and excludes verified bots', async () => {
+    const { default: server } = await import('./server'); runtime.businessComplete = true;
+    const request = new Request('https://italy.example/api/analytics', {method:'POST',headers:{'x-gas-country':'US'},body:'{}'});
+    Object.defineProperty(request,'cf',{value:{country:'SI'}});
+    await server.fetch(request);expect(runtime.dispatch.mock.calls[0][0].headers.get('x-gas-country')).toBe('SI');
+    runtime.dispatch.mockClear();
+    const bot = new Request('https://italy.example/api/analytics',{method:'POST',body:'{}'});
+    Object.defineProperty(bot,'cf',{value:{country:'US',botManagement:{verifiedBot:true,score:1}}});
+    const response=await server.fetch(bot);expect(await response.json()).toEqual({accepted:false});expect(runtime.dispatch).not.toHaveBeenCalled();
+  });
   it('consumes oversized bodies before rejecting encoded paths, unused verbs or unknown hosts', async () => {
     const { default: server } = await import('./server')
     for (const [url, method] of [

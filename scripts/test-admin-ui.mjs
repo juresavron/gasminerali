@@ -92,7 +92,7 @@ function installMock() {
   }
   const client = {
     from: table => new Builder(table),
-    rpc(name,params) {state.rpcs.push({name,params});return {abortSignal:async signal=>{await delay(0,signal);if(state.failDashboard)return failure(state.failDashboard,state.failDashboard===401?'PGRST301':state.failDashboard===403?'42501':'TEST_ERROR');const days=params._days;return response({totals:{pageViews:96,inquiries:12,sellerOffers:7,buyerRequests:5,newSubscribers:8,activeSubscribers:24,unsubscribed:2,openInquiries:4},series:Array.from({length:days},(_,i)=>({day:new Date(Date.UTC(2026,10,29-days+1+i)).toISOString().slice(0,10),views:i%9,inquiries:i%3,signups:i%2})),pages:[{page:'/',views:60},{page:'/buy-pet',views:36}],sources:[{source:'search',views:70},{source:'direct',views:26}],devices:[{device:'mobile',views:71},{device:'desktop',views:25}],markets:[{site_id:'si',views:80},{site_id:'it',views:16}],latestViewAt:'2026-11-29T12:00:00Z'})}} },
+    rpc(name,params) {state.rpcs.push({name,params});return {abortSignal:async signal=>{await delay(0,signal);if(state.failDashboard)return failure(state.failDashboard,state.failDashboard===401?'PGRST301':state.failDashboard===403?'42501':'TEST_ERROR');const days=params._days;return response({totals:{visitors:32,sessions:40,activeVisitors:3,engagedSessions:20,contactClicks:9,legacyPageViews:188,testInquiries:2,pageViews:96,inquiries:12,sellerOffers:7,buyerRequests:5,newSubscribers:8,activeSubscribers:24,unsubscribed:2,openInquiries:4},series:Array.from({length:days},(_,i)=>({day:new Date(Date.UTC(2026,10,29-days+1+i)).toISOString().slice(0,10),views:i%9,visitors:i%4,sessions:i%5})),pages:[{page:'/',views:60},{page:'/buy-pet',views:36}],sources:[{source:'google',channel:'search',visitors:25,views:70},{source:'direct',channel:'direct',visitors:7,views:26}],devices:[{device:'mobile',views:71},{device:'desktop',views:25}],markets:[{site_id:'si',visitors:25,sessions:32,views:80},{site_id:'it',visitors:7,sessions:8,views:16}],countries:[{country:'SI',visitors:20,views:60}],campaigns:[{campaign:'weekly-pet',source:'email',visitors:4,views:12}],actions:[{action:'whatsapp',clicks:9,visitors:6}],measurementStartedAt:'2026-11-29T12:00:00Z',latestViewAt:'2026-11-29T12:00:00Z'})}} },
     auth: {
       onAuthStateChange(callback) {
         callbacks.add(callback)
@@ -389,6 +389,13 @@ try {
     await page.waitForFunction(()=>window.__adminMock.state.rpcs.some(r=>r.params._days===7))
     await page.getByLabel('Izberi trg',{exact:true}).selectOption('it')
     await page.waitForFunction(()=>window.__adminMock.state.rpcs.some(r=>r.params._site_id==='it'&&r.params._days===7))
+    assert.ok(await page.getByText('Obiskovalci', {exact:true}).count() > 0)
+    await page.getByRole('heading',{name:'Države obiskovalcev',exact:true}).waitFor()
+    const reportDownload=page.waitForEvent('download')
+    await page.getByRole('button',{name:'Izvozi CSV',exact:true}).click()
+    const reportFile=await reportDownload
+    const reportCsv=await readFile(await reportFile.path(),'utf8')
+    assert.ok(reportCsv.includes('Obiskovalci') && reportCsv.includes('Europe/Ljubljana'))
     await page.getByText('Prikaži podatke',{exact:true}).click()
     assert.equal(await page.locator('.dashboard-data tbody tr').count(),7)
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)

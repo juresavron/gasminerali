@@ -460,7 +460,7 @@ test('the supplier-preform migration preserves hardened receipts and existing wo
 
   await applyMigrations(db, previousMigration);
   const after = (await db.query('select * from public.pet_inquiries where id=$1', [receipt])).rows[0];
-  assert.deepEqual(after, before, 'A function-only migration must preserve stored business data and receipt metadata');
+  assert.deepEqual(after, { ...before, is_test: false }, 'Migrations preserve stored business data and receipt metadata, adding the non-test default');
   await db.exec('set role anon');
   const replay = (await db.query('select public.submit_pet_inquiry($1, $2::jsonb, $3::uuid) as id', ['it', JSON.stringify(body), key])).rows[0].id;
   assert.equal(replay, receipt, 'Retries issued before 004 must keep the same receipt afterward');

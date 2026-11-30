@@ -1,12 +1,57 @@
 const notices: Record<string, { heading: string; paragraphs: string[] }> = {
-  sl: { heading: 'Ogledi strani in hramba v brskalniku', paragraphs: ['Za pregled obiska štejemo oglede javnih strani po trgu, vrsti strani, dnevu, splošnem viru prometa in vrsti naprave. Merjenje ne uporablja piškotkov, trajnih identifikatorjev obiskovalcev, naslovov IP, celotnih napotitvenih naslovov ali parametrov povezav. Upošteva nastavitvi Do Not Track in Global Privacy Control. Statistika prikazuje največ 90 dni ogledov. Prijava administratorja uporablja nujno hrambo v brskalniku za sejo. Obiskovalec za povpraševanje ali prijavo na ponudbo ne potrebuje računa.'] },
-  en: { heading: 'Page counts and browser storage', paragraphs: ['For the traffic overview we count public page views by market, page type, day, general traffic source and device type. Measurement uses no cookies, persistent visitor identifiers, IP addresses, full referrer URLs or link parameters. Do Not Track and Global Privacy Control preferences are respected. Reports cover up to 90 days of page views. Administrator sign-in uses essential browser storage for the session. Visitors need no account to inquire or subscribe.'] },
-  it: { heading: 'Conteggio delle pagine e memoria del browser', paragraphs: ['Per il riepilogo del traffico contiamo le visualizzazioni delle pagine pubbliche per mercato, tipo di pagina, giorno, fonte generale e dispositivo. La misurazione non usa cookie, identificatori persistenti dei visitatori, indirizzi IP, URL completi di provenienza o parametri dei link. Rispetta Do Not Track e Global Privacy Control. I rapporti coprono fino a 90 giorni di visualizzazioni. L’accesso degli amministratori usa la memoria essenziale del browser per la sessione. Non serve un account per inviare richieste o iscriversi.'] },
-  hu: { heading: 'Oldalmegtekintések és böngészőtárolás', paragraphs: ['A forgalmi áttekintéshez a nyilvános oldalak megtekintéseit piac, oldaltípus, nap, általános forrás és eszköztípus szerint számoljuk. A mérés nem használ sütiket, tartós látogatói azonosítókat, IP-címeket, teljes hivatkozó URL-eket vagy hivatkozási paramétereket. Tiszteletben tartja a Do Not Track és Global Privacy Control beállításokat. A jelentések legfeljebb 90 nap megtekintéseit mutatják. Az adminisztrátori belépés alapvető böngészőtárolást használ. Érdeklődéshez vagy feliratkozáshoz nem kell fiók.'] },
-  hr: { heading: 'Pregledi stranica i pohrana u pregledniku', paragraphs: ['Za pregled prometa brojimo preglede javnih stranica po tržištu, vrsti stranice, danu, općem izvoru i uređaju. Mjerenje ne koristi kolačiće, trajne identifikatore posjetitelja, IP adrese, potpune adrese preporuke ili parametre poveznica. Poštujemo Do Not Track i Global Privacy Control. Izvještaji prikazuju do 90 dana pregleda. Prijava administratora koristi nužnu pohranu za sesiju. Za upit ili prijavu na ponudu nije potreban račun.'] },
-  cs: { heading: 'Počty zobrazení a úložiště prohlížeče', paragraphs: ['Pro přehled návštěvnosti počítáme zobrazení veřejných stránek podle trhu, typu stránky, dne, obecného zdroje a typu zařízení. Měření nepoužívá cookies, trvalé identifikátory návštěvníků, IP adresy, úplné odkazující URL ani parametry odkazů. Respektuje Do Not Track a Global Privacy Control. Přehledy zahrnují až 90 dní zobrazení. Přihlášení správce využívá nezbytné úložiště pro relaci. K poptávce nebo odběru není třeba účet.'] },
-  sk: { heading: 'Počty zobrazení a úložisko prehliadača', paragraphs: ['Pre prehľad návštevnosti počítame zobrazenia verejných stránok podľa trhu, typu stránky, dňa, všeobecného zdroja a typu zariadenia. Meranie nepoužíva cookies, trvalé identifikátory návštevníkov, IP adresy, úplné odkazujúce URL ani parametre odkazov. Rešpektuje Do Not Track a Global Privacy Control. Prehľady zahŕňajú až 90 dní zobrazení. Prihlásenie správcu využíva nevyhnutné úložisko pre reláciu. Na dopyt alebo odber netreba účet.'] },
-  sr: { heading: 'Pregledi stranica i skladištenje u pregledaču', paragraphs: ['Za pregled saobraćaja brojimo preglede javnih stranica po tržištu, vrsti stranice, danu, opštem izvoru i uređaju. Merenje ne koristi kolačiće, trajne identifikatore posetilaca, IP adrese, potpune adrese preporuke ili parametre linkova. Poštujemo Do Not Track i Global Privacy Control. Izveštaji prikazuju do 90 dana pregleda. Prijava administratora koristi neophodno skladištenje za sesiju. Za upit ili prijavu na ponudu nije potreban nalog.'] },
-  de: { heading: 'Seitenaufrufe und Browserspeicher', paragraphs: ['Für die Verkehrsübersicht zählen wir öffentliche Seitenaufrufe nach Markt, Seitentyp, Tag, allgemeiner Quelle und Gerätetyp. Die Messung verwendet keine Cookies, dauerhaften Besucherkennungen, IP-Adressen, vollständigen Referrer-URLs oder Linkparameter. Do Not Track und Global Privacy Control werden berücksichtigt. Berichte umfassen bis zu 90 Tage. Die Administratoranmeldung nutzt notwendigen Browserspeicher für die Sitzung. Für Anfragen oder die Anmeldung zu Angeboten ist kein Konto erforderlich.'] },
+  "sl": {
+    "heading": "Analitika obiska in hramba v brskalniku",
+    "paragraphs": [
+      "Obisk merimo z naključnim identifikatorjem brskalnika za posamezno domeno (do 90 dni) in identifikatorjem obiska, ki poteče po 30 minutah neaktivnosti. Shranjujeta se v lokalni shrambi brskalnika, brez analitičnih piškotkov. Beležimo vrsto strani, splošni vir, oznako kampanje, napravo, državo in klike na kontaktne gumbe. Ne shranjujemo naslovov IP, celotnih napotitvenih povezav ali podatkov neoddanih obrazcev. Upoštevamo Do Not Track in Global Privacy Control. Merjenje lahko izklopite s povezavo ?analytics=off; brisanje lokalne shrambe ponastavi identifikator. Dogodke hranimo največ 90 dni. Prijava administratorja uporablja nujno shrambo za sejo."
+    ]
+  },
+  "en": {
+    "heading": "Visitor analytics and browser storage",
+    "paragraphs": [
+      "We measure visits using a random browser identifier per domain (up to 90 days) and a visit identifier that expires after 30 minutes of inactivity. These use local browser storage, without analytics cookies. We record page type, general source, campaign label, device, country and contact-button clicks. We do not store IP addresses, full referrer URLs or unsubmitted form details. Do Not Track and Global Privacy Control are respected. Use ?analytics=off to disable measurement; clearing local storage resets the identifier. Events are retained for up to 90 days. Administrator sign-in uses essential session storage."
+    ]
+  },
+  "it": {
+    "heading": "Analisi delle visite e memoria del browser",
+    "paragraphs": [
+      "Misuriamo le visite con un identificatore casuale del browser per dominio (fino a 90 giorni) e un identificatore della visita che scade dopo 30 minuti di inattività. Usiamo la memoria locale del browser, senza cookie analitici. Registriamo tipo di pagina, fonte generale, etichetta della campagna, dispositivo, paese e clic sui contatti. Non conserviamo indirizzi IP, URL completi di provenienza o moduli non inviati. Rispettiamo Do Not Track e Global Privacy Control. Per disattivare la misurazione usate ?analytics=off; cancellare la memoria locale azzera l’identificatore. Conserviamo gli eventi per un massimo di 90 giorni. L’accesso amministrativo usa la memoria essenziale della sessione."
+    ]
+  },
+  "hr": {
+    "heading": "Analitika posjeta i pohrana u pregledniku",
+    "paragraphs": [
+      "Posjete mjerimo nasumičnim identifikatorom preglednika po domeni (do 90 dana) i identifikatorom posjeta koji istječe nakon 30 minuta neaktivnosti. Koristimo lokalnu pohranu preglednika, bez analitičkih kolačića. Bilježimo vrstu stranice, opći izvor, oznaku kampanje, uređaj, državu i klikove na kontakt. Ne pohranjujemo IP adrese, pune adrese preporuke ili neposlane obrasce. Poštujemo Do Not Track i Global Privacy Control. Mjerenje možete isključiti pomoću ?analytics=off; brisanje lokalne pohrane poništava identifikator. Događaje čuvamo najviše 90 dana. Prijava administratora koristi nužnu pohranu sesije."
+    ]
+  },
+  "sr": {
+    "heading": "Analitika poseta i skladištenje u pregledaču",
+    "paragraphs": [
+      "Posete merimo nasumičnim identifikatorom pregledača po domenu (do 90 dana) i identifikatorom posete koji ističe nakon 30 minuta neaktivnosti. Koristimo lokalno skladište pregledača, bez analitičkih kolačića. Beležimo vrstu stranice, opšti izvor, oznaku kampanje, uređaj, državu i klikove na kontakt. Ne čuvamo IP adrese, pune adrese preporuke ili neposlate obrasce. Poštujemo Do Not Track i Global Privacy Control. Merenje možete isključiti pomoću ?analytics=off; brisanje lokalnog skladišta poništava identifikator. Događaje čuvamo najviše 90 dana. Prijava administratora koristi neophodno skladište sesije."
+    ]
+  },
+  "de": {
+    "heading": "Besuchsanalyse und Browserspeicher",
+    "paragraphs": [
+      "Wir messen Besuche mit einer zufälligen Browserkennung je Domain (bis zu 90 Tage) und einer Besuchskennung, die nach 30 Minuten Inaktivität abläuft. Dafür nutzen wir lokalen Browserspeicher ohne Analyse-Cookies. Erfasst werden Seitentyp, allgemeine Quelle, Kampagnenbezeichnung, Gerät, Land und Kontaktklicks. IP-Adressen, vollständige Referrer-URLs und nicht abgesendete Formulare werden nicht gespeichert. Do Not Track und Global Privacy Control werden berücksichtigt. Mit ?analytics=off können Sie die Messung ausschalten; das Löschen des lokalen Speichers setzt die Kennung zurück. Ereignisse werden höchstens 90 Tage gespeichert. Die Administratoranmeldung nutzt notwendigen Sitzungsspeicher."
+    ]
+  },
+  "hu": {
+    "heading": "Látogatási statisztika és böngészőtárolás",
+    "paragraphs": [
+      "A látogatásokat domainenként véletlenszerű böngészőazonosítóval (legfeljebb 90 napig) és 30 perc inaktivitás után lejáró látogatásazonosítóval mérjük. Helyi böngészőtárhelyet használunk, analitikai sütik nélkül. Az oldal típusát, általános forrást, kampánycímkét, eszközt, országot és a kapcsolatfelvételi kattintásokat rögzítjük. IP-címet, teljes hivatkozó URL-t és el nem küldött űrlapadatokat nem tárolunk. Tiszteletben tartjuk a Do Not Track és Global Privacy Control beállításokat. A mérés a ?analytics=off paraméterrel kikapcsolható; a helyi tárhely törlése visszaállítja az azonosítót. Az eseményeket legfeljebb 90 napig őrizzük. Az adminisztrátori bejelentkezés alapvető munkamenet-tárolást használ."
+    ]
+  },
+  "cs": {
+    "heading": "Analýza návštěv a úložiště prohlížeče",
+    "paragraphs": [
+      "Návštěvy měříme náhodným identifikátorem prohlížeče pro každou doménu (až 90 dní) a identifikátorem návštěvy, který vyprší po 30 minutách nečinnosti. Používáme místní úložiště prohlížeče bez analytických cookies. Zaznamenáváme typ stránky, obecný zdroj, označení kampaně, zařízení, zemi a kliknutí na kontakty. Neukládáme IP adresy, úplné odkazující URL ani neodeslané formuláře. Respektujeme Do Not Track a Global Privacy Control. Měření lze vypnout pomocí ?analytics=off; vymazání místního úložiště obnoví identifikátor. Události uchováváme nejvýše 90 dní. Přihlášení správce využívá nezbytné úložiště relace."
+    ]
+  },
+  "sk": {
+    "heading": "Analýza návštev a úložisko prehliadača",
+    "paragraphs": [
+      "Návštevy meriame náhodným identifikátorom prehliadača pre každú doménu (až 90 dní) a identifikátorom návštevy, ktorý vyprší po 30 minútach nečinnosti. Používame miestne úložisko prehliadača bez analytických cookies. Zaznamenávame typ stránky, všeobecný zdroj, označenie kampane, zariadenie, krajinu a kliknutia na kontakty. Neukladáme IP adresy, úplné odkazujúce URL ani neodoslané formuláre. Rešpektujeme Do Not Track a Global Privacy Control. Meranie možno vypnúť pomocou ?analytics=off; vymazanie miestneho úložiska obnoví identifikátor. Udalosti uchovávame najviac 90 dní. Prihlásenie správcu využíva nevyhnutné úložisko relácie."
+    ]
+  }
 };
 export function getAnalyticsPrivacy(language: string) { return notices[language] ?? notices.en; }

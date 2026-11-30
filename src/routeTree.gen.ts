@@ -11,14 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BuyPetRouteImport } from './routes/buy-pet'
 import { Route as PhotoCreditsRouteImport } from './routes/photo-credits'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SellPetRouteImport } from './routes/sell-pet'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
+import { Route as ApiAnalyticsRouteImport } from './routes/api.analytics'
 import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
+import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as MaterialsSlugRouteImport } from './routes/materials.$slug'
+import { Route as ApiNewsletterSubscribeRouteImport } from './routes/api.newsletter.subscribe'
+import { Route as ApiNewsletterUnsubscribeRouteImport } from './routes/api.newsletter.unsubscribe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuyPetRoute = BuyPetRouteImport.update({
@@ -60,9 +71,24 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAnalyticsRoute = ApiAnalyticsRouteImport.update({
+  id: '/api/analytics',
+  path: '/api/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiInquiriesRoute = ApiInquiriesRouteImport.update({
   id: '/api/inquiries',
   path: '/api/inquiries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaterialsSlugRoute = MaterialsSlugRouteImport.update({
@@ -70,94 +96,147 @@ const MaterialsSlugRoute = MaterialsSlugRouteImport.update({
   path: '/materials/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiNewsletterSubscribeRoute = ApiNewsletterSubscribeRouteImport.update({
+  id: '/api/newsletter/subscribe',
+  path: '/api/newsletter/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNewsletterUnsubscribeRoute =
+  ApiNewsletterUnsubscribeRouteImport.update({
+    id: '/api/newsletter/unsubscribe',
+    path: '/api/newsletter/unsubscribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/blog': typeof BlogRoute
   '/buy-pet': typeof BuyPetRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sell-pet': typeof SellPetRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unsubscribe': typeof UnsubscribeRoute
+  '/api/analytics': typeof ApiAnalyticsRoute
   '/api/inquiries': typeof ApiInquiriesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/materials/$slug': typeof MaterialsSlugRoute
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/blog': typeof BlogRoute
   '/buy-pet': typeof BuyPetRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sell-pet': typeof SellPetRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unsubscribe': typeof UnsubscribeRoute
+  '/api/analytics': typeof ApiAnalyticsRoute
   '/api/inquiries': typeof ApiInquiriesRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/materials/$slug': typeof MaterialsSlugRoute
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/blog': typeof BlogRoute
   '/buy-pet': typeof BuyPetRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sell-pet': typeof SellPetRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unsubscribe': typeof UnsubscribeRoute
+  '/api/analytics': typeof ApiAnalyticsRoute
   '/api/inquiries': typeof ApiInquiriesRoute
+  '/blog_/$slug': typeof BlogSlugRoute
   '/materials/$slug': typeof MaterialsSlugRoute
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
+    | '/blog'
     | '/buy-pet'
     | '/photo-credits'
     | '/privacy'
     | '/robots.txt'
     | '/sell-pet'
     | '/sitemap.xml'
+    | '/unsubscribe'
+    | '/api/analytics'
     | '/api/inquiries'
+    | '/blog/$slug'
     | '/materials/$slug'
+    | '/api/newsletter/subscribe'
+    | '/api/newsletter/unsubscribe'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
+    | '/blog'
     | '/buy-pet'
     | '/photo-credits'
     | '/privacy'
     | '/robots.txt'
     | '/sell-pet'
     | '/sitemap.xml'
+    | '/unsubscribe'
+    | '/api/analytics'
     | '/api/inquiries'
+    | '/blog/$slug'
     | '/materials/$slug'
+    | '/api/newsletter/subscribe'
+    | '/api/newsletter/unsubscribe'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/blog'
     | '/buy-pet'
     | '/photo-credits'
     | '/privacy'
     | '/robots.txt'
     | '/sell-pet'
     | '/sitemap.xml'
+    | '/unsubscribe'
+    | '/api/analytics'
     | '/api/inquiries'
+    | '/blog_/$slug'
     | '/materials/$slug'
+    | '/api/newsletter/subscribe'
+    | '/api/newsletter/unsubscribe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  BlogRoute: typeof BlogRoute
   BuyPetRoute: typeof BuyPetRoute
   PhotoCreditsRoute: typeof PhotoCreditsRoute
   PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SellPetRoute: typeof SellPetRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
+  ApiAnalyticsRoute: typeof ApiAnalyticsRoute
   ApiInquiriesRoute: typeof ApiInquiriesRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   MaterialsSlugRoute: typeof MaterialsSlugRoute
+  ApiNewsletterSubscribeRoute: typeof ApiNewsletterSubscribeRoute
+  ApiNewsletterUnsubscribeRoute: typeof ApiNewsletterUnsubscribeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buy-pet': {
@@ -218,11 +304,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/analytics': {
+      id: '/api/analytics'
+      path: '/api/analytics'
+      fullPath: '/api/analytics'
+      preLoaderRoute: typeof ApiAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/inquiries': {
       id: '/api/inquiries'
       path: '/api/inquiries'
       fullPath: '/api/inquiries'
       preLoaderRoute: typeof ApiInquiriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/$slug': {
+      id: '/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/materials/$slug': {
@@ -232,20 +339,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaterialsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/newsletter/subscribe': {
+      id: '/api/newsletter/subscribe'
+      path: '/api/newsletter/subscribe'
+      fullPath: '/api/newsletter/subscribe'
+      preLoaderRoute: typeof ApiNewsletterSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/newsletter/unsubscribe': {
+      id: '/api/newsletter/unsubscribe'
+      path: '/api/newsletter/unsubscribe'
+      fullPath: '/api/newsletter/unsubscribe'
+      preLoaderRoute: typeof ApiNewsletterUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  BlogRoute: BlogRoute,
   BuyPetRoute: BuyPetRoute,
   PhotoCreditsRoute: PhotoCreditsRoute,
   PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SellPetRoute: SellPetRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
+  ApiAnalyticsRoute: ApiAnalyticsRoute,
   ApiInquiriesRoute: ApiInquiriesRoute,
+  BlogSlugRoute: BlogSlugRoute,
   MaterialsSlugRoute: MaterialsSlugRoute,
+  ApiNewsletterSubscribeRoute: ApiNewsletterSubscribeRoute,
+  ApiNewsletterUnsubscribeRoute: ApiNewsletterUnsubscribeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
