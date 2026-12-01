@@ -24,17 +24,19 @@ export function attribution(referrer: string, href: string): Attribution {
   const utm = (params.get('utm_source') ?? '').toLowerCase();
   let host = ''; try { host = new URL(referrer).hostname.toLowerCase(); } catch { /* Direct visit. */ }
   const aliases: Record<string, string> = { google: 'google', gads: 'google', bing: 'bing', ddg: 'duckduckgo', duckduckgo: 'duckduckgo', linkedin: 'linkedin', li: 'linkedin', facebook: 'facebook', fb: 'facebook', instagram: 'instagram', ig: 'instagram', whatsapp: 'whatsapp', wa: 'whatsapp', newsletter: 'email', email: 'email', chatgpt: 'ai', perplexity: 'ai' };
+  const googleClick = ['gclid', 'dclid', 'wbraid', 'gbraid'].some(key => Boolean(params.get(key)));
   let source = aliases[utm];
-  if (!source && (params.has('gclid') || params.has('gad_source'))) source = 'google';
+  if (!source && (googleClick || params.has('gad_source'))) source = 'google';
   if (!source && params.has('msclkid')) source = 'bing';
   if (!source && params.has('fbclid')) source = 'facebook';
   if (!source && /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com)$/.test(host)) source = 'ai';
   if (!source && /(^|\.)(mail\.google\.com|outlook\.live\.com|outlook\.office\.com|mail\.proton\.me)$/.test(host)) source = 'email';
-  if (!source && /(^|\.)google\.(com|[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(host)) source = 'google';
+  if (!source && (/^android-app:\/\/com\.google\.android\.googlequicksearchbox(?:\/|$)/i.test(referrer)
+    || /(^|\.)google\.(com|[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(host))) source = 'google';
   if (!source) for (const [pattern, name] of [[/(^|\.)bing\.com$/, 'bing'], [/(^|\.)duckduckgo\.com$/, 'duckduckgo'], [/(^|\.)(linkedin\.com|lnkd\.in)$/, 'linkedin'], [/(^|\.)(facebook\.com|messenger\.com)$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)(wa\.me|whatsapp\.com)$/, 'whatsapp']] as const) if (pattern.test(host)) { source = name; break; }
   source ||= trafficSource(referrer, url.hostname);
   if (source === 'internal') source = 'direct';
-  const paid = /^(cpc|ppc|paid|paid_social|display)$/i.test(params.get('utm_medium') ?? '') || ['gclid', 'msclkid'].some(key => params.has(key));
+  const paid = /^(cpc|ppc|paid|paid_social|display)$/i.test(params.get('utm_medium') ?? '') || googleClick || Boolean(params.get('msclkid')) || params.has('gad_source');
   const channel = paid ? 'paid' : ['google', 'bing', 'duckduckgo', 'search'].includes(source) ? 'search' : ['linkedin', 'facebook', 'instagram', 'whatsapp', 'social'].includes(source) ? 'social' : source;
   return { source, channel, campaign: campaignLabel(params.get('utm_campaign')) };
 }
@@ -69,6 +71,12 @@ export function trafficIdentity(now = Date.now()) {
   } catch { /* Blocked or corrupt storage uses memory. */ }
   if (!visitor || now < visitor.at || now - visitor.at >= VISITOR_TTL) visitor = { id: crypto.randomUUID(), at: now };
   if (!session || now < session.at || now - session.at >= SESSION_TTL) session = { id: crypto.randomUUID(), at: now, ...attribution(document.referrer, location.href) };
+  // A later search/campaign arrival must not stay hidden behind a direct session.
+  // Retain visitor/session identity and never downgrade a known source on internal navigation.
+  if (session.source === 'direct') {
+    const arrival = attribution(document.referrer, location.href);
+    if (arrival.source !== 'direct') session = { ...session, ...arrival };
+  }
   session = { ...session, at: now };
   memoryVisitor = visitor; memorySession = session;
   try { localStorage.setItem(VISITOR_KEY, JSON.stringify(visitor)); localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch { /* Memory still stable. */ }

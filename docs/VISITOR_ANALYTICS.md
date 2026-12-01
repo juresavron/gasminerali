@@ -23,3 +23,11 @@ The original `pet_page_events` rows remain separate, labelled as historical page
 Apply `20261130162000_pet_visitor_analytics.sql` before promoting the new Worker. The change is additive, and the old recording/reporting functions remain available to the prior release. Build and upload through the existing manual Cloudflare Builds pipeline, then promote only the tested version. There are no domain or DNS changes.
 
 Unit tests cover browser/session reuse, expiry, source retention, campaign classification, privacy/admin exclusions, intake filters and trusted edge country. Database tests cover distinct browsers versus sessions, retry deduplication, contact clicks, date/market filters, retention, anonymous/non-admin isolation and legacy history. The admin browser fixture covers responsive dashboards, range/market changes, CSV export and failure states.
+
+## Attribution review — 1 December 2026
+
+Google web and local-domain referrers are recognised without UTM tags. The Android Google app referrer is also recognised. Google Ads identifiers (`gclid`, `dclid`, `wbraid`, `gbraid`) identify paid traffic without retaining their values. A newly identifiable source upgrades an active direct/unknown session while retaining its browser/session identity; subsequent internal navigation retains that source.
+
+The dashboard labels missing attribution as “Neposredno / neznan vir”. This includes requests whose source was suppressed, not just typed URLs. Existing records contain only the classified source, so no historical direct visits can honestly be reassigned to Google. One page view per browser/session, geographic mismatch and absent contact actions suggest low-quality or automated traffic but do not prove that an individual visit is a bot.
+
+Google's documented referrer patterns and limitations: https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic/

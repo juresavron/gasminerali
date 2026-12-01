@@ -40,3 +40,44 @@ it('classifies campaigns, search, AI and mail without retaining private referrer
   expect(campaignLabel('email@example.com')).toBeNull(); expect(campaignLabel('https://private.example')).toBeNull();
   expect(attribution('', 'https://petplastika-si.eu/?gclid=never-store-this')).toEqual({source:'google',channel:'paid',campaign:null});
 });
+
+it.each([
+  'https://www.google.com/', 'https://www.google.si/', 'https://www.google.it/',
+  'https://www.google.co.uk/', 'https://www.google.com.au/',
+  'android-app://com.google.android.googlequicksearchbox/https/www.google.com',
+])('recognises Google search referrer %s without campaign tags', async referrer => {
+  const { attribution } = await import('./client');
+  expect(attribution(referrer, 'https://petplastika-si.eu/')).toEqual({source:'google',channel:'search',campaign:null});
+});
+it.each(['gclid','dclid','wbraid','gbraid'])('keeps Google Ads identifier %s separate from organic search', async key => {
+  const { attribution } = await import('./client');
+  expect(attribution('', 'https://petplastika-si.eu/?' + key + '=private-click-id')).toEqual({source:'google',channel:'paid',campaign:null});
+});
+it('does not recognise lookalike domains as Google search', async () => {
+  const { attribution } = await import('./client');
+  expect(attribution('https://google.com.example.org/', 'https://petplastika-si.eu/').source).toBe('referral');
+  expect(attribution('https://notgoogle.com/', 'https://petplastika-si.eu/').source).toBe('referral');
+});
+it('upgrades a direct session on a later Google arrival and retains it on navigation', async () => {
+  const { trafficIdentity } = await import('./client');
+  const now=Date.now();
+  vi.stubGlobal('location',new URL('https://petplastika-si.eu/'));
+  vi.stubGlobal('document',{referrer:''});
+  const direct=trafficIdentity(now);
+  expect(direct.source).toBe('direct');
+  vi.stubGlobal('document',{referrer:'https://www.google.si/'});
+  const google=trafficIdentity(now+1000);
+  expect(google).toEqual({...direct,source:'google',channel:'search'});
+  vi.stubGlobal('location',new URL('https://petplastika-si.eu/blog'));
+  vi.stubGlobal('document',{referrer:'https://petplastika-si.eu/'});
+  expect(trafficIdentity(now+2000)).toEqual(google);
+});
+it('recovers Google attribution from a persisted direct session after a new document loads', async () => {
+  const now=Date.now();
+  const visitorId=crypto.randomUUID(),sessionId=crypto.randomUUID();
+  values.set('gas_visitor_v2',JSON.stringify({id:visitorId,at:now}));
+  values.set('gas_session_v2',JSON.stringify({id:sessionId,at:now,source:'direct',channel:'direct',campaign:null}));
+  vi.stubGlobal('location',new URL('https://petplastika-si.eu/'));
+  const { trafficIdentity }=await import('./client');
+  expect(trafficIdentity(now+1000)).toEqual({visitorId,sessionId,source:'google',channel:'search',campaign:null});
+});
