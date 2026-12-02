@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const base = process.env.UI_BASE_URL ?? 'http://127.0.0.1:3001';
+assert.ok(['localhost', '127.0.0.1'].includes(new URL(base).hostname), 'Use the isolated local fixture.');
+const markets = { si: 'PET plastika', it: 'Plastica PET', hu: 'PET műanyag', hr: 'PET plastika', cz: 'PET plast', sk: 'PET plast', rs: 'PET plastika', at: 'PET-Kunststoff', de: 'PET-Kunststoff' };
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, headless: true });
+let layouts = 0;
+try {
+  for (const [market, term] of Object.entries(markets)) {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const route of ['/', '/buy-pet']) {
+      const url = `${base}${route}?market=${market}`;
+      // The buying guide and search heading must exist before JavaScript runs.
+      const response = await page.request.get(url);
+      assert.equal(response.status(), 200);
+      const html = await response.text();
+      assert.ok(html.includes('id="pet-guide-heading"'), `${market}/${route}: server-rendered guide`);
+      const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, '') ?? '';
+      assert.ok(heading.toLocaleLowerCase().includes(term.toLocaleLowerCase().replace(/a$/, '')), `${market}/${route}: search heading`);
+      await page.goto(url, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('h1').count(), 1);
+      assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex/, 'Local fixture stays unindexed');
+      const guide = page.locator('.pet-guide');
+      if (route === '/') {
+        assert.match(await guide.innerText(), /rPET/);
+        const buy = guide.locator('a').first();
+        assert.ok((await buy.getAttribute('href')).endsWith(`?market=${market}`), 'Links retain preview market');
+        await buy.click();
+        await page.locator('.pet-guide-questions').waitFor();
+        await page.goto(url, { waitUntil: 'networkidle' });
+      } else {
+        assert.equal(await guide.locator('dt').count(), 3);
+        assert.match(await guide.innerText(), /FCA/);
+        assert.match(await guide.innerText(), /DAP/);
+        assert.equal(await page.locator('#materials a[href*="pet-preforms"], #materials a[href*="pet-predoblike"], #materials a[href*="pet-predforme"]').count(), 0, 'Intact preforms are not offered for sale');
+        await page.locator('.inner-hero button').first().click();
+        await page.locator('[name="material"]').waitFor();
+        await page.keyboard.press('Escape');
+      }
+      for (const width of [320, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${market}/${route}/${width}: document overflow`);
+        const outside = await page.locator('h1, .pet-guide h2, .pet-guide p, .pet-guide a, .pet-guide dt, .pet-guide dd').evaluateAll(elements => elements.filter(element => {
+          const r = element.getBoundingClientRect();
+          return r.left < -1 || r.right > innerWidth + 1;
+        }).map(element => element.tagName));
+        assert.deepEqual(outside, [], `${market}/${route}/${width}: text overflow`);
+        layouts++;
+        if (market === 'si' && [390, 1440].includes(width) && process.env.AUDIT_SCREENSHOTS === '1') {
+          await mkdir('test-results/audit-visual', { recursive: true });
+          await page.locator('.pet-guide').screenshot({ path: `test-results/audit-visual/pet-guide-${route === '/' ? 'home' : 'buy'}-${width === 390 ? 'mobile' : 'desktop'}.jpg`, type: 'jpeg', quality: 80 });
+        }
+      }
+    }
+    assert.deepEqual(errors, [], `${market}: browser errors`);
+    await page.close();
+  }
+  console.log(`PET search content: 18 server-rendered pages, 9 buyer journeys and ${layouts} responsive layouts passed.`);
+} finally { await browser.close(); }

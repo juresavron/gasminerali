@@ -17,6 +17,7 @@ import { NewsletterSignup } from './newsletter/NewsletterSignup';
 import { TrafficTracker } from './analytics/TrafficTracker';
 import { sendTraffic } from './analytics/client';
 import { CurrentOffers } from './offers/CurrentOffers';
+import { PetGuide } from './components/PetGuide';
 
 type Props = { market: Market; page?: PageKind; materialSlug?: string; articleId?: string; requestUrl: string };
 
@@ -42,11 +43,11 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
     <TrafficTracker market={market} requestUrl={requestUrl} />
     <SiteHeader market={market} page={page} copy={copy} href={href} overlayOpen={Boolean(inquiry)} />
     <main id="main" tabIndex={-1}>
-      {page === 'home' ? <HomePage {...content} offers={<CurrentOffers {...content} market={market} />} blog={<BlogPreview {...content} market={market} />} />
+      {page === 'home' ? <HomePage {...content} guide={<PetGuide language={market.language} page="home" href={href} />} offers={<CurrentOffers {...content} market={market} />} blog={<BlogPreview {...content} market={market} />} />
         : page === 'blog' ? <BlogPage {...content} market={market} />
         : page === 'article' && article ? <ArticlePage {...content} market={market} article={article} />
         : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} guide={<MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} />} />
-        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} offers={page === 'buy' ? <CurrentOffers {...content} market={market} /> : undefined} /> : null}
+        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} guide={page === 'buy' ? <PetGuide language={market.language} page="buy" href={href} /> : undefined} offers={page === 'buy' ? <CurrentOffers {...content} market={market} /> : undefined} /> : null}
     </main>
     <NewsletterSignup market={market} privacyHref={href('/privacy')} />
     <SiteFooter copy={copy} href={href} market={market} />

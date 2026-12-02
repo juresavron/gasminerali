@@ -1,0 +1,12 @@
+.pet-guide { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; padding-block: 64px; border-top: 1px solid var(--line); }
+.pet-guide h2 { font-size: clamp(26px, 2.5vw, 36px); line-height: 1.25; letter-spacing: -.025em; max-width: 22ch; }
+.pet-guide-content { min-width: 0; font-size: 16px; line-height: 1.8; color: var(--muted); }
+.pet-guide-content > p + p { margin-top: 20px; }
+.pet-guide-links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 24px; }
+.pet-guide-links a { color: var(--blue-dark); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.pet-guide-links a:hover { color: var(--ink); }
+.pet-guide-questions { margin: 0; }
+.pet-guide-questions > div + div { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px; }
+.pet-guide-questions dt { font-weight: 650; color: var(--ink); line-height: 1.5; }
+.pet-guide-questions dd { margin: 10px 0 0; }
+@media (max-width: 800px) { .pet-guide { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 40px; } .pet-guide h2 { max-width: 30ch; } }
