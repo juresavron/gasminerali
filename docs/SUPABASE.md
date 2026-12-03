@@ -46,6 +46,23 @@ The baseline seeds `si`, `it`, `hu`, `hr`, `cz`, `sk`, `rs`, `at`, `de`, and `gl
 
 ## Quantities and trade details
 
+Seller offers optionally accept up to four material photos (JPEG, PNG or WebP)
+and one technical data sheet (PDF or one of those image formats), up to 5 MiB per
+file and 20 MiB combined. Apply both `20261203093449_pet_inquiry_attachments.sql`
+and `20261203094211_attachment_storage_probe.sql` before deploying this UI.
+The private `pet-inquiry-attachments` bucket is insert-only for an unguessable,
+reserved object path. Reservation requires both the seller inquiry reference and
+its idempotency key and expires after 24 hours. Neither reference alone grants
+read access. Only the existing administrator role can read metadata or download
+files. No service-role key is used by the app.
+
+The form keeps selected files in memory, confirms the actual stored objects
+before showing its final receipt, and reuses the same inquiry and reservations
+on unchanged retries. An interrupted upload leaves the received offer in the
+inbox with a pending attachment indicator. File removal and retention operations
+must remove the corresponding Storage objects through the Storage API as well as
+the inquiry records; SQL row deletion alone does not delete stored bytes.
+
 The inquiry API and `submit_pet_inquiry` RPC accept `quantityTonnes` as a positive number up to 1,000,000. `frequency` is `one-off`, `recurring`, or `to-confirm`; it defaults to `to-confirm` for new-format requests. Optional `location` (seller loading point or buyer delivery destination) and `timing` (availability or required timing) accept up to 200 characters each. These details appear in the admin inbox without assuming every transaction is monthly.
 
 For compatibility with earlier clients, `monthlyTonnes` is accepted only when the `quantityTonnes` key is absent, with frequency defaulting to `recurring`. A present invalid or null canonical quantity is rejected rather than replaced by a legacy value. An explicitly supplied valid frequency takes precedence over either default. Successful intake still returns HTTP 201 with `{ "id": "<inquiry-uuid>" }`.

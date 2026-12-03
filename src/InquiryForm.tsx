@@ -4,6 +4,10 @@ import { AlertCircle, ArrowRight, Check, ExternalLink, LoaderCircle, X } from 'l
 import { getPrivacyCopy } from './lib/privacy-copy';
 import { isInquiryEmail } from './lib/inquiry-email';
 import { acquireOverlayLock } from './lib/overlay-lock';
+import { AttachmentFields } from './attachments/AttachmentFields';
+import { attachmentManifest, validAttachments, type SelectedAttachment } from './attachments/model';
+import { getAttachmentCopy } from './attachments/copy';
+import { uploadAttachments } from './attachments/upload';
 import './inquiry.css';
 
 export type InquiryRole = 'sell' | 'buy';
@@ -385,6 +389,8 @@ export default function InquiryForm({ role, language, initialMaterial, initialDe
   const [reference, setReference] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [attachments, setAttachments] = useState<SelectedAttachment[]>([]);
+  const [attachmentError, setAttachmentError] = useState('');
   const countryNames = new Intl.DisplayNames([translations[language] ? language : 'en'], { type: 'region' });
 
   useEffect(() => { closeRef.current = onClose; }, [onClose]);
@@ -512,14 +518,19 @@ export default function InquiryForm({ role, language, initialMaterial, initialDe
       materialField.value = '';
     }
     if (!form.reportValidity()) return;
+    const files = selling ? attachments : [];
+    if (!validAttachments(files)) { setError(getAttachmentCopy(language).invalid); return; }
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? '').trim();
     const controller = new AbortController();
     requestRef.current = controller;
     setSubmitting(true);
     setError('');
-    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    setAttachmentError('');
+    const timeout = window.setTimeout(() => controller.abort(), files.length ? 120000 : 20000);
+    let offerReceived = false;
     try {
+      const manifest = await attachmentManifest(files);
       const body = JSON.stringify({
         role,
         company: value('company'),
@@ -536,8 +547,9 @@ export default function InquiryForm({ role, language, initialMaterial, initialDe
         notes: value('notes'),
         language: translations[language] ? language : 'en',
       });
-      if (submissionIdentityRef.current?.body !== body) {
-        submissionIdentityRef.current = { body, key: window.crypto.randomUUID() };
+      const identity = body + JSON.stringify(manifest);
+      if (submissionIdentityRef.current?.body !== identity) {
+        submissionIdentityRef.current = { body: identity, key: window.crypto.randomUUID() };
       }
       const response = await fetch(`/api/inquiries${window.location.search}`, {
         method: 'POST',
@@ -559,10 +571,13 @@ export default function InquiryForm({ role, language, initialMaterial, initialDe
         throw new Error('Missing inquiry reference');
       }
       if (!mountedRef.current || requestRef.current !== controller) return;
+      offerReceived = true;
+      await uploadAttachments(result.id, submissionIdentityRef.current.key, files, manifest, controller.signal);
+      if (!mountedRef.current || requestRef.current !== controller) return;
       submissionIdentityRef.current = null;
       setReference(result.id);
     } catch {
-      if (mountedRef.current && requestRef.current === controller) setError(t.error);
+      if (mountedRef.current && requestRef.current === controller) setError(offerReceived ? getAttachmentCopy(language).failed : t.error);
     } finally {
       window.clearTimeout(timeout);
       if (requestRef.current === controller) {
@@ -622,6 +637,8 @@ export default function InquiryForm({ role, language, initialMaterial, initialDe
                 <label className="inquiry-full">{selling ? details.sellLocation : details.buyLocation} <span className="inquiry-optional">({t.optional})</span><input name="location" maxLength={200} autoComplete="off" /></label>
               </div>
             </fieldset>
+            {selling && <AttachmentFields language={language} optional={t.optional} files={attachments} onChange={setAttachments} onError={setAttachmentError} />}
+            {selling && attachmentError && <p className="inquiry-error" role="alert">{attachmentError}</p>}
             <p className="inquiry-form-note">{t.footer}</p>
             {error && <p ref={errorRef} className="inquiry-error" role="alert" id={errorId} tabIndex={-1}><AlertCircle size={18} aria-hidden="true" /><span>{error}</span></p>}
           </fieldset>
