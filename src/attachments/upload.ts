@@ -1,9 +1,10 @@
-import { getSupabase } from '../integrations/supabase/client';
 import { ATTACHMENT_BUCKET, type AttachmentManifest, type SelectedAttachment, type StoredAttachment } from './model';
 
 /** An unguessable reservation grants insert-only access; files stay private. */
 export async function uploadAttachments(inquiryId: string, requestId: string, files: SelectedAttachment[], manifest: AttachmentManifest[], signal: AbortSignal) {
   if (!files.length) return;
+  // Keep the storage SDK out of the public page's initial download.
+  const { getSupabase } = await import('../integrations/supabase/client');
   const client = getSupabase();
   const { data, error } = await client.rpc('reserve_pet_attachments', { _inquiry_id: inquiryId, _request_id: requestId, _files: manifest }).abortSignal(signal);
   if (error || !Array.isArray(data) || data.length !== files.length) throw new Error('Attachment reservation failed');

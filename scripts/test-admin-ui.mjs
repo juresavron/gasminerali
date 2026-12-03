@@ -65,6 +65,7 @@ function installMock() {
         return response(id?.startsWith('admin-') ? [{ role: 'admin' }] : [])
       }
       if (this.table === 'sites') { await delay(0, this.signal); return response([{ id: 'si', name: 'Slovenija', domain:'slovenia.example.invalid' }, { id: 'it', name: 'Italia', domain:'italy.example.invalid' }]) }
+      if (this.table === 'pet_inquiry_attachments') { await delay(0, this.signal); return response([]) }
       if(this.table === 'pet_newsletter_subscribers') {
         if(state.failNewsletterStatus) return failure(state.failNewsletterStatus,state.failNewsletterStatus===401?'PGRST301':'42501')
         if(this.operation==='update') { const row=state.newsletterRows.find(r=>r.id===this.filters.id); if(!row)return failure(404);row.status=this.patch.status;row.unsubscribed_at=new Date().toISOString();return response({...row}) }
@@ -260,7 +261,7 @@ try {
     await page.locator('.admin-detail select').selectOption('contacted')
     await page.locator('.admin-detail [role=alert]').waitFor()
     assert.equal(await page.locator('.admin-detail select').inputValue(), 'new')
-    assert.doesNotMatch(await page.locator('.admin-detail [role=status]').innerText(), /Sprememba je shranjena/)
+    assert.doesNotMatch(await page.locator('.admin-detail-footer [role=status]').innerText(), /Sprememba je shranjena/)
     await state(page, s => { s.failUpdate = false; s.missingUpdate = true })
     await page.locator('.admin-detail select').selectOption('contacted')
     await page.locator('.admin-detail [role=alert]').waitFor()
@@ -279,7 +280,7 @@ try {
     await page.locator('.admin-detail [role=alert]').waitFor()
     assert.equal(await state(page, s => s.rows[0].status), 'closed', 'Stale detail must not overwrite a newer operator update')
     assert.equal(await page.locator('.admin-detail select').inputValue(), 'new', 'Unconfirmed write leaves the viewed status unchanged')
-    assert.doesNotMatch(await page.locator('.admin-detail [role=status]').innerText(), /Sprememba je shranjena/)
+    assert.doesNotMatch(await page.locator('.admin-detail-footer [role=status]').innerText(), /Sprememba je shranjena/)
     await page.getByRole('button', { name: 'Osveži seznam povpraševanj' }).click()
     await page.waitForFunction(() => document.querySelector('.admin-detail select')?.value === 'closed')
   })
@@ -290,11 +291,11 @@ try {
     await state(page, s => { s.updateDelay = 500 })
     await page.locator('.admin-detail select').selectOption('contacted')
     await open(page, 'Firma 01')
-    assert.doesNotMatch(await page.locator('.admin-detail [role=status]').innerText(), /Shranjevanje/, 'Pending status belongs to the original contact')
+    assert.doesNotMatch(await page.locator('.admin-detail-footer [role=status]').innerText(), /Shranjevanje/, 'Pending status belongs to the original contact')
     await page.waitForFunction(() => window.__adminMock?.state.rows[0].status === 'contacted')
     await page.waitForFunction(() => document.querySelector('.admin-detail select')?.disabled === false)
     assert.match(await page.locator('#admin-detail-title').innerText(), /Firma 01/, 'Late update cannot reopen a previous contact')
-    assert.doesNotMatch(await page.locator('.admin-detail [role=status]').innerText(), /Sprememba je shranjena/, 'Unrelated detail never reports another contact saved')
+    assert.doesNotMatch(await page.locator('.admin-detail-footer [role=status]').innerText(), /Sprememba je shranjena/, 'Unrelated detail never reports another contact saved')
     await page.locator('.admin-detail select').selectOption('closed')
     await page.getByRole('button', { name: 'Zapri podrobnosti' }).click()
     await page.waitForFunction(() => window.__adminMock?.state.rows[1].status === 'closed')
