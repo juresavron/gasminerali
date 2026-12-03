@@ -6,6 +6,7 @@ import { getSupabase, isSupabaseConfigured } from './integrations/supabase/clien
 import { GasMark } from './components/Brand'
 import './admin.css'
 import { AdminWorkspace } from './admin/AdminWorkspace'
+import { AdminAttachments } from './attachments/AdminAttachments'
 
 type Inquiry = {
   id: string; site_id: string; role: 'sell' | 'buy'; company: string
@@ -422,6 +423,7 @@ function AdminInbox({ userId, forcedSite, onAccessLost }: {
         {selected && !inbox.isError && <section className="admin-detail" aria-labelledby="admin-detail-title"><div className="admin-detail-heading"><div><p className="admin-eyebrow">{selected.role === 'sell' ? 'PONUDBA MATERIALA' : 'POVPRAŠEVANJE PO MATERIALU'} · {siteName(selected.site_id)}</p><h2 id="admin-detail-title" ref={detailHeading} tabIndex={-1}><Building2 size={24} aria-hidden="true" /><span className="admin-detail-company">{selected.company}</span></h2></div><button type="button" className="admin-icon-button" aria-label="Zapri podrobnosti" onClick={() => clearSelection(true)}><X size={20} aria-hidden="true" /></button></div>
           <dl className="admin-detail-grid"><div><dt>Kontaktna oseba</dt><dd>{selected.contact_name}</dd></div><div><dt>E-naslov</dt><dd><a href={`mailto:${encodeURIComponent(selected.email)}`}>{selected.email}</a></dd></div><div><dt>Država partnerja</dt><dd>{selected.country}</dd></div><div><dt>Material / barva</dt><dd>{materials[selected.material] ?? selected.material} · {selected.color}</dd></div><div><dt>Količina</dt><dd>{new Intl.NumberFormat('sl-SI').format(Number(selected.quantity_tonnes))} t · {frequencyLabels[selected.frequency]}</dd></div><div><dt>{selected.role === 'sell' ? 'Izvor materiala' : 'Namen uporabe'}</dt><dd>{applications[selected.application] ?? selected.application}</dd></div><div><dt>{selected.role === 'sell' ? 'Lokacija naklada' : 'Lokacija dostave'}</dt><dd>{selected.location || 'Ni navedena'}</dd></div><div><dt>{selected.role === 'sell' ? 'Razpoložljivost' : 'Želeni termin'}</dt><dd>{selected.timing || 'Ni naveden'}</dd></div></dl>
           {selected.notes && <div className="admin-notes"><h3>Dodatne informacije</h3><p>{selected.notes}</p></div>}
+          <AdminAttachments key={selected.id} inquiryId={selected.id} userId={userId} onAccessLost={onAccessLost} />
           <div className="admin-detail-footer"><label>Status obravnave<select value={selected.status} disabled={saving} onChange={event => void updateStatus(event.target.value as Inquiry['status'])}>{Object.entries(statusLabels).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></label><span className="admin-muted" role="status" aria-live="polite">{savingId === selected.id ? <><LoaderCircle className="admin-spin" size={15} aria-hidden="true" /> Shranjevanje …</> : saved ? <><Check size={15} aria-hidden="true" /> Sprememba je shranjena.</> : <>Zadnja sprememba · {formatDate(selected.updated_at)}</>}</span></div>
           {updateError && <p className="admin-error" role="alert">{updateError}</p>}
           <small className="admin-reference">Referenca: {selected.id}</small>

@@ -40,10 +40,11 @@ function PhotoCredits() {
         <p>This is a conceptual illustration, not a photograph of Gas Minerali stock or a particular lot. It is labelled as an illustrative image wherever it appears.</p>
       </section>
       <section id="preforms" className="credits-item" aria-labelledby="credits-preforms-title">
-        <h2 id="credits-preforms-title">PET preforms</h2>
+        <h2 id="credits-preforms-title">PET preforms illustration</h2>
+        <p>AI-assisted catalog illustration created with OpenAI on 3 December 2026 using the credited reference photograph. It illustrates the material form and does not depict Gas Minerali stock. It is labelled as an illustrative image wherever it appears.</p>
         <p><CreditLink href="https://commons.wikimedia.org/wiki/File:PET-Beh%C3%A4ltnis_20230517_HOF03488_RAW-Export.png" newTabLabel={navigation.opensInNewTab}>PET preform photograph</CreditLink><span> — PantheraLeo1359531.</span></p>
         <p><CreditLink href="https://creativecommons.org/licenses/by/4.0/" newTabLabel={navigation.opensInNewTab}>Creative Commons Attribution 4.0 International</CreditLink></p>
-        <p>Rotated 90 degrees counterclockwise, resized and converted to WebP.</p>
+        <p>The reference photograph was recomposed into a studio arrangement with three preforms and converted to WebP.</p>
       </section>
       <section id="industrial" className="credits-item" aria-labelledby="credits-industrial-title">
         <h2 id="credits-industrial-title">Recycling industry</h2>
