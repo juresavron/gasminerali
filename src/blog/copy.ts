@@ -1,4 +1,5 @@
 import type { BlogCopy } from './types';
+import { regionalBlogCopy } from './regional-copy';
 
 const copy: Record<string, BlogCopy> = {
   sl: {
@@ -245,4 +246,8 @@ const copy: Record<string, BlogCopy> = {
   },
 };
 
-export function getBlogCopy(language: string): BlogCopy { return Object.hasOwn(copy, language) ? copy[language] : copy.en; }
+export function getBlogCopy(language: string): BlogCopy {
+  const locale = language.toLowerCase().replace('_', '-');
+  const base = locale.split('-')[0];
+  return regionalBlogCopy(locale, Object.hasOwn(copy, base) ? copy[base] : copy.en);
+}

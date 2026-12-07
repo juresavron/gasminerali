@@ -12,13 +12,13 @@ import './blog.css';
 type BlogProps = PageContentProps & { market: Market };
 
 export function MaterialGuide({ market, href, materialSlug }: BlogProps & { materialSlug: MaterialSlug }) {
-  const text = getBlogCopy(market.language);
+  const text = getBlogCopy(market.locale);
   const article = text.articles.find(item => item.material === materialSlug)!;
   return <section className="material-guide section-wrap" aria-labelledby="material-guide-title"><div><span className="eyebrow">{text.eyebrow}</span><h2 id="material-guide-title">{article.title}</h2><p>{article.description}</p></div><a className="button button-outline" href={href(`/blog/${article.id}`)}>{text.read}<ArrowUpRight size={18} aria-hidden="true" /></a></section>;
 }
 
 function ArticleCards({ articles, market, copy, href, compact = false }: BlogProps & { articles: Article[]; compact?: boolean }) {
-  const text = getBlogCopy(market.language);
+  const text = getBlogCopy(market.locale);
   return <div className={'blog-grid' + (compact ? ' blog-grid-compact' : '')}>
     {articles.map(article => {
       const material = copy.materials.find(item => item.slug === article.material)!;
@@ -34,7 +34,7 @@ function ArticleCards({ articles, market, copy, href, compact = false }: BlogPro
 }
 
 export function BlogPreview(props: BlogProps) {
-  const text = getBlogCopy(props.market.language);
+  const text = getBlogCopy(props.market.locale);
   return <section className="blog-preview section-wrap" aria-labelledby="blog-preview-title">
     <div className="blog-section-heading">
       <div><span className="eyebrow">{text.eyebrow}</span><h2 id="blog-preview-title">{text.title}</h2></div>
@@ -45,7 +45,7 @@ export function BlogPreview(props: BlogProps) {
 }
 
 function BlogContact({ market, copy, onInquiry }: BlogProps) {
-  const text = getBlogCopy(market.language);
+  const text = getBlogCopy(market.locale);
   return <section className="blog-contact" id="contact" aria-labelledby="blog-contact-title">
     <div><span className="eyebrow">GAS MINERALI</span><h2 id="blog-contact-title">{text.ctaTitle}</h2><p>{text.ctaText}</p></div>
     <div className="blog-contact-actions">
@@ -56,7 +56,7 @@ function BlogContact({ market, copy, onInquiry }: BlogProps) {
 }
 
 export function BlogPage(props: BlogProps) {
-  const text = getBlogCopy(props.market.language);
+  const text = getBlogCopy(props.market.locale);
   return <div className="blog-page section-wrap">
     <header className="blog-index-heading"><span className="eyebrow">{text.eyebrow}</span><h1>{text.title}</h1><p>{text.description}</p></header>
     <section aria-labelledby="blog-articles-title"><h2 className="blog-list-title" id="blog-articles-title">{text.all}<span>{String(text.articles.length).padStart(2, '0')}</span></h2><ArticleCards {...props} articles={text.articles} /></section>
@@ -67,7 +67,7 @@ export function BlogPage(props: BlogProps) {
 export function ArticlePage({ article, ...props }: BlogProps & { article: Article }) {
   const [contentsOpen, setContentsOpen] = useState(false);
   const { market, href, copy, onInquiry } = props;
-  const text = getBlogCopy(market.language);
+  const text = getBlogCopy(market.locale);
   const material = copy.materials.find(item => item.slug === article.material)!;
   return <div className="blog-article-page section-wrap">
     <a className="blog-back" href={href('/blog')}><ArrowLeft size={16} aria-hidden="true" />{text.back}</a>
@@ -75,7 +75,7 @@ export function ArticlePage({ article, ...props }: BlogProps & { article: Articl
       <header className="blog-article-heading">
         <span className="blog-category">{article.category}</span><h1>{article.title}</h1>
         <p className="blog-deck">{article.description}</p>
-        <div className="blog-byline"><span>GAS MINERALI</span><time dateTime={PUBLISHED_DATE} aria-label={`${text.published}: ${formattedDate(market.locale)}`}>{formattedDate(market.locale)}</time><span><Clock3 size={15} aria-hidden="true" />{readingMinutes(article)} {text.minute}</span></div>
+        <div className="blog-byline"><span>GAS MINERALI</span><time dateTime={PUBLISHED_DATE} aria-label={`${text.published}: ${formattedDate(market.locale)}`}>{formattedDate(market.locale)}</time><span><Clock3 size={15} aria-hidden="true" />{readingMinutes(article)} {text.minute}</span>{article.updatedAt && <span>{text.updated}: <time dateTime={article.updatedAt}>{formattedDate(market.locale, article.updatedAt)}</time></span>}</div>
       </header>
       <div className="blog-article-layout">
         <div className="blog-article-body">

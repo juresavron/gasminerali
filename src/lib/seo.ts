@@ -1,4 +1,5 @@
 import { MARKETS, PUBLIC_ROUTES, internalPath, isDevelopmentHost, localizedPath, type Market } from "../tenants";
+import { contentRevision } from './content-revisions';
 
 function cleanPathname(path: string): string | null {
   const pathname = path.split(/[?#]/, 1)[0];
@@ -113,7 +114,8 @@ export function sitemapXml(market: Market, url?: URL | string): string {
   // XML tree viewer and make the document appear as concatenated URL text.
   const entries = isIndexable(market, url) ? PUBLIC_ROUTES.map((path) => {
     const loc = canonicalUrl(market, path)!;
-    return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n  </url>`;
+    const revised = contentRevision(market);
+    return `  <url>\n    <loc>${escapeXml(loc)}</loc>${revised ? `\n    <lastmod>${revised}</lastmod>` : ''}\n  </url>`;
   }).join("\n") : "";
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}${entries ? "\n" : ""}</urlset>\n`;
 }

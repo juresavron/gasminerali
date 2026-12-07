@@ -1,3 +1,5 @@
+import { regionalSiteCopy } from './regional-copy';
+
 export type MaterialSlug = 'pet-flakes' | 'preform-regrind' | 'pet-preforms'
 
 export interface MaterialInfo {
@@ -1752,6 +1754,7 @@ const additional: Record<string, SiteCopy> = {
 export const COPY: Readonly<Record<string, SiteCopy>> = { sl, en, it, hr, de, ...additional }
 
 export function getCopy(language: string): SiteCopy {
-  const base = language.toLowerCase().replace('_', '-').split('-')[0]
-  return COPY[base] ?? COPY.en
+  const locale = language.toLowerCase().replace('_', '-')
+  const base = locale.split('-')[0]
+  return regionalSiteCopy(locale, COPY[base] ?? COPY.en)
 }

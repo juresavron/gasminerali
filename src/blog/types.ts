@@ -11,6 +11,7 @@ export type Article = {
   intro: string;
   takeaway: string;
   sections: ArticleSection[];
+  updatedAt?: string;
 };
 export type BlogCopy = {
   nav: string; eyebrow: string; title: string; description: string;
@@ -18,4 +19,5 @@ export type BlogCopy = {
   takeaway: string; minute: string; published: string; sources: string;
   sourceNote: string; ctaTitle: string; ctaText: string; materialLink: string;
   articles: Article[];
+  updated?: string;
 };
