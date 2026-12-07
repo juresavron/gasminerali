@@ -18,11 +18,12 @@ import { TrafficTracker } from './analytics/TrafficTracker';
 import { sendTraffic } from './analytics/client';
 import { CurrentOffers } from './offers/CurrentOffers';
 import { PetGuide } from './components/PetGuide';
+import { RegionalMaterialGuide } from './components/RegionalMaterialGuide';
 
 type Props = { market: Market; page?: PageKind; materialSlug?: string; articleId?: string; requestUrl: string };
 
 export default function App({ market, page = 'home', materialSlug, articleId, requestUrl }: Props) {
-  const copy = getCopy(market.language);
+  const copy = getCopy(market.locale);
   const nonce = useRouter().options.ssr?.nonce;
   const preview = isDevelopmentHost(new URL(requestUrl).hostname);
   const materialIndex = Math.max(0, copy.materials.findIndex(material => material.slug === materialSlug));
@@ -35,7 +36,7 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
   };
   const content = { copy, href, onInquiry };
   const schemas = [organizationSchema(market), websiteSchema(market)];
-  const article = articleId ? getArticle(market.language, articleId) : undefined;
+  const article = articleId ? getArticle(market.locale, articleId) : undefined;
   const structuredData = article ? [...schemas, articleSchema(market, article)] : schemas;
 
   return <>
@@ -43,11 +44,11 @@ export default function App({ market, page = 'home', materialSlug, articleId, re
     <TrafficTracker market={market} requestUrl={requestUrl} />
     <SiteHeader market={market} page={page} copy={copy} href={href} overlayOpen={Boolean(inquiry)} />
     <main id="main" tabIndex={-1}>
-      {page === 'home' ? <HomePage {...content} guide={<PetGuide language={market.language} page="home" href={href} />} offers={<CurrentOffers {...content} market={market} />} blog={<BlogPreview {...content} market={market} />} />
+      {page === 'home' ? <HomePage {...content} guide={<PetGuide language={market.locale} page="home" href={href} />} offers={<CurrentOffers {...content} market={market} />} blog={<BlogPreview {...content} market={market} />} />
         : page === 'blog' ? <BlogPage {...content} market={market} />
         : page === 'article' && article ? <ArticlePage {...content} market={market} article={article} />
-        : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} guide={<MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} />} />
-        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} guide={page === 'buy' ? <PetGuide language={market.language} page="buy" href={href} /> : undefined} offers={page === 'buy' ? <CurrentOffers {...content} market={market} /> : undefined} /> : null}
+        : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} guide={<><RegionalMaterialGuide locale={market.locale} slug={copy.materials[materialIndex].slug} /><MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} /></>} />
+        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} guide={page === 'buy' ? <PetGuide language={market.locale} page="buy" href={href} /> : undefined} offers={page === 'buy' ? <CurrentOffers {...content} market={market} /> : undefined} /> : null}
     </main>
     <NewsletterSignup market={market} privacyHref={href('/privacy')} />
     <SiteFooter copy={copy} href={href} market={market} />

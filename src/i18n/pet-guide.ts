@@ -1,3 +1,5 @@
+import { REGIONAL_GUIDES } from './regional-guide';
+
 export interface PetGuideCopy {
   title: string;
   definition: string;
@@ -129,5 +131,6 @@ const guides: Record<string, PetGuideCopy> = {
 };
 
 export function getPetGuide(language: string): PetGuideCopy {
-  return guides[language.toLowerCase().replace('_', '-').split('-')[0]] ?? guides.en;
+  const locale = language.toLowerCase().replace('_', '-');
+  return Object.hasOwn(REGIONAL_GUIDES, locale) ? REGIONAL_GUIDES[locale] : guides[locale.split('-')[0]] ?? guides.en;
 }

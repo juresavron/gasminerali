@@ -12,8 +12,8 @@ export function readingMinutes(article: Article): number {
   const words = [article.intro, ...article.sections.flatMap(section => [section.title, section.text, ...(section.points ?? [])]), article.takeaway].join(' ').trim().split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 180));
 }
-export function formattedDate(locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${PUBLISHED_DATE}T12:00:00Z`));
+export function formattedDate(locale: string, date = PUBLISHED_DATE): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 }
 export function articleSchema(market: Market, article: Article) {
   const url = canonicalUrl(market, `/blog/${article.id}`);
@@ -21,6 +21,7 @@ export function articleSchema(market: Market, article: Article) {
   return {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title,
     description: article.description, datePublished: PUBLISHED_DATE, inLanguage: market.locale,
+    ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
     author: { '@type': 'Organization', name: 'Gas Minerali', ...(home ? { '@id': `${home}#organization` } : {}) },
     publisher: { '@type': 'Organization', name: 'Gas Minerali', ...(home ? { '@id': `${home}#organization` } : {}) },
     ...(url ? { url, mainEntityOfPage: { '@type': 'WebPage', '@id': url } } : {}),

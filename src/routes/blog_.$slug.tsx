@@ -5,14 +5,14 @@ import { buildSeo } from '../lib/seo';
 
 export const Route = createFileRoute('/blog_/$slug')({
   beforeLoad: ({ params, context }) => {
-    if (!getArticle(context.market.language, params.slug)) throw notFound();
+    if (!getArticle(context.market.locale, params.slug)) throw notFound();
   },
   head: ({ match, params }) => {
     const { market, requestUrl } = match.context;
-    const article = getArticle(market.language, params.slug);
+    const article = getArticle(market.locale, params.slug);
     if (!article) return { meta: [{ name: 'robots', content: 'noindex, nofollow' }] };
     const seo = buildSeo({ market, url: requestUrl, path: `/blog/${article.id}`, title: `${article.title} · Gas Minerali`, description: article.description, type: 'article' });
-    return { ...seo, meta: [...seo.meta, { property: 'article:published_time', content: PUBLISHED_DATE }] };
+    return { ...seo, meta: [...seo.meta, { property: 'article:published_time', content: PUBLISHED_DATE }, ...(article.updatedAt ? [{ property: 'article:modified_time', content: article.updatedAt }] : [])] };
   },
   component: () => {
     const { market, requestUrl } = Route.useRouteContext();
