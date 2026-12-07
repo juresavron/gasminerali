@@ -21,11 +21,11 @@ All 90 live pages returned HTTP 200, `index, follow`, a self-canonical URL and n
 
 Search Analytics, 6 November–4 December 2026, returned page rows totaling **6 clicks and 40 impressions** across the nine properties. Data after 4 December was not treated as zero. The sample is too small to rank market potential or estimate keyword demand. Absence of a query/page row is not evidence that a URL is unindexed.
 
-## Next indexing queue
+## Priority indexing queue — submitted
 
-The order below is an editorial recommendation based on commercial intent and current indexing state, not measured search volume. Deploy the regional content first. Then use Search Console's ordinary URL Inspection request-indexing workflow for this queue. Requests are not confirmations of indexing; inspect again after Google recrawls.
+The priority order below is an editorial recommendation based on commercial intent and the audited indexing state, not measured search volume. After the regional production release, all nine URLs were submitted once through Search Console's ordinary URL Inspection request-indexing workflow on 7 December. Each returned the explicit **Indexing requested** confirmation. Requests are not confirmations of indexing; inspect again after Google recrawls.
 
-| Priority | URL | Current state | Google-selected counterpart | Why it matters |
+| Priority | URL | State before request | Google-selected counterpart | Why it matters |
 | --- | --- | --- | --- | --- |
 | 1 | https://petkunststoff-de.eu/ | Duplicate | https://petkunststoff-at.eu/ | Main German commercial/category landing page. |
 | 2 | https://petkunststoff-de.eu/pet-kaufen | Duplicate | https://petkunststoff-at.eu/pet-kaufen | Direct buying intent for flakes and regrind. |
@@ -45,9 +45,9 @@ Every property has one submitted sitemap at `https://DOMAIN/sitemap.xml?v=202611
 
 The clean `https://DOMAIN/sitemap.xml` endpoint already returns the same valid, ten-URL XML and is advertised in robots.txt. There are no unused, private, retired or cross-domain URLs inside the current sitemap contents. Keep all ten public URLs per market. Do not remove region pages merely because Google currently treats them as duplicates.
 
-Search Console cleanup: submit each clean endpoint, verify its registration, then remove only its old `?v=20261130` submission. This removes old sitemap reports/counts, not website pages. The dated endpoints remain readable for crawlers. After explicit user approval, all nine clean submissions were registered and all nine dated submissions were removed. Final readback verified exactly one clean submission and no dated submission per property. The new submissions are pending Google download; this is not confirmation of recrawl or indexing. No page-level indexing requests have been sent.
+Search Console cleanup: submit each clean endpoint, verify its registration, then remove only its old `?v=20261130` submission. This removes old sitemap reports/counts, not website pages. The dated endpoints remain readable for crawlers. After explicit user approval, all nine clean submissions were registered and all nine dated submissions were removed. Final readback verified exactly one clean submission and no dated submission per property. The new submissions are pending Google download; this is not confirmation of recrawl or indexing. All nine prioritized page-level requests were subsequently accepted; see the manual-request results below.
 
-| Property | Clean submission | Old submission to remove |
+| Property | Clean submission | Old submission removed |
 | --- | --- | --- |
 | sc-domain:petplastika-si.eu | https://petplastika-si.eu/sitemap.xml | https://petplastika-si.eu/sitemap.xml?v=20261130 |
 | sc-domain:petplastica-it.eu | https://petplastica-it.eu/sitemap.xml | https://petplastica-it.eu/sitemap.xml?v=20261130 |
@@ -84,9 +84,23 @@ Local production-Worker checks passed for all **90 rendered public pages** (HTTP
 - Prior compatible version retained for rollback: `a4dc512b-6ded-4cff-846f-a0e4657546ee`. No database migration or resource-binding change was made.
 - Hosted validation passed: **211 application tests, 48 local database checks, 18 server-rendered search pages, 9 buyer journeys, 72 search-content layouts, 45 offer layouts and 16 isolated admin scenarios**, plus production build, TypeScript and Worker packaging. The PET browser suite verifies that regional headings retain the PET-Kunststoff category term and guides retain the rPET definition.
 - Post-release read-only checks passed at 10:58 CET: **90 public pages**, all ten distinct German/Austrian content pairs, nine clean sitemaps, nine readable dated sitemap aliases, 18 canonical HTTP/www redirects, 18 nonindexable admin/privacy pages and nine robots files. All sitemap entries retain their own market's canonical origin.
-- All **nine clean sitemap URLs were resubmitted after publication**, with accepted receipts. Google download/recrawl/indexing remains pending. No page-level indexing requests have been sent.
+- All **nine clean sitemap URLs were resubmitted after publication**, with accepted receipts. Google download/recrawl/indexing remains pending. All nine prioritized page-level requests were subsequently accepted; see the manual-request results below.
 
 GitHub Actions could not start its verification job because of the account billing lock. The established Cloudflare release pipeline performed the successful hosted checks above. The existing npm audit advisory concerns the unchanged Wrangler/Miniflare/ws build and development toolchain; this content release does not update dependencies.
+
+## Manual indexing requests — 7 December 2026
+
+Completed in the user's connected Chrome profile on the Austrian and German Search Console properties, after the production deployment. Each URL was inspected in its own property, submitted once, and counted only after Google displayed **Indexing requested** and confirmed addition to a priority crawl queue.
+
+| Property | Accepted requests | URLs |
+| --- | ---: | --- |
+| sc-domain:petkunststoff-at.eu | 4 | `/pet-verkaufen`, `/materialien/preform-mahlgut`, `/materialien/pet-flakes`, `/blog/preform-mahlgut-und-pet-flakes` |
+| sc-domain:petkunststoff-de.eu | 5 | `/`, `/pet-kaufen`, `/materialien/pet-preforms`, `/blog/pet-preforms-verkaufen`, `/blog/pet-flakes-qualitaet` |
+| **Total** | **9 of 9** | **All accepted; no remaining requests in this batch.** |
+
+The stored inspections still showed the eight pre-release duplicate exclusions and one unknown URL before these requests. They do not establish the post-release indexing outcome. Recheck these same nine URLs after recrawl for a crawl date after the release, Google-selected canonical and indexing verdict, then monitor impressions and enquiries. Do not repeatedly resubmit accepted URLs: Google's confirmation states that doing so does not change their queue position or priority.
+
+This report update changes documentation only; the deployed source commit and Worker version above remain unchanged.
 
 ## Primary guidance
 
