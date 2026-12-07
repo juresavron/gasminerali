@@ -23,6 +23,7 @@ import { Route as ApiAnalyticsRouteImport } from './routes/api.analytics'
 import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as MaterialsSlugRouteImport } from './routes/materials.$slug'
+import { Route as OffersSlugRouteImport } from './routes/offers.$slug'
 import { Route as ApiNewsletterSubscribeRouteImport } from './routes/api.newsletter.subscribe'
 import { Route as ApiNewsletterUnsubscribeRouteImport } from './routes/api.newsletter.unsubscribe'
 
@@ -96,6 +97,11 @@ const MaterialsSlugRoute = MaterialsSlugRouteImport.update({
   path: '/materials/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OffersSlugRoute = OffersSlugRouteImport.update({
+  id: '/offers/$slug',
+  path: '/offers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiNewsletterSubscribeRoute = ApiNewsletterSubscribeRouteImport.update({
   id: '/api/newsletter/subscribe',
   path: '/api/newsletter/subscribe',
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/api/inquiries': typeof ApiInquiriesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/materials/$slug': typeof MaterialsSlugRoute
+  '/offers/$slug': typeof OffersSlugRoute
   '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
   '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
 }
@@ -141,6 +148,7 @@ export interface FileRoutesByTo {
   '/api/inquiries': typeof ApiInquiriesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/materials/$slug': typeof MaterialsSlugRoute
+  '/offers/$slug': typeof OffersSlugRoute
   '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
   '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
 }
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/api/inquiries': typeof ApiInquiriesRoute
   '/blog_/$slug': typeof BlogSlugRoute
   '/materials/$slug': typeof MaterialsSlugRoute
+  '/offers/$slug': typeof OffersSlugRoute
   '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
   '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
 }
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/api/inquiries'
     | '/blog/$slug'
     | '/materials/$slug'
+    | '/offers/$slug'
     | '/api/newsletter/subscribe'
     | '/api/newsletter/unsubscribe'
   fileRoutesByTo: FileRoutesByTo
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/api/inquiries'
     | '/blog/$slug'
     | '/materials/$slug'
+    | '/offers/$slug'
     | '/api/newsletter/subscribe'
     | '/api/newsletter/unsubscribe'
   id:
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/api/inquiries'
     | '/blog_/$slug'
     | '/materials/$slug'
+    | '/offers/$slug'
     | '/api/newsletter/subscribe'
     | '/api/newsletter/unsubscribe'
   fileRoutesById: FileRoutesById
@@ -235,6 +247,7 @@ export interface RootRouteChildren {
   ApiInquiriesRoute: typeof ApiInquiriesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   MaterialsSlugRoute: typeof MaterialsSlugRoute
+  OffersSlugRoute: typeof OffersSlugRoute
   ApiNewsletterSubscribeRoute: typeof ApiNewsletterSubscribeRoute
   ApiNewsletterUnsubscribeRoute: typeof ApiNewsletterUnsubscribeRoute
 }
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaterialsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/offers/$slug': {
+      id: '/offers/$slug'
+      path: '/offers/$slug'
+      fullPath: '/offers/$slug'
+      preLoaderRoute: typeof OffersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/newsletter/subscribe': {
       id: '/api/newsletter/subscribe'
       path: '/api/newsletter/subscribe'
@@ -371,6 +391,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiInquiriesRoute: ApiInquiriesRoute,
   BlogSlugRoute: BlogSlugRoute,
   MaterialsSlugRoute: MaterialsSlugRoute,
+  OffersSlugRoute: OffersSlugRoute,
   ApiNewsletterSubscribeRoute: ApiNewsletterSubscribeRoute,
   ApiNewsletterUnsubscribeRoute: ApiNewsletterUnsubscribeRoute,
 }

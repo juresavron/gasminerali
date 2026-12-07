@@ -52,13 +52,14 @@ export function isIndexable(market: Market, url?: URL | string): boolean {
     && (parsed.origin === `https://${market.domain}` || parsed.origin === `https://www.${market.domain}`);
 }
 
-export function buildSeo({ market, path = "/", title, description, url, type = 'website' }: {
+export function buildSeo({ market, path = "/", title, description, url, type = 'website', image }: {
   market: Market;
   path?: string;
   title: string;
   description: string;
   url?: URL | string;
   type?: 'website' | 'article';
+  image?: { path: string; width: number; height: number; alt: string };
 }) {
   const internal = publicInternalPath(market, path);
   const indexable = Boolean(internal) && isIndexable(market, url);
@@ -77,7 +78,7 @@ export function buildSeo({ market, path = "/", title, description, url, type = '
       ...(openGraphLocale ? [{ property: "og:locale", content: openGraphLocale }] : []),
       ...(canonical ? [{ property: "og:url", content: canonical }] : []),
       { name: "twitter:card", content: "summary_large_image" },
-      ...(canonical ? [{ property: "og:image", content: new URL("/media/pet-material.webp", canonical).href }, { property: "og:image:width", content: "1800" }, { property: "og:image:height", content: "1200" }, { property: "og:image:alt", content: "Gas Minerali · PET materials" }] : []),
+      ...(canonical ? [{ property: "og:image", content: new URL(image?.path ?? "/media/pet-material.webp", canonical).href }, { property: "og:image:width", content: String(image?.width ?? 1800) }, { property: "og:image:height", content: String(image?.height ?? 1200) }, { property: "og:image:alt", content: image?.alt ?? "Gas Minerali · PET materials" }] : []),
     ],
     links: canonical ? [{ rel: "canonical", href: canonical }, ...hreflangLinks(internal!)] : [],
   };
@@ -114,7 +115,7 @@ export function sitemapXml(market: Market, url?: URL | string): string {
   // XML tree viewer and make the document appear as concatenated URL text.
   const entries = isIndexable(market, url) ? PUBLIC_ROUTES.map((path) => {
     const loc = canonicalUrl(market, path)!;
-    const revised = contentRevision(market);
+    const revised = contentRevision(market, path);
     return `  <url>\n    <loc>${escapeXml(loc)}</loc>${revised ? `\n    <lastmod>${revised}</lastmod>` : ''}\n  </url>`;
   }).join("\n") : "";
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}${entries ? "\n" : ""}</urlset>\n`;

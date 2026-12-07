@@ -71,7 +71,7 @@ describe('German and Austrian regional pages', () => {
     }
   });
 
-  it('keeps all 90 sitemap URLs on their canonical market and dates only revised content', async () => {
+  it('keeps all 99 sitemap URLs on their canonical market and dates only revised content', async () => {
     vi.stubEnv('VITE_MARKET_DOMAINS', JSON.stringify(domains));
     const { MARKETS, PUBLIC_ROUTES } = await import('../tenants');
     const { sitemapXml } = await import('./seo');
@@ -90,11 +90,11 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.hash).toBe('');
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
-      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 10 : 0);
+      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 11 : 6);
       if (['de', 'at'].includes(market.id)) expect(xml).toContain(`<lastmod>${REGIONAL_CONTENT_REVISION}</lastmod>`);
       locations.push(...urls);
     }
-    expect(locations).toHaveLength(90);
-    expect(new Set(locations).size).toBe(90);
+    expect(locations).toHaveLength(99);
+    expect(new Set(locations).size).toBe(99);
   });
 });
