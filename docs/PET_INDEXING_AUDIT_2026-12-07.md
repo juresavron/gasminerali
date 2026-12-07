@@ -59,7 +59,7 @@ Search Console cleanup: submit each clean endpoint, verify its registration, the
 | sc-domain:petkunststoff-at.eu | https://petkunststoff-at.eu/sitemap.xml | https://petkunststoff-at.eu/sitemap.xml?v=20261130 |
 | sc-domain:petkunststoff-de.eu | https://petkunststoff-de.eu/sitemap.xml | https://petkunststoff-de.eu/sitemap.xml?v=20261130 |
 
-## Prepared changes
+## Released changes
 
 - Full-locale public copy selection, with distinct German/Austrian home and trade copy, metadata, material guidance and all six regional articles. The other seven markets retain their existing content.
 - Region-specific article titles, descriptions and body content stay consistent between cards, article pages, head metadata and BlogPosting schema.
@@ -72,7 +72,21 @@ Search Console cleanup: submit each clean endpoint, verify its registration, the
 
 Node 24.23.0, lockfile installation, **211 unit/integration tests**, TypeScript and the production Worker/client build passed. The build used all nine configured market domains and no hosted intake credentials. The new tests cover regional content separation, purchase-only permissions, schema/revision consistency, unchanged other-market fallback and all 90 canonical sitemap entries.
 
-Local production-Worker checks passed for all **90 rendered public pages** (HTTP 200, one H1, description and preview noindex). The connected browser then passed **74 layout checks**: every German/Austrian public page at 320, 390 and 1440 pixels, plus the other seven homepages at 320 and 1440 pixels. No document/text overflow or browser errors were observed. Mobile and desktop visual review, the Austrian whole-preform seller-only action and German article publication/update dates were also verified. A standalone headless Chrome launch was blocked by the local environment; the layout checks were completed with the connected in-app browser instead. This audit's live findings describe production before this change. Code preparation does not establish that Google has accepted different canonicals or indexed an excluded URL. Publication, Search Console cleanup and recrawl requests are separately tracked actions.
+Local production-Worker checks passed for all **90 rendered public pages** (HTTP 200, one H1, description and preview noindex). The connected browser then passed **74 layout checks**: every German/Austrian public page at 320, 390 and 1440 pixels, plus the other seven homepages at 320 and 1440 pixels. No document/text overflow or browser errors were observed. Mobile and desktop visual review, the Austrian whole-preform seller-only action and German article publication/update dates were also verified. A standalone headless Chrome launch was blocked by the local environment; the layout checks were completed with the connected in-app browser instead. The indexing totals at the start of this audit describe Google's state before this change; publication does not establish that Google has accepted different canonicals or indexed an excluded URL.
+
+## Production release — 7 December 2026
+
+- Published at **10:57 CET** through the existing Cloudflare manual release pipeline, preserving all 18 existing apex/www custom domains.
+- Source commit: `90b1f10bb1f052d0afab8055d8736a70b56f388a`.
+- Successful Cloudflare build: `6e50d3dd-b3b7-4eed-a68f-e2894caa7a73`. The version-to-build API confirmed this exact commit produced the promoted artifact.
+- Worker version: `51529526-860c-4061-a9ca-cfef59af80cd`.
+- Deployment: `66ad9f76-b9c5-4106-97ac-d5eb489a4e3e`, read back at 100% traffic.
+- Prior compatible version retained for rollback: `a4dc512b-6ded-4cff-846f-a0e4657546ee`. No database migration or resource-binding change was made.
+- Hosted validation passed: **211 application tests, 48 local database checks, 18 server-rendered search pages, 9 buyer journeys, 72 search-content layouts, 45 offer layouts and 16 isolated admin scenarios**, plus production build, TypeScript and Worker packaging. The PET browser suite verifies that regional headings retain the PET-Kunststoff category term and guides retain the rPET definition.
+- Post-release read-only checks passed at 10:58 CET: **90 public pages**, all ten distinct German/Austrian content pairs, nine clean sitemaps, nine readable dated sitemap aliases, 18 canonical HTTP/www redirects, 18 nonindexable admin/privacy pages and nine robots files. All sitemap entries retain their own market's canonical origin.
+- All **nine clean sitemap URLs were resubmitted after publication**, with accepted receipts. Google download/recrawl/indexing remains pending. No page-level indexing requests have been sent.
+
+GitHub Actions could not start its verification job because of the account billing lock. The established Cloudflare release pipeline performed the successful hosted checks above. The existing npm audit advisory concerns the unchanged Wrangler/Miniflare/ws build and development toolchain; this content release does not update dependencies.
 
 ## Primary guidance
 
