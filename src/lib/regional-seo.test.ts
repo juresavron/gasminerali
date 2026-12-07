@@ -24,6 +24,9 @@ describe('German and Austrian regional pages', () => {
     }
     for (const locale of ['de-DE', 'de-AT']) {
       const copy = getCopy(locale);
+      expect(copy.heroTitle.join(' ')).toContain('PET-Kunststoff');
+      expect(copy.flow.buy.title).toContain('PET-Kunststoff');
+      expect(getPetGuide(locale).definition).toContain('rPET');
       expect(copy.materials.filter(material => !material.purchaseOnly).map(material => material.slug)).toEqual(['pet-flakes', 'preform-regrind']);
       expect(copy.materials.find(material => material.slug === 'pet-preforms')?.purchaseOnly).toBe(true);
       for (const material of copy.materials) {

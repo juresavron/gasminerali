@@ -3,7 +3,7 @@ import type { PetGuideCopy } from './pet-guide';
 export const REGIONAL_GUIDES: Readonly<Record<string, PetGuideCopy>> = {
   'de-de': {
     title: 'PET-Handel für Unternehmen in Deutschland',
-    definition: 'GAS Minerali ist in Koper, Slowenien, ansässig. Diese Seite richtet sich an deutsche Verarbeiter, Abfüller und Preform-Hersteller. Für eine Anfrage wählen Sie zuerst die Handelsrichtung: Sie verkaufen eine vorhandene Charge an uns oder suchen Flakes beziehungsweise Mahlgut für Ihre Produktion. Ganze Preforms kaufen wir an; sie gehören nicht zu unserem Lieferangebot.',
+    definition: 'PET steht für Polyethylenterephthalat; recyceltes PET wird als rPET bezeichnet. GAS Minerali ist in Koper, Slowenien, ansässig. Diese Seite richtet sich an deutsche Verarbeiter, Abfüller und Preform-Hersteller. Für eine Anfrage wählen Sie zuerst die Handelsrichtung: Sie verkaufen eine vorhandene Charge an uns oder suchen Flakes beziehungsweise Mahlgut für Ihre Produktion. Ganze Preforms kaufen wir an; sie gehören nicht zu unserem Lieferangebot.',
     forms: 'Für eine Lieferung nach Deutschland sind die geforderte Materialspezifikation und der konkrete Empfangsort wichtig. Bei einem Verkaufsangebot benötigen wir den Abholort und Angaben zu Verpackung und Verladung. Eine veröffentlichte Materialform bestätigt noch keine bestimmte Qualität oder Verfügbarkeit. Diese Punkte werden für die jeweilige Charge vereinbart.',
     buyLink: 'Flakes oder Mahlgut für einen deutschen Lieferort anfragen',
     sellLink: 'Eine Charge aus Deutschland zum Ankauf anbieten',
@@ -16,7 +16,7 @@ export const REGIONAL_GUIDES: Readonly<Record<string, PetGuideCopy>> = {
   },
   'de-at': {
     title: 'PET anbieten oder beziehen: Anfragen aus Österreich',
-    definition: 'Für österreichische Betriebe führt der Einstieg über die konkrete Partie oder den tatsächlichen Rohstoffbedarf. Abfüller und Hersteller können PET-Flakes, gemahlene Preforms oder ganze Preforms anbieten. Verarbeiter fragen Flakes und Mahlgut an. GAS Minerali ist ein Handelspartner mit Sitz in Koper, Slowenien; diese Website stellt kein österreichisches Lager dar.',
+    definition: 'Recyceltes PET, auch rPET genannt, ist ein Rohstoff für weitere Verarbeitung; PET bedeutet Polyethylenterephthalat. Für österreichische Betriebe führt der Einstieg über die konkrete Partie oder den tatsächlichen Rohstoffbedarf. Abfüller und Hersteller können PET-Flakes, gemahlene Preforms oder ganze Preforms anbieten. Verarbeiter fragen Flakes und Mahlgut an. GAS Minerali ist ein Handelspartner mit Sitz in Koper, Slowenien; diese Website stellt kein österreichisches Lager dar.',
     forms: 'Halten Sie in Ihrer Anfrage Standort und Materialdaten auseinander: Welche Menge ist an welchem Ort verfügbar, wie ist sie verpackt und welche Eigenschaften sind belegt? Käufer ergänzen den Lieferort in Österreich und die vorgesehene Verarbeitung. Daraus lassen sich offene Qualitätsfragen, Bemusterung und Transportbedingungen für eine konkrete Partie abstimmen.',
     buyLink: 'PET-Bedarf mit Lieferort in Österreich übermitteln',
     sellLink: 'Material aus Österreich zum Ankauf vorstellen',

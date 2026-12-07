@@ -16,7 +16,7 @@ export function regionalSiteCopy(locale: string, base: SiteCopy): SiteCopy {
   };
   return {
     ...base,
-    heroTitle: germany ? ['PET-Kunststoff.', 'Für Deutschland.'] : ['PET in Österreich.', 'Flakes und Mahlgut.'],
+    heroTitle: germany ? ['PET-Kunststoff.', 'Für Deutschland.'] : ['PET-Kunststoff.', 'Für Österreich.'],
     heroDescription: germany
       ? 'PET-Flakes und Preform-Mahlgut für Verarbeiter in Deutschland. GAS Minerali handelt von Koper in Slowenien aus mit PET-Rohstoffen und kauft auch ganze Preforms von Abfüllern und Herstellern an. Beschreiben Sie Ihren Bedarf oder Ihre verfügbare Charge.'
       : 'Sie bieten PET aus einer österreichischen Produktion an oder suchen Rohstoff für Ihre Verarbeitung? GAS Minerali in Koper kauft Flakes, Preform-Mahlgut und ganze Preforms an. Unser Verkaufsangebot umfasst Flakes und Mahlgut; die Bedingungen stimmen wir je Charge ab.',
@@ -38,7 +38,7 @@ export function regionalSiteCopy(locale: string, base: SiteCopy): SiteCopy {
         ],
       },
       buy: {
-        title: germany ? 'PET-Flakes und Mahlgut für Deutschland kaufen' : 'PET-Rohstoff für Ihre Verarbeitung in Österreich',
+        title: germany ? 'PET-Kunststoff für Deutschland kaufen' : 'PET-Kunststoff für Österreich kaufen',
         description: germany
           ? 'Planen Sie PET-Flakes oder Preform-Mahlgut für Folien, Platten oder Umreifungsbänder ein? Senden Sie uns Ihre Materialanforderungen und den deutschen Lieferort, damit sich eine konkrete Charge mit Ihrem Bedarf vergleichen lässt.'
           : 'Fragen Sie Flakes oder gemahlene PET-Preforms mit Ihrem Lieferort in Österreich an. Trennen Sie Anforderungen an das Material von Termin und Transport, damit Muster, Charge und Angebot zusammenpassen.',
