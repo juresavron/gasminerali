@@ -6,7 +6,7 @@ import { getPetGuide } from '../i18n/pet-guide';
 import { getBlogCopy } from '../blog/copy';
 import { articleSchema, getArticle, PUBLISHED_DATE } from '../blog/model';
 import { RegionalMaterialGuide } from '../components/RegionalMaterialGuide';
-import { REGIONAL_CONTENT_REVISION } from './content-revisions';
+import { REGIONAL_CONTENT_REVISION, TRADE_GUIDE_REVISION } from './content-revisions';
 import domains from '../../config/markets.selected.json';
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
@@ -54,8 +54,8 @@ describe('German and Austrian regional pages', () => {
         const schema = articleSchema(market, article);
         expect(schema.headline).toBe(article.title);
         expect(schema.inLanguage).toBe(locale);
-        expect(schema.datePublished).toBe(PUBLISHED_DATE);
-        expect(schema.dateModified).toBe(REGIONAL_CONTENT_REVISION);
+        expect(schema.datePublished).toBe(article.inquiryRole ? undefined : PUBLISHED_DATE);
+        expect(schema.dateModified).toBe(article.inquiryRole ? undefined : REGIONAL_CONTENT_REVISION);
         expect(schema.url).toContain(`https://${domains[id]}/blog/`);
       }
     }
@@ -71,7 +71,7 @@ describe('German and Austrian regional pages', () => {
     }
   });
 
-  it('keeps all 99 sitemap URLs on their canonical market and dates only revised content', async () => {
+  it('keeps sitemap URLs on their canonical market and dates only revised content', async () => {
     vi.stubEnv('VITE_MARKET_DOMAINS', JSON.stringify(domains));
     const { MARKETS, PUBLIC_ROUTES } = await import('../tenants');
     const { sitemapXml } = await import('./seo');
@@ -90,11 +90,11 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.hash).toBe('');
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
-      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 11 : 6);
-      if (['de', 'at'].includes(market.id)) expect(xml).toContain(`<lastmod>${REGIONAL_CONTENT_REVISION}</lastmod>`);
+      expect(xml).toContain(`<loc>https://${market.domain}/blog</loc>\n    <lastmod>${TRADE_GUIDE_REVISION}</lastmod>`);
+      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 11 : 8);
       locations.push(...urls);
     }
-    expect(locations).toHaveLength(99);
-    expect(new Set(locations).size).toBe(99);
+    expect(locations).toHaveLength(9 * PUBLIC_ROUTES.length);
+    expect(new Set(locations).size).toBe(locations.length);
   });
 });

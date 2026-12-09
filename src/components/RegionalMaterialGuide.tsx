@@ -32,6 +32,7 @@ const guides: Record<string, Record<MaterialSlug, Guide>> = {
       paragraphs: [
         'Bei einem Verkaufsangebot aus Österreich beginnen Sie mit Materialherkunft, bekannter Aufbereitung und Farbe. Erfassen Sie die verfügbare Menge und zeigen Sie sowohl Flakes als auch Verpackung. Falls verschiedene Partien vermischt wurden, gehört dieser Hinweis in die Beschreibung. Vorhandene Prüfberichte werden mit Datum und Bezug zur angebotenen Partie übermittelt. Nicht gemessene Eigenschaften bleiben unbekannt.',
         'Für Kaufbedarf nennt Ihr Betrieb die vorgesehene Verarbeitung und die benötigten Qualitätsnachweise. Ergänzen Sie den Lieferort in Österreich, Menge pro Abruf und Terminwunsch. Für eine Abholung bei Ihnen sind Verladung und Bereitstellung wichtig. GAS Minerali sitzt in Koper und stimmt Muster, Qualität sowie die konkreten Transportbedingungen mit Ihnen ab. Eine veröffentlichte Materialform allein bestätigt weder einen Lagerbestand vor Ort noch die Eignung für Ihren Prozess.',
+        'Für einen aussagekräftigen Preisvergleich sollten Angebote dieselbe Materialqualität und Menge sowie denselben Lieferort und dieselbe Verpackung zugrunde legen. Fragen Sie, ob der Transport im Preis enthalten ist, welche Analysen sich auf die angebotene Partie beziehen und wie Abweichungen bei der Eingangskontrolle behandelt werden. Ein Muster und vereinbarte Grenzwerte helfen, offene Fragen vor der Bestellung zu klären.',
       ],
     },
     'preform-regrind': {

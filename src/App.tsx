@@ -9,10 +9,9 @@ import { SiteFooter } from './components/SiteFooter';
 import { HomePage, TradePage, MaterialPage } from './components/PublicPages';
 import type { MaterialValue, PageKind } from './components/types';
 import { getSystemCopy } from './lib/system-copy';
-import { ArticlePage, BlogPage, BlogPreview } from './blog/BlogPages';
+import { ArticlePage, BlogPage, BlogPreview, MaterialGuide, TradeGuides } from './blog/BlogPages';
 import { getArticle, articleSchema } from './blog/model';
 import { WhatsAppContact } from './components/WhatsAppContact';
-import { MaterialGuide } from './blog/BlogPages';
 import { NewsletterSignup } from './newsletter/NewsletterSignup';
 import { TrafficTracker } from './analytics/TrafficTracker';
 import { sendTraffic } from './analytics/client';
@@ -53,7 +52,10 @@ export default function App({ market, page = 'home', materialSlug, articleId, of
         : page === 'article' && article ? <ArticlePage {...content} market={market} article={article} />
         : page === 'offer' && offer ? <OfferPage {...content} market={market} offer={offer} />
         : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} locale={market.locale} offers={materialSlug === 'preform-regrind' ? <CurrentOffers {...content} market={market} /> : undefined} guide={<><RegionalMaterialGuide locale={market.locale} slug={copy.materials[materialIndex].slug} /><MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} /></>} />
-        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} guide={page === 'buy' ? <PetGuide language={market.locale} page="buy" href={href} /> : undefined} offers={page === 'buy' ? <CurrentOffers {...content} market={market} /> : undefined} /> : null}
+        : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} guide={<>
+          {page === 'buy' && <PetGuide language={market.locale} page="buy" href={href} />}
+          <TradeGuides {...content} market={market} role={page} />
+        </>} offers={page === 'buy' ? <CurrentOffers {...content} market={market} /> : undefined} /> : null}
     </main>
     <NewsletterSignup market={market} privacyHref={href('/privacy')} />
     <SiteFooter copy={copy} href={href} market={market} />

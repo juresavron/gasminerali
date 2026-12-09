@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getBlogCopy } from './copy';
-import { ARTICLE_IDS, blogRouteMap } from './routes';
+import { ARTICLE_IDS, BLOG_ROUTES, TRADE_GUIDE_IDS, blogRouteMap } from './routes';
 import { getArticle, readingMinutes, articleSchema, PUBLISHED_DATE } from './model';
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 
 describe('localized PET knowledge section', () => {
-  it('provides the same three complete guides in every supported language', () => {
+  it('provides complete localized guides in every supported language', () => {
     for (const language of ['sl', 'en', 'it', 'hu', 'hr', 'cs', 'sk', 'sr', 'de']) {
       const copy = getBlogCopy(language);
       expect(copy.articles.map(article => article.id)).toEqual(ARTICLE_IDS);
@@ -20,7 +20,7 @@ describe('localized PET knowledge section', () => {
         if (language !== 'en') expect(article.title).not.toBe(getArticle('en', article.id)!.title);
       }
       expect(copy.articles[2].sections[1].points).toHaveLength(5);
-      expect(new Set(Object.values(blogRouteMap(language))).size).toBe(4);
+      expect(new Set(Object.values(blogRouteMap(language))).size).toBe(BLOG_ROUTES.length);
     }
     expect(getArticle('sl', 'nonexistent')).toBeUndefined();
     expect(getArticle('sl', '__proto__')).toBeUndefined();
@@ -44,7 +44,8 @@ describe('localized PET knowledge section', () => {
         expect(seo.links.filter(link => link.rel === 'alternate')).toHaveLength(3);
         expect(seo.meta).toContainEqual({ property: 'og:type', content: 'article' });
         const schema = articleSchema(market, article);
-        expect(schema).toMatchObject({ '@type': 'BlogPosting', url, inLanguage: market.locale, datePublished: PUBLISHED_DATE });
+        expect(schema).toMatchObject({ '@type': 'BlogPosting', url, inLanguage: market.locale });
+        expect(schema.datePublished).toBe(TRADE_GUIDE_IDS.some(guide => guide === id) ? undefined : PUBLISHED_DATE);
         urls.push(url);
       }
       const sitemap = sitemapXml(market, `https://${market.domain}/sitemap.xml`);
