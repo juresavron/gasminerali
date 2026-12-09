@@ -1,3 +1,5 @@
+import type { InquiryDefaults } from '../InquiryForm';
+
 export const currentOffers = [{
   id: 'clear-preform-regrind-2026-11-30',
   publishedOn: '2026-11-30',
@@ -8,6 +10,18 @@ export const currentOffers = [{
   image: '/media/pet-preform-regrind-illustration.webp',
   available: true,
 }];
+
+export type StockOffer = typeof currentOffers[number];
+export function getOffer(id: string): StockOffer | undefined {
+  return currentOffers.find(offer => offer.id === id);
+}
+
+export function offerInquiryDefaults(offer: StockOffer, copy: { title: string; application: string }): InquiryDefaults {
+  return {
+    quantityTonnes: offer.quantityTonnes, color: offer.color,
+    notes: `${copy.title} · ${offer.quantityTonnes} t\n${offer.id} · ${offer.publishedOn}\n${offer.deliveryTerms.join(' / ')}. ${copy.application}.`,
+  };
+}
 
 export function isPublishedToday(publishedOn: string, now: Date): boolean {
   const parts = new Intl.DateTimeFormat('en-CA', {

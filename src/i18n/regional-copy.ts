@@ -26,15 +26,15 @@ export function regionalSiteCopy(locale: string, base: SiteCopy): SiteCopy {
         title: germany ? 'PET in Deutschland verkaufen' : 'PET aus Österreich zum Ankauf anbieten',
         description: germany
           ? 'Bieten Sie uns PET-Flakes, gemahlene oder ganze Preforms mit Standort in Deutschland an. Für die erste Prüfung brauchen wir eine nachvollziehbare Beschreibung des Materials und seiner Verfügbarkeit.'
-          : 'Für Angebote aus Österreich sind Materialherkunft, Lagerort und tatsächlich verfügbare Menge entscheidend. Beschreiben Sie die einzelne Partie, bevor wir Ankauf, Abholung und weitere Bedingungen besprechen.',
+          : 'GAS Minerali prüft PET-Flakes, Preform-Mahlgut und ganze PET-Preforms aus österreichischen Betrieben für den Ankauf. Senden Sie uns für jede Partie die Nettomenge und den Lagerort. Unser Team in Koper stimmt nach der Prüfung mit Ihnen ab, welche Unterlagen für ein Angebot fehlen und wie eine mögliche Abholung organisiert wird.',
         details: germany ? [
           'Nennen Sie die Postleitzahl und den Abholort sowie einmalige Menge oder laufenden Anfall.',
           'Ordnen Sie Fotos und vorhandene Analysen einer Charge zu; trennen Sie ganze Preforms von Mahlgut.',
           'Geben Sie Verpackung, Verladungsmöglichkeit und frühesten Abholtermin an.',
         ] : [
-          'Geben Sie Abholadresse, Bundesland und Nettomenge der angebotenen Partie an.',
-          'Beschreiben Sie Sortierung, Farbe und Zustand; Fotos und vorhandene Datenblätter helfen bei der Prüfung.',
-          'Teilen Sie mit, ob das Material bereits verpackt ist und in welchem Zeitraum es bereitsteht.',
+          'Trennen Sie sofort verfügbare Tonnen von geplantem Produktionsanfall. Geben Sie je Partie die Postleitzahl des tatsächlichen Lagerorts an.',
+          'Listen Sie Flakes, Mahlgut und ganze Preforms getrennt auf. Ordnen Sie Fotos von Material und Gebinden sowie vorhandene Prüfberichte der jeweiligen Partie zu.',
+          'Nennen Sie Gebindeanzahl, Bruttogewicht und Verladegerät. Geben Sie bei Abholung in Österreich auch Ladezeiten und Besonderheiten der Lkw-Zufahrt an.',
         ],
       },
       buy: {

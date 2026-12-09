@@ -10,7 +10,7 @@ const materialValues: Record<MaterialSlug, MaterialValue> = {
 };
 
 export const materialValue = (slug: MaterialSlug): MaterialValue => materialValues[slug];
-export type PageKind = 'home' | 'sell' | 'buy' | 'material' | 'blog' | 'article';
+export type PageKind = 'home' | 'sell' | 'buy' | 'material' | 'blog' | 'article' | 'offer';
 export type PageContentProps = {
   copy: SiteCopy;
   href: (path: string) => string;

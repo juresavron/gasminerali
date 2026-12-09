@@ -1,5 +1,6 @@
 import type { CoreRouteKey, InternalRouteKey, Market } from "./types";
 import { BLOG_ROUTES, blogRouteMap } from '../blog/routes';
+import { OFFER_ROUTES, offerRouteMap } from '../offers/routes';
 import { isDevelopmentHost, marketIds, normalizedHost, parseMarketDomains } from "./domain-config";
 export { isDevelopmentHost, parseMarketDomains } from "./domain-config";
 
@@ -63,10 +64,10 @@ const localizedRoutes: Record<string, Record<CoreRouteKey, string>> = {
   global: { "/": "/", "/sell-pet": "/sell-pet", "/buy-pet": "/buy-pet", "/materials/pet-flakes": "/materials/pet-flakes", "/materials/preform-regrind": "/materials/preform-regrind", "/materials/pet-preforms": "/materials/pet-preforms" },
 };
 
-export const PUBLIC_ROUTES: InternalRouteKey[] = ["/", "/sell-pet", "/buy-pet", "/materials/pet-flakes", "/materials/preform-regrind", "/materials/pet-preforms", ...BLOG_ROUTES];
+export const PUBLIC_ROUTES: InternalRouteKey[] = ["/", "/sell-pet", "/buy-pet", "/materials/pet-flakes", "/materials/preform-regrind", "/materials/pet-preforms", ...BLOG_ROUTES, ...OFFER_ROUTES];
 
 function rewritePath(market: Market, path: string, reverse: boolean): string {
-  const entries = Object.entries({ ...(localizedRoutes[market.id] ?? localizedRoutes.global), ...blogRouteMap(market.language) })
+  const entries = Object.entries({ ...(localizedRoutes[market.id] ?? localizedRoutes.global), ...blogRouteMap(market.language), ...offerRouteMap(market.language) })
     .filter(([internal]) => internal !== "/")
     .map(([internal, external]) => reverse ? [external, internal] : [internal, external])
     .sort((a, b) => b[0].length - a[0].length);
