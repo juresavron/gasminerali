@@ -1,5 +1,7 @@
 import type { BlogCopy } from './types';
 import { regionalBlogCopy } from './regional-copy';
+import { getTradeGuideCopy } from './trade-guide-copy';
+import { TRADE_GUIDE_IDS, TRADE_GUIDE_PUBLICATION_DATE } from './routes';
 
 const copy: Record<string, BlogCopy> = {
   sl: {
@@ -246,8 +248,31 @@ const copy: Record<string, BlogCopy> = {
   },
 };
 
+const guideSettings = {
+  'recycled-pet-price': { material: 'preform-regrind', inquiryRole: 'buy' },
+  'pet-lot-sampling': { material: 'pet-flakes', inquiryRole: 'buy' },
+  'pet-shipment-checklist': { material: 'pet-preforms', inquiryRole: 'sell' },
+} as const;
+
+const localizedCopy = new Map<string, BlogCopy>();
+
 export function getBlogCopy(language: string): BlogCopy {
   const locale = language.toLowerCase().replace('_', '-');
   const base = locale.split('-')[0];
-  return regionalBlogCopy(locale, Object.hasOwn(copy, base) ? copy[base] : copy.en);
+  const key = locale === 'de-at' || locale === 'de-de' ? locale : Object.hasOwn(copy, base) ? base : 'en';
+  const cached = localizedCopy.get(key);
+  if (cached) return cached;
+
+  const blog = regionalBlogCopy(key, copy[Object.hasOwn(copy, base) ? base : 'en']);
+  const guideCopy = getTradeGuideCopy(key);
+  const guides = TRADE_GUIDE_IDS.map(id => ({
+    ...guideCopy[id],
+    ...guideSettings[id],
+    id,
+    category: blog.articles.find(article => article.material === guideSettings[id].material)!.category,
+    publishedAt: TRADE_GUIDE_PUBLICATION_DATE,
+  }));
+  const result = { ...blog, articles: [...blog.articles, ...guides] };
+  localizedCopy.set(key, result);
+  return result;
 }
