@@ -101,7 +101,7 @@ export function ArticlePage({ article, ...props }: BlogProps & { article: Articl
       <header className="blog-article-heading">
         <span className="blog-category">{article.category}</span><h1>{article.title}</h1>
         <p className="blog-deck">{article.description}</p>
-        <div className="blog-byline"><span>GAS MINERALI</span>{published && <time dateTime={published} aria-label={`${text.published}: ${formattedDate(market.locale, published)}`}>{formattedDate(market.locale, published)}</time>}<span><Clock3 size={15} aria-hidden="true" />{readingMinutes(article)} {text.minute}</span>{article.updatedAt && <span>{text.updated}: <time dateTime={article.updatedAt}>{formattedDate(market.locale, article.updatedAt)}</time></span>}</div>
+        <div className="blog-byline"><span>GAS MINERALI</span><time dateTime={published} aria-label={`${text.published}: ${formattedDate(market.locale, published)}`}>{formattedDate(market.locale, published)}</time><span><Clock3 size={15} aria-hidden="true" />{readingMinutes(article)} {text.minute}</span>{article.updatedAt && <span>{text.updated}: <time dateTime={article.updatedAt}>{formattedDate(market.locale, article.updatedAt)}</time></span>}</div>
       </header>
       <div className="blog-article-layout">
         <div className="blog-article-body">

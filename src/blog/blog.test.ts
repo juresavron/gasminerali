@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getBlogCopy } from './copy';
-import { ARTICLE_IDS, BLOG_ROUTES, TRADE_GUIDE_IDS, blogRouteMap } from './routes';
+import { ARTICLE_IDS, BLOG_ROUTES, TRADE_GUIDE_IDS, TRADE_GUIDE_PUBLICATION_DATE, blogRouteMap } from './routes';
 import { getArticle, readingMinutes, articleSchema, PUBLISHED_DATE } from './model';
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
@@ -45,7 +45,7 @@ describe('localized PET knowledge section', () => {
         expect(seo.meta).toContainEqual({ property: 'og:type', content: 'article' });
         const schema = articleSchema(market, article);
         expect(schema).toMatchObject({ '@type': 'BlogPosting', url, inLanguage: market.locale });
-        expect(schema.datePublished).toBe(TRADE_GUIDE_IDS.some(guide => guide === id) ? undefined : PUBLISHED_DATE);
+        expect(schema.datePublished).toBe(TRADE_GUIDE_IDS.some(guide => guide === id) ? TRADE_GUIDE_PUBLICATION_DATE : PUBLISHED_DATE);
         urls.push(url);
       }
       const sitemap = sitemapXml(market, `https://${market.domain}/sitemap.xml`);

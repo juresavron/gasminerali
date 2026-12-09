@@ -54,7 +54,7 @@ describe('German and Austrian regional pages', () => {
         const schema = articleSchema(market, article);
         expect(schema.headline).toBe(article.title);
         expect(schema.inLanguage).toBe(locale);
-        expect(schema.datePublished).toBe(article.inquiryRole ? undefined : PUBLISHED_DATE);
+        expect(schema.datePublished).toBe(article.inquiryRole ? TRADE_GUIDE_REVISION : PUBLISHED_DATE);
         expect(schema.dateModified).toBe(article.inquiryRole ? undefined : REGIONAL_CONTENT_REVISION);
         expect(schema.url).toContain(`https://${domains[id]}/blog/`);
       }
@@ -91,7 +91,7 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
       expect(xml).toContain(`<loc>https://${market.domain}/blog</loc>\n    <lastmod>${TRADE_GUIDE_REVISION}</lastmod>`);
-      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 11 : 8);
+      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 14 : 11);
       locations.push(...urls);
     }
     expect(locations).toHaveLength(9 * PUBLIC_ROUTES.length);

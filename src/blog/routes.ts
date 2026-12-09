@@ -1,4 +1,5 @@
 export const TRADE_GUIDE_IDS = ['recycled-pet-price', 'pet-lot-sampling', 'pet-shipment-checklist'] as const;
+export const TRADE_GUIDE_PUBLICATION_DATE = '2026-12-09';
 export type TradeGuideId = typeof TRADE_GUIDE_IDS[number];
 export const ARTICLE_IDS = ['pet-flakes-quality', 'preform-regrind', 'selling-pet-preforms', ...TRADE_GUIDE_IDS] as const;
 export type ArticleId = typeof ARTICLE_IDS[number];

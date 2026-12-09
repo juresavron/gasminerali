@@ -15,7 +15,7 @@ export const Route = createFileRoute('/blog_/$slug')({
     const published = articlePublicationDate(article);
     return { ...seo, meta: [
       ...seo.meta,
-      ...(published ? [{ property: 'article:published_time', content: published }] : []),
+      { property: 'article:published_time', content: published },
       ...(article.updatedAt ? [{ property: 'article:modified_time', content: article.updatedAt }] : []),
     ] };
   },

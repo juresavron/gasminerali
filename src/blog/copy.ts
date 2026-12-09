@@ -1,7 +1,7 @@
 import type { BlogCopy } from './types';
 import { regionalBlogCopy } from './regional-copy';
 import { getTradeGuideCopy } from './trade-guide-copy';
-import { TRADE_GUIDE_IDS } from './routes';
+import { TRADE_GUIDE_IDS, TRADE_GUIDE_PUBLICATION_DATE } from './routes';
 
 const copy: Record<string, BlogCopy> = {
   sl: {
@@ -270,7 +270,7 @@ export function getBlogCopy(language: string): BlogCopy {
     ...guideSettings[id],
     id,
     category: blog.articles.find(article => article.material === guideSettings[id].material)!.category,
-    publishedAt: null, // Record the actual first publication when these guides go live.
+    publishedAt: TRADE_GUIDE_PUBLICATION_DATE,
   }));
   const result = { ...blog, articles: [...blog.articles, ...guides] };
   localizedCopy.set(key, result);

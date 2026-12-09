@@ -11,7 +11,7 @@ export type Article = {
   intro: string;
   takeaway: string;
   sections: ArticleSection[];
-  publishedAt?: string | null;
+  publishedAt?: string;
   inquiryRole?: 'buy' | 'sell';
   updatedAt?: string;
 };
