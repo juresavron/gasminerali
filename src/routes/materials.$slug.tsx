@@ -8,7 +8,13 @@ export const Route = createFileRoute('/materials/$slug')({
     const market = match.context.market; const t = getCopy(market.locale);
     const material = t.materials.find(m => m.slug === params.slug);
     if (!material) return {meta:[{name:'robots',content:'noindex, nofollow'}]};
-    return buildSeo({ url: match.context.requestUrl, market, path:`/materials/${params.slug}`, title:`${material.name}${market.id === 'de' ? ' in Deutschland' : market.id === 'at' ? ' in Österreich' : ''} · Gas Minerali`, description:t.seo.materialDescriptions[material.slug] });
+    return buildSeo({
+      url: match.context.requestUrl,
+      market,
+      path: `/materials/${material.slug}`,
+      title: `${t.seo.materialTitles[material.slug]} | Gas Minerali`,
+      description: t.seo.materialDescriptions[material.slug],
+    });
   },
   component: () => { const {market,requestUrl} = Route.useRouteContext(); const {slug} = Route.useParams(); return <App requestUrl={requestUrl} market={market} page="material" materialSlug={slug} />; },
 });

@@ -67,6 +67,15 @@ export function regionalSiteCopy(locale: string, base: SiteCopy): SiteCopy {
       buyDescription: germany
         ? 'PET-Rohstoff für deutsche Verarbeiter: Flakes und Preform-Mahlgut mit Spezifikation, Menge und Lieferort anfragen. Preis und Bemusterung je Charge abstimmen.'
         : 'PET-Flakes und Preform-Mahlgut für Österreich anfragen. Anwendung, Prüfwerte, Menge und Lieferfenster nennen; Qualität und Bedingungen je Charge vereinbaren.',
+      materialTitles: germany ? {
+        'pet-flakes': 'PET-Flakes für Verarbeiter in Deutschland',
+        'preform-regrind': 'PET-Preform-Mahlgut für Deutschland',
+        'pet-preforms': 'Ankauf ganzer PET-Preforms in Deutschland',
+      } : {
+        'pet-flakes': 'PET-Flakes in Österreich kaufen oder anbieten',
+        'preform-regrind': 'PET-Preform-Mahlgut für Österreich',
+        'pet-preforms': 'Ankauf ganzer PET-Preforms in Österreich',
+      },
       materialDescriptions,
     },
   };

@@ -17,6 +17,10 @@ describe('German and Austrian regional pages', () => {
     const austria = getCopy('de_AT');
     expect(germany.seo.homeTitle).toContain('Deutschland');
     expect(austria.seo.homeTitle).toContain('Österreich');
+    for (const title of Object.values(germany.seo.materialTitles)) expect(title).toContain('Deutschland');
+    for (const title of Object.values(austria.seo.materialTitles)) expect(title).toContain('Österreich');
+    expect(germany.seo.materialTitles['pet-preforms']).toMatch(/^Ankauf ganzer PET-Preforms/);
+    expect(austria.seo.materialTitles['pet-preforms']).toMatch(/^Ankauf ganzer PET-Preforms/);
     expect(germany.heroDescription).not.toBe(austria.heroDescription);
     for (const role of ['sell', 'buy'] as const) {
       expect(germany.flow[role].title).not.toBe(austria.flow[role].title);
