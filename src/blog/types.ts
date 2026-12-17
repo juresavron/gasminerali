@@ -13,6 +13,7 @@ export type Article = {
   sections: ArticleSection[];
   publishedAt?: string;
   inquiryRole?: 'buy' | 'sell';
+  relatedLinks?: { path: string; label: string }[];
   updatedAt?: string;
 };
 export type BlogCopy = {

@@ -11,6 +11,8 @@ import domains from '../../config/markets.selected.json';
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 
+const identityPath = (path: string) => path;
+
 describe('German and Austrian regional pages', () => {
   it('uses the full locale for distinct commercial copy and keeps whole preforms purchase-only', () => {
     const germany = getCopy('de-DE');
@@ -34,11 +36,11 @@ describe('German and Austrian regional pages', () => {
       expect(copy.materials.filter(material => !material.purchaseOnly).map(material => material.slug)).toEqual(['pet-flakes', 'preform-regrind']);
       expect(copy.materials.find(material => material.slug === 'pet-preforms')?.purchaseOnly).toBe(true);
       for (const material of copy.materials) {
-        const html = renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: material.slug }));
+        const html = renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: material.slug, href: identityPath }));
         expect(html).toContain('regional-material-heading');
         expect(html).toContain('<p>');
         const other = locale === 'de-DE' ? 'de-AT' : 'de-DE';
-        expect(html).not.toBe(renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale: other, slug: material.slug })));
+        expect(html).not.toBe(renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale: other, slug: material.slug, href: identityPath })));
       }
     }
     expect(getPetGuide('de-DE').questions).not.toEqual(getPetGuide('de-AT').questions);
@@ -67,13 +69,15 @@ describe('German and Austrian regional pages', () => {
     }
   });
 
-  it('preserves the other seven markets and does not add regional blocks there', () => {
+  it('uses the language defaults outside Germany and Austria', () => {
     for (const locale of ['sl-SI', 'it-IT', 'hu-HU', 'hr-HR', 'cs-CZ', 'sk-SK', 'sr-Latn-RS']) {
       const language = locale.split('-')[0];
       expect(getCopy(locale)).toBe(getCopy(language));
       expect(getBlogCopy(locale)).toBe(getBlogCopy(language));
       expect(getPetGuide(locale)).toBe(getPetGuide(language));
-      expect(renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: 'pet-preforms' }))).toBe('');
+      const preforms = renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: 'pet-preforms', href: identityPath }));
+      if (locale === 'hr-HR') expect(preforms).toContain('href="/sell-pet"');
+      else expect(preforms).toBe('');
     }
   });
 
@@ -96,13 +100,18 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.hash).toBe('');
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
-      const buyerPage = ['at', 'rs', 'sk'].includes(market.id) ? 'pet-flakes' : market.id === 'de' ? 'preform-regrind' : null;
+      const buyerPage = ['at', 'rs', 'sk', 'si', 'hr'].includes(market.id) ? 'pet-flakes' : market.id === 'de' ? 'preform-regrind' : null;
       expect(xml).toContain(`<loc>https://${market.domain}/blog</loc>\n    <lastmod>${buyerPage ? '2026-12-17' : TRADE_GUIDE_REVISION}</lastmod>`);
       if (buyerPage) {
         const path = localizedPath(market, `/materials/${buyerPage}`);
         expect(xml).toContain(`<loc>https://${market.domain}${path}</loc>\n    <lastmod>2026-12-17</lastmod>`);
       }
-      const lastmodCount = ['de', 'at'].includes(market.id) ? 14 : buyerPage ? 12 : 11;
+      if (market.id === 'si' || market.id === 'hr') {
+        for (const route of ['/buy-pet', '/sell-pet'] as const) {
+          expect(xml).toContain(`<loc>https://${market.domain}${localizedPath(market, route)}</loc>\n    <lastmod>2026-12-17</lastmod>`);
+        }
+      }
+      const lastmodCount = ['de', 'at'].includes(market.id) ? 14 : market.id === 'hr' ? 13 : buyerPage ? 12 : 11;
       expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(lastmodCount);
       locations.push(...urls);
     }

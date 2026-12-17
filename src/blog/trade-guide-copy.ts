@@ -1,13 +1,14 @@
 import type { Article } from './types';
 import type { TradeGuideId } from './routes';
 
-type GuideCopy = Pick<Article, 'title' | 'description' | 'intro' | 'sections' | 'takeaway'> & Partial<Pick<Article, 'material' | 'updatedAt'>>;
+type GuideCopy = Pick<Article, 'title' | 'description' | 'intro' | 'sections' | 'takeaway'> & Partial<Pick<Article, 'material' | 'updatedAt' | 'relatedLinks'>>;
 type GuideSet = Record<TradeGuideId, GuideCopy>;
 
 const guides: Record<string, GuideSet> = {
   sl: {
     'recycled-pet-price': {
       title: 'Cena recikliranega PET na tono: kako primerjati ponudbe',
+      updatedAt: '2026-12-17',
       description: 'Primerjajte ceno PET kosmičev in mletih predoblik po kakovosti serije, neto masi in skupnem strošku dostave.',
       intro: 'Dve ponudbi z enako ceno na tono lahko pomenita različen strošek za proizvodnjo. Primerjajte ju za enako kakovost materiala in isti dobavni kraj ter zabeležite, kaj mora dobavitelj še potrditi.',
       sections: [
@@ -16,6 +17,10 @@ const guides: Record<string, GuideSet> = {
         { title: 'Pred naročilom preverite odprte postavke', text: 'Potrdite količino, rok veljavnosti ponudbe in dobavni termin. Če cena velja za eno serijo, posebej vprašajte za pogoje rednih dobav. Ob nedogovorjenem parametru zabeležite, kdo ga preveri in kdaj.' },
       ],
       takeaway: 'Za primerljivo ponudbo pošljite predvideno uporabo, neto količino, zahteve za kakovost in poštno številko kraja dostave.',
+      relatedLinks: [
+        { path: '/materials/pet-flakes', label: 'Reciklirani PET kosmiči za industrijsko predelavo' },
+        { path: '/buy-pet', label: 'Povprašajte za nakup PET z dostavo' },
+      ],
     },
     'pet-lot-sampling': {
       title: 'Vzorec PET kosmičev: od odvzema do prevzema serije',
@@ -220,6 +225,7 @@ const guides: Record<string, GuideSet> = {
   hr: {
     'recycled-pet-price': {
       title: 'Cijena recikliranog PET-a po toni: usporedba ponuda',
+      updatedAt: '2026-12-17',
       description: 'Usporedite PET pahuljice i mljevene predforme prema kvaliteti serije, neto masi i ukupnoj cijeni dostave.',
       intro: 'Ista cijena po toni može dati drugačiji iznos na mjestu isporuke. Za pouzdan odabir usporedite jednaku kvalitetu materijala i ukupni trošak do istog skladišta.',
       sections: [
@@ -228,6 +234,10 @@ const guides: Record<string, GuideSet> = {
         { title: 'Dogovorite količinu i rokove', text: 'Provjerite koliko je materijala raspoloživo, do kada ponuda vrijedi i kada je moguća otprema. Za redovitu nabavu navedite količinu po isporuci i učestalost te tražite potvrdu za sljedeće serije.' },
       ],
       takeaway: 'U upitu navedite primjenu, zahtjeve kvalitete, neto tone i poštanski broj mjesta isporuke.',
+      relatedLinks: [
+        { path: '/materials/pet-flakes', label: 'Reciklirane PET pahuljice za industrijsku preradu' },
+        { path: '/buy-pet', label: 'Zatražite ponudu za kupnju PET-a s isporukom' },
+      ],
     },
     'pet-lot-sampling': {
       title: 'Uzorkovanje PET pahuljica i kontrola pri zaprimanju',

@@ -5,21 +5,27 @@ import { TRADE_GUIDE_IDS, TRADE_GUIDE_PUBLICATION_DATE } from './routes';
 
 const copy: Record<string, BlogCopy> = {
   sl: {
-    nav: 'Blog', eyebrow: 'Znanje o materialih', title: 'Boljše poznavanje PET. Jasnejši dogovori.',
+    nav: 'Blog', eyebrow: 'Znanje o materialih', title: 'Vodnik po PET kosmičih, mlevcu in predoblikah',
     description: 'Praktični vodniki za nabavo, prodajo in pripravo specifikacij PET kosmičev, mletih predoblik in predoblik.',
     all: 'Vsi članki', read: 'Preberi članek', back: 'Nazaj na blog', contents: 'V tem članku', related: 'Povezani članki',
-    takeaway: 'Za lažji dogovor', minute: 'min branja', published: 'Objavljeno', sources: 'Strokovni viri',
+    takeaway: 'Za lažji dogovor', minute: 'min branja', published: 'Objavljeno', updated: 'Posodobljeno', sources: 'Strokovni viri',
     sourceNote: 'EPBP: smernice za načrtovanje PET embalaže za recikliranje.',
     ctaTitle: 'Pogovorimo se o vašem materialu.', ctaText: 'Pošljite razpoložljivo količino, izvor in specifikacijo. Nadaljnje pogoje uskladimo za posamezno serijo.', materialLink: 'Več o materialu',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET kosmiči', title: 'PET kosmiči: katere podatke preveriti pred dogovorom',
-        description: 'Izvor, barva, pranje, nečistoče in embalaža: praktičen pregled podatkov za primerjavo ponudb PET kosmičev.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET kosmiči', title: 'Kako preveriti kakovost recikliranih PET kosmičev',
+        updatedAt: '2026-12-17', inquiryRole: 'buy',
+        description: 'Kako pri nakupu recikliranih PET kosmičev preveriti izvor, meritve, vzorec in dokumentacijo ter opraviti prevzem posamezne serije.',
         intro: 'Opis »PET kosmiči« pove obliko materiala, ne pa celotne kakovosti posamezne serije. Za uporaben pogovor o nakupu ali prodaji potrebujete podatke, s katerimi lahko obe strani preverita, ali material ustreza predvideni uporabi.',
         takeaway: 'Pošljite podatke za konkretno serijo. Kar ni izmerjeno ali potrjeno, označite kot neznano.',
+        relatedLinks: [
+          { path: '/materials/pet-flakes', label: 'Reciklirani PET kosmiči in povpraševanje po seriji' },
+          { path: '/buy-pet', label: 'Podatki za nakup PET materiala' },
+        ],
         sections: [
           { title: 'Začnite z izvorom in barvo', text: 'Navedite, iz česa kosmiči izvirajo, ter ločite brezbarvni, svetlo moder, obarvan in mešan material. Barva in drugi sestavni deli embalaže vplivajo na recikliranje; fotografija sama ne potrjuje sestave. Če se izvor ali barvna sestava med serijami spreminjata, to napišite že v povpraševanju.' },
           { title: 'Opišite obdelavo in priložite meritve', text: 'Navedite, ali je material pran, kako je bil obdelan in kateri izvidi so na voljo. Če imate podatke o vlagi, velikosti kosmičev, finih delcih ali nečistočah, dodajte enote, metodo in datum meritve. Rezultatov ene serije ne predstavljajte kot zagotovilo za vse prihodnje dobave. Sprejemljive meje uskladite s kupcem glede na njegovo uporabo.' },
-          { title: 'Povežite vzorec z dobavo', text: 'Zapišite oznako serije, neto količino, lokacijo in način pakiranja. Dodajte fotografije kosmičev od blizu in zaprtih vreč ali big bagov. Pred odpremo se dogovorite o reprezentativnem vzorcu, načinu prevzema in preverjanju kakovosti. Iz videza materiala ne sklepajte o primernosti za stik z živili; za predvideno uporabo potrebujete ustrezna dokazila.' },
+          { title: 'Preverite serijo ob dostavi', text: 'Pred odpremo se dogovorite, iz katere serije bo odvzet vzorec, katere meritve potrebujete in kako boste preverili dobavo. Pri uporabi, ki zahteva posebna dokazila, jih zahtevajte za konkretno serijo. Naslednji primer prikazuje, kaj preveriti, ko vozilo prispe v skladišče.',
+            points: ['Pred razkladom primerjajte oznako na vreči z dobavnico in izvidom analize. Če so oznake različne, prosite dobavitelja, da potrdi povezavo z vzorcem.', 'Preverite število enot, stanje embalaže in neto maso. Odstopanje zabeležite in fotografirajte pred uporabo materiala.', 'Če je dogovorjeno vzorčenje ob prevzemu, označite kontrolni vzorec s serijo in datumom ter ga primerjajte z dogovorjeno specifikacijo.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Mlete predoblike', title: 'Mlete predoblike ali PET kosmiči: zakaj je izvor pomemben',
         description: 'Kako v ponudbi jasno ločiti mlete predoblike, PET kosmiče in cele predoblike ter opisati posamezno serijo.',
@@ -122,15 +128,20 @@ const copy: Record<string, BlogCopy> = {
     ],
   },
   hr: {
-    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Upoznajte PET. Dogovarajte jasnije.', description: 'Praktični vodiči za nabavu, prodaju i specifikaciju PET pahuljica, mljevenih predformi i predformi.',
-    all: 'Svi članci', read: 'Pročitajte članak', back: 'Povratak na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Prije dogovora', minute: 'min čitanja', published: 'Objavljeno', sources: 'Stručni izvori', sourceNote: 'EPBP: smjernice za oblikovanje PET ambalaže za recikliranje.',
+    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Vodiči za PET pahuljice, mljevene i cijele predforme', description: 'Praktični vodiči za nabavu, prodaju i specifikaciju PET pahuljica, mljevenih predformi i predformi.',
+    all: 'Svi članci', read: 'Pročitajte članak', back: 'Povratak na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Prije dogovora', minute: 'min čitanja', published: 'Objavljeno', updated: 'Ažurirano', sources: 'Stručni izvori', sourceNote: 'EPBP: smjernice za oblikovanje PET ambalaže za recikliranje.',
     ctaTitle: 'Razgovarajmo o vašem materijalu.', ctaText: 'Pošaljite raspoloživu količinu, podrijetlo i specifikaciju. Ostale uvjete usklađujemo za svaku seriju.', materialLink: 'Više o materijalu',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'PET pahuljice: što provjeriti prije dogovora', description: 'Podrijetlo, boja, pranje, nečistoće i pakiranje: podaci za usporedbu ponuda PET pahuljica.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i cjelokupnu kvalitetu pojedine serije. Za koristan razgovor o kupnji ili prodaji trebaju podaci kojima obje strane mogu procijeniti odgovara li materijal planiranoj primjeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmjerene ili nepotvrđene podatke označite kao nepoznate.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'Kako provjeriti reciklirane PET pahuljice prije narudžbe', updatedAt: '2026-12-17', inquiryRole: 'buy', description: 'Vodič za kupnju PET pahuljica u Hrvatskoj s provjerama podrijetla, analize serije, pakiranja i dokumentacije na isporuci.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i cjelokupnu kvalitetu pojedine serije. Za koristan razgovor o kupnji ili prodaji trebaju podaci kojima obje strane mogu procijeniti odgovara li materijal planiranoj primjeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmjerene ili nepotvrđene podatke označite kao nepoznate.',
+        relatedLinks: [
+          { path: '/materials/pet-flakes', label: 'Reciklirane PET pahuljice i upit za konkretnu seriju' },
+          { path: '/buy-pet', label: 'Podaci za kupnju PET materijala' },
+        ],
         sections: [
           { title: 'Krenite od podrijetla i boje', text: 'Navedite od čega pahuljice potječu i razlikujte prozirni, svijetloplavi, obojeni i miješani materijal. Boja i drugi dijelovi ambalaže utječu na recikliranje; fotografija ne potvrđuje sastav. Ako se podrijetlo ili mješavina boja razlikuju među serijama, napomenite to već u prvom upitu.' },
           { title: 'Opišite obradu i priložite mjerenja', text: 'Navedite je li materijal pran, kako je obrađen i koje su analize dostupne. Za vlagu, veličinu pahuljica, sitne čestice ili nečistoće dodajte jedinice, metodu i datum mjerenja. Rezultat jedne serije nije jamstvo za buduće isporuke. Prihvatljive granice uskladite s kupcem za predviđenu primjenu.' },
-          { title: 'Povežite uzorak s isporukom', text: 'Zabilježite oznaku serije, neto količinu, lokaciju i pakiranje. Dodajte fotografije izbliza te zatvorenih vreća ili big bagova. Prije otpreme dogovorite reprezentativan uzorak, preuzimanje i provjeru kvalitete. Izgled ne dokazuje prikladnost za dodir s hranom; potrebna je odgovarajuća dokumentacija za planiranu uporabu.' },
+          { title: 'Provjerite seriju pri zaprimanju', text: 'Prije narudžbe dogovorite kako se uzima uzorak i koji dokument potvrđuje svojstva dogovorena za tu seriju. Pri preuzimanju provjerite pakiranje i vezu između isporuke i odobrenog uzorka. Ako je za primjenu potrebna posebna dokumentacija, zatražite je za konkretnu seriju.',
+            points: ['Usporedite oznaku šarže na pakiranju s oznakom na otpremnici i analizi. Ako se oznake razlikuju, zatražite potvrdu prije prerade.', 'Prebrojite pakiranja i provjerite neto masu prema isporučenim dokumentima. Oštećene ili otvorene vreće izdvojite i zabilježite prije istovara.', 'Kad je dogovoreno kontrolno uzorkovanje, označite uzorak šaržom i datumom te dokumentirajte odstupanja od prihvaćene specifikacije.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Mljevene predforme', title: 'Mljevene predforme i PET pahuljice: zašto je podrijetlo važno', description: 'Kako u ponudi razlikovati mljevene predforme, PET pahuljice i cijele predforme te opisati pojedinu seriju.', intro: 'Slična veličina čestica ne znači jednak materijal. Za poslovni dogovor korisno je razlikovati podrijetlo, oblik i stvarno stanje serije umjesto da sve obuhvatimo općim nazivom „reciklirani PET”.', takeaway: 'Najprije opišite od čega je materijal nastao, zatim obradu, boju i dostupne dokumente.',
         sections: [
@@ -138,11 +149,15 @@ const copy: Record<string, BlogCopy> = {
           { title: 'Ne pretpostavljajte jednaku kvalitetu', text: 'Naziv „proizvodni ostatak” sam ne potvrđuje čistoću, jednoliku boju ili specifikaciju. Opišite odvajanje materijala, eventualno miješanje serija i prisutnost drugih dijelova. Jasno navedite nepoznate podatke. Priložite tehnički list ako postoji i razlikujte opće podatke od mjerenja konkretne serije.' },
           { title: 'Uskladite zahtjeve prije usporedbe cijena', text: 'Uspoređujte ponude s istim opisom materijala, pakiranjem, količinom i mjestom preuzimanja. Navedite veličinu čestica i raspoloživost uzorka. GAS otkupljuje cijele PET predforme; kupcima nudi PET pahuljice i mljevene predforme. Raspoloživost, kvaliteta i komercijalni uvjeti potvrđuju se za svaki posao.' },
         ] },
-      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Kupnja i prodaja', title: 'Prodaja PET predformi: što pripremiti za otkup', description: 'Želite prodati cijele PET predforme? Pripremite podatke o seriji, količini, boji, pakiranju i lokaciji za razgovor o otkupu.', intro: 'Dobro pripremljen upit smanjuje dopisivanje i omogućuje usporedbu konkretnih mogućnosti. Nije nužno odmah poznavati svaki tehnički podatak, ali treba razlikovati potvrđene činjenice, procjene i otvorena pitanja.', takeaway: 'Krenite od materijala, količine i lokacije. Dodajte dokumente, fotografije i otvorena pitanja.',
+      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Otkup PET predformi', title: 'Kako ponuditi cijele PET predforme za otkup u Hrvatskoj', updatedAt: '2026-12-17', inquiryRole: 'sell', description: 'Pripremite podatke o šarži, težini komada, pakiranju i utovaru prije nego što ponudite cijele PET predforme za otkup u Hrvatskoj.', intro: 'Za otkup cijelih PET predformi Gas Minerali treba podatke o materijalu i mjestu preuzimanja. Navedite podrijetlo i stanje predformi. Ako su količina ili težina komada procijenjene, označite ih kao procjenu kako bi se podaci mogli provjeriti prije ponude.', takeaway: 'Navedite oblik materijala, neto količinu, broj pakiranja i poštanski broj mjesta preuzimanja. Dodajte fotografije i specifikaciju ako je imate.',
+        relatedLinks: [
+          { path: '/materials/pet-preforms', label: 'Otkup cijelih PET predformi' },
+          { path: '/sell-pet', label: 'Pošaljite ponudu materijala za otkup' },
+        ],
         sections: [
-          { title: 'Navedite što prodajete ili tražite', text: 'Odaberite smjer: prodajete materijal GAS-u ili kupujete od GAS-a. Razlikujte PET pahuljice, mljevene predforme i cijele predforme. Cijele predforme predmet su otkupa GAS-a. Dodajte boju, podrijetlo i podatke o seriji kojima raspolažete.' },
-          { title: 'Pripremite osnovne podatke', text: 'Za početnu procjenu korisni su sljedeći podaci. Procijenjene količine označite i naknadno potvrdite neto težinu.', points: ['Količina u tonama i jednokratna ili redovita isporuka.', 'Grad i država preuzimanja ili dostave.', 'Raspoloživost i željeni termin.', 'Pakiranje, fotografije i tehnički list ili analiza.', 'Kontakt tvrtke i posebni zahtjevi.'] },
-          { title: 'Potvrdite detalje prije otpreme', text: 'Pisano uskladite specifikaciju, pregled uzorka, cijenu, prijevoz, plaćanje i postupanje s odstupanjima kvalitete. Za cijele predforme dodajte fotografije cijele serije i pakiranja te poznate podatke o težini ili tipu. Mrežni upit otvara razgovor; sam ne potvrđuje otkup, stanje zalihe ni konačnu ponudu.' },
+          { title: 'Opišite cijele predforme koje nudite', text: 'Navedite dolaze li predforme iz proizvodnje, punionice ili drugog izvora. Dodajte boju, stanje, oznaku serije te masu komada i izvedbu grla ako su poznate. Ako nudite više vrsta predformi, označite ih odvojeno kako bi se svaka količina mogla procijeniti.' },
+          { title: 'Pripremite podatke za preuzimanje', text: 'Prije dogovora o utovaru uskladite mjesto, pakiranje i količinu. Procijenjene količine označite i naknadno potvrdite neto masu materijala.', points: ['Neto količina u tonama te podatak o jednokratnoj ili redovitoj ponudi.', 'Adresa i poštanski broj mjesta preuzimanja u Hrvatskoj.', 'Broj i dimenzije pakiranja te mogućnosti utovara.', 'Fotografije predformi i pakiranja, tehnički list ako je dostupan.', 'Termin preuzimanja i kontakt osobe na mjestu utovara.'] },
+          { title: 'Dogovorite uvjete otkupa', text: 'Prije pripreme otpreme potvrdite koja je serija predmet ponude, treba li uzorak te tko organizira utovar i prijevoz. Ako se nakon vaganja promijeni količina ili se razlikuju uvjeti utovara, pošaljite nove podatke kako bi se ponuda mogla uskladiti.' },
         ] },
     ],
   },

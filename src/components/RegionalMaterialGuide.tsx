@@ -1,8 +1,43 @@
 import type { MaterialSlug } from '../i18n/copy';
+import type { PageContentProps } from './types';
 import './pet-guide.css';
 
-type Guide = { title: string; paragraphs: string[] };
-const guides: Record<string, Record<MaterialSlug, Guide>> = {
+type Guide = { title: string; paragraphs: string[]; links?: { path: string; label: string }[] };
+const guides: Record<string, Partial<Record<MaterialSlug, Guide>>> = {
+  'sl-SI': {
+    'pet-flakes': {
+      title: 'Kaj vključiti v povpraševanje za PET kosmiče',
+      paragraphs: [
+        'Navedite uporabo, na primer za folije, plošče ali povezovalne trakove, ter zahtevano barvo, izvor in način obdelave. Če za svoj proces potrebujete meritve vlage, velikosti delcev, nečistoč ali IV, pripišite sprejemljive meje in zahtevano metodo. Za odločitev o nakupu zahtevajte podatke, ki se nanašajo na ponujeno serijo.',
+        'Za primerljivo ponudbo pošljite neto količino v tonah, želeno pakiranje, poštno številko v Sloveniji in pogoje razklada. Če potrebujete vzorec pred naročilom, ga navedite že v povpraševanju. Na podlagi podatkov uskladimo, katera serija, embalaža in pogoji dostave pridejo v poštev.',
+      ],
+      links: [
+        { path: '/buy-pet', label: 'Nakup PET kosmičev in mletih predoblik' },
+        { path: '/sell-pet', label: 'Ponudite PET za odkup' },
+      ],
+    },
+  },
+  'hr-HR': {
+    'pet-flakes': {
+      title: 'Što navesti u upitu za reciklirane PET pahuljice',
+      paragraphs: [
+        'Za industrijsku preradu navedite namjenu, željenu boju, podrijetlo i način obrade. Ako su za vaš proces važni vlaga, granulacija, nečistoće ili IV, navedite dopuštene vrijednosti i zahtijevane metode ispitivanja. Zatražite raspoloživu analizu konkretne serije i dogovorite način provjere uzorka.',
+        'U upit uključite neto količinu, željeno pakiranje, poštanski broj mjesta isporuke u Hrvatskoj te uvjete istovara. Ako prije narudžbe trebate uzorak, navedite potrebnu količinu i rok. Raspoloživost, pakiranje i uvjete isporuke potvrđujemo u ponudi za pojedinu seriju.',
+      ],
+      links: [
+        { path: '/buy-pet', label: 'Kupnja PET pahuljica i mljevenih predformi' },
+        { path: '/sell-pet', label: 'Ponudite PET za otkup' },
+      ],
+    },
+    'pet-preforms': {
+      title: 'Podaci za otkup cijelih PET predformi',
+      paragraphs: [
+        'Za procjenu serije pošaljite podatke o boji, podrijetlu i stanju predformi, fotografije materijala i pakiranja te masu pojedine predforme ako je poznata. U ponudi odvojite cijele predforme od mljevenog materijala i PET pahuljica.',
+        'Navedite neto količinu, vrstu i broj pakiranja, poštanski broj mjesta preuzimanja u Hrvatskoj i mogućnosti utovara. Ako materijal nastaje redovito, navedite količinu koja je odmah dostupna i očekivanu učestalost daljnjih ponuda.',
+      ],
+      links: [{ path: '/sell-pet', label: 'Ponudite cijele predforme za otkup' }],
+    },
+  },
   'de-DE': {
     'pet-flakes': {
       title: 'PET-Flakes für einen deutschen Produktionsstandort',
@@ -52,11 +87,16 @@ const guides: Record<string, Record<MaterialSlug, Guide>> = {
   },
 };
 
-export function RegionalMaterialGuide({ locale, slug }: { locale: string; slug: MaterialSlug }) {
+export function RegionalMaterialGuide({ locale, slug, href }: Pick<PageContentProps, 'href'> & { locale: string; slug: MaterialSlug }) {
   const guide = Object.hasOwn(guides, locale) ? guides[locale][slug] : undefined;
   if (!guide) return null;
   return <section className="pet-guide section-wrap" aria-labelledby="regional-material-heading">
     <h2 id="regional-material-heading">{guide.title}</h2>
-    <div className="pet-guide-content">{guide.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+    <div className="pet-guide-content">
+      {guide.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      {guide.links && <div className="pet-guide-links">
+        {guide.links.map(link => <a key={link.path} href={href(link.path)}>{link.label}</a>)}
+      </div>}
+    </div>
   </section>;
 }
