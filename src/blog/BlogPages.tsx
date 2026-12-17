@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowUpRight, ChevronDown, Clock3, Check } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, Clock3, Check, Download } from 'lucide-react';
 import { useState } from 'react';
 import type { Market } from '../tenants';
 import { MaterialPhoto } from '../components/MaterialPhoto';
 import { materialValue, type PageContentProps } from '../components/types';
 import { getBlogCopy } from './copy';
+import { getLotChecklist, lotChecklistCsv } from './lot-checklist';
 import { articlePublicationDate, formattedDate, readingMinutes } from './model';
 import { TRADE_GUIDE_IDS } from './routes';
 import type { Article } from './types';
@@ -95,6 +96,7 @@ export function ArticlePage({ article, ...props }: BlogProps & { article: Articl
   const material = copy.materials.find(item => item.slug === article.material)!;
   const published = articlePublicationDate(article);
   const inquiryRole = article.inquiryRole ?? 'sell';
+  const lotChecklist = article.id === 'pet-lot-sampling' ? getLotChecklist(market.language) : null;
   const related = text.articles.filter(item => item.id !== article.id);
   const relatedArticles = [...related.filter(item => item.material === article.material), ...related.filter(item => item.material !== article.material)].slice(0, 3);
   return <div className="blog-article-page section-wrap">
@@ -113,6 +115,23 @@ export function ArticlePage({ article, ...props }: BlogProps & { article: Articl
             <h2>{section.title}</h2><p>{section.text}</p>
             {section.points && <ul className="blog-checklist">{section.points.map(point => <li key={point}><Check size={17} aria-hidden="true" /><span>{point}</span></li>)}</ul>}
           </section>)}
+          {lotChecklist && <section id="lot-acceptance-checklist" aria-labelledby="lot-acceptance-heading">
+            <h2 id="lot-acceptance-heading">{lotChecklist.title}</h2>
+            <p>{lotChecklist.intro}</p>
+            <ol className="lot-checkpoints">
+              {lotChecklist.checks.map(check => <li key={check.name}>
+                <h3>{check.name}</h3><p>{check.instruction}</p>
+              </li>)}
+            </ol>
+            <a className="button button-outline" download={`pet-lot-acceptance-${market.id}.csv`}
+              href={`data:text/csv;charset=utf-8,${encodeURIComponent(lotChecklistCsv(lotChecklist))}`}>
+              <Download size={18} aria-hidden="true" />{lotChecklist.download}
+            </a>
+            <div className="pet-guide-links">
+              <a href={href('/materials/pet-flakes')}>{lotChecklist.material}</a>
+              <a href={href('/buy-pet')}>{lotChecklist.buy}</a>
+            </div>
+          </section>}
           <aside className="blog-takeaway" aria-labelledby="blog-takeaway-title"><span className="eyebrow" id="blog-takeaway-title">{text.takeaway}</span><p>{article.takeaway}</p></aside>
           {article.relatedLinks?.length ? <div className="pet-guide-links">
             {article.relatedLinks.map(link => <a key={link.path} href={href(link.path)}>{link.label}</a>)}
@@ -123,7 +142,10 @@ export function ArticlePage({ article, ...props }: BlogProps & { article: Articl
           <nav className={'blog-contents' + (contentsOpen ? ' contents-open' : '')}>
             <h2>{text.contents}</h2>
             <button className="blog-contents-toggle" type="button" aria-expanded={contentsOpen} aria-controls="article-contents" onClick={() => setContentsOpen(open => !open)}>{text.contents}<ChevronDown size={18} aria-hidden="true" /></button>
-            <ol id="article-contents">{article.sections.map((section, index) => <li key={section.title}><a href={`#section-${index + 1}`}><span>0{index + 1}</span>{section.title}</a></li>)}</ol>
+            <ol id="article-contents">
+              {article.sections.map((section, index) => <li key={section.title}><a href={`#section-${index + 1}`}><span>0{index + 1}</span>{section.title}</a></li>)}
+              {lotChecklist && <li><a href="#lot-acceptance-checklist">{lotChecklist.title}</a></li>}
+            </ol>
           </nav>
           <div className="blog-sidebar-material"><span className="eyebrow">{text.materialLink}</span><a href={href(`/materials/${article.material}`)}>{material.name}<ArrowUpRight size={18} aria-hidden="true" /></a>
             <button type="button" className="button button-primary" onClick={() => onInquiry(inquiryRole, materialValue(article.material))}>{inquiryRole === 'buy' ? copy.buyCta : copy.sellCta}<ArrowUpRight size={16} aria-hidden="true" /></button>

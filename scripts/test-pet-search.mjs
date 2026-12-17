@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const base = process.env.UI_BASE_URL ?? 'http://127.0.0.1:3001';
@@ -17,6 +17,10 @@ const preformUpdates = {
   hr: { sell: '/prodaja-pet', material: '/materijali/pet-predforme' },
   it: { sell: '/vendere-pet', material: '/materiali/preforme-pet' },
   cz: { sell: '/prodej-pet', material: '/materialy/pet-predlisky' },
+};
+const worksheetMaterials = {
+  si: '/materiali/pet-kosmici', it: '/materiali/scaglie-pet', hu: '/anyagok/pet-pehely', hr: '/materijali/pet-pahuljice',
+  cz: '/materialy/pet-vlocky', sk: '/materialy/pet-vlocky', rs: '/materijali/pet-pahuljice', at: '/materialien/pet-flakes', de: '/materialien/pet-flakes',
 };
 try {
   for (const [market, term] of Object.entries(markets)) {
@@ -109,8 +113,26 @@ try {
       assert.equal(await material.locator('option[value="preforms"]').count(), 0);
       await page.keyboard.press('Escape');
     }
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`${base}/blog/pet-lot-sampling?market=${market}`, { waitUntil: 'networkidle' });
+    const worksheet = page.locator('#lot-acceptance-checklist');
+    assert.equal(await worksheet.locator('ol > li').count(), 5);
+    assert.equal(await worksheet.locator(`a[href="${worksheetMaterials[market]}?market=${market}"]`).count(), 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${market}: worksheet mobile overflow`);
+    const downloadLink = worksheet.locator('a[download]');
+    assert.equal(await downloadLink.getAttribute('download'), `pet-lot-acceptance-${market}.csv`);
+    const csvUrl = await downloadLink.getAttribute('href');
+    assert.match(csvUrl, /^data:text\/csv;charset=utf-8,/);
+    const csv = decodeURIComponent(csvUrl.slice(csvUrl.indexOf(',') + 1));
+    assert.ok(csv.startsWith('\uFEFF"') && csv.split('\r\n').length === 7);
+    if (market === 'si') {
+      const [download] = await Promise.all([page.waitForEvent('download'), downloadLink.click()]);
+      assert.equal(download.suggestedFilename(), 'pet-lot-acceptance-si.csv');
+      assert.equal(await readFile(await download.path(), 'utf8'), csv);
+    }
     assert.deepEqual(errors, [], `${market}: browser errors`);
     await page.close();
   }
   console.log(`PET search content: 18 server-rendered pages, 9 buyer journeys, 8 localized guide enquiry journeys and ${layouts} responsive layouts passed.`);
+  console.log('PET lot acceptance: 9 localized mobile worksheets and the blank CSV download passed.');
 } finally { await browser.close(); }
