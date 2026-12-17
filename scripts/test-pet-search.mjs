@@ -7,6 +7,10 @@ assert.ok(['localhost', '127.0.0.1'].includes(new URL(base).hostname), 'Use the 
 const markets = { si: 'PET plastika', it: 'Plastica PET', hu: 'PET műanyag', hr: 'PET plastika', cz: 'PET plast', sk: 'PET plast', rs: 'PET plastika', at: 'PET-Kunststoff', de: 'PET-Kunststoff' };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, headless: true });
 let layouts = 0;
+const buyerUpdates = {
+  si: { material: '/materiali/pet-kosmici', buy: '/nakup-pet', sell: '/prodaja-pet', topic: 'Reciklirani PET kosmiči' },
+  hr: { material: '/materijali/pet-pahuljice', buy: '/kupnja-pet', sell: '/prodaja-pet', topic: 'Reciklirane PET pahuljice' },
+};
 try {
   for (const [market, term] of Object.entries(markets)) {
     const page = await browser.newPage();
@@ -56,8 +60,33 @@ try {
         }
       }
     }
+    const update = buyerUpdates[market];
+    if (update) {
+      await page.goto(`${base}/materials/pet-flakes?market=${market}`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('h1').innerText(), update.topic);
+      for (const path of [update.buy, update.sell]) {
+        assert.equal(await page.locator(`[aria-labelledby="regional-material-heading"] a[href="${path}?market=${market}"]`).count(), 1);
+      }
+      await page.goto(`${base}/blog/pet-flakes-quality?market=${market}`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator(`.blog-article-body a[href="${update.material}?market=${market}"]`).count(), 1);
+      await page.locator('.blog-sidebar-material button').click();
+      const buyerMaterial = page.locator('[name="material"]');
+      await buyerMaterial.waitFor();
+      assert.equal(await buyerMaterial.inputValue(), 'flakes');
+      assert.equal(await buyerMaterial.locator('option[value="preforms"]').count(), 0);
+      await page.keyboard.press('Escape');
+    }
+    if (market === 'hr') {
+      await page.goto(`${base}/blog/selling-pet-preforms?market=${market}`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('.blog-article-body a[href="/prodaja-pet?market=hr"]').count(), 1);
+      await page.locator('.blog-sidebar-material button').click();
+      const supplierMaterial = page.locator('[name="material"]');
+      await supplierMaterial.waitFor();
+      assert.equal(await supplierMaterial.inputValue(), 'preforms');
+      await page.keyboard.press('Escape');
+    }
     assert.deepEqual(errors, [], `${market}: browser errors`);
     await page.close();
   }
-  console.log(`PET search content: 18 server-rendered pages, 9 buyer journeys and ${layouts} responsive layouts passed.`);
+  console.log(`PET search content: 18 server-rendered pages, 9 buyer journeys, 3 localized guide enquiry journeys and ${layouts} responsive layouts passed.`);
 } finally { await browser.close(); }

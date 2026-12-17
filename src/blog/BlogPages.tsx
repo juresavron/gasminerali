@@ -15,7 +15,7 @@ type BlogProps = PageContentProps & { market: Market };
 export function MaterialGuide({ market, href, materialSlug }: BlogProps & { materialSlug: MaterialSlug }) {
   const text = getBlogCopy(market.locale);
   const article = text.articles.find(item => item.material === materialSlug)!;
-  const tradeGuides = text.articles.filter(item => item.material === materialSlug && item.inquiryRole);
+  const tradeGuides = text.articles.filter(item => item.id !== article.id && item.material === materialSlug && item.inquiryRole);
   return <section className="material-guide section-wrap" aria-labelledby="material-guide-title">
     <div><span className="eyebrow">{text.eyebrow}</span><h2 id="material-guide-title">{article.title}</h2><p>{article.description}</p>
       {tradeGuides.length > 0 && <div className="pet-guide-links">
@@ -114,6 +114,9 @@ export function ArticlePage({ article, ...props }: BlogProps & { article: Articl
             {section.points && <ul className="blog-checklist">{section.points.map(point => <li key={point}><Check size={17} aria-hidden="true" /><span>{point}</span></li>)}</ul>}
           </section>)}
           <aside className="blog-takeaway" aria-labelledby="blog-takeaway-title"><span className="eyebrow" id="blog-takeaway-title">{text.takeaway}</span><p>{article.takeaway}</p></aside>
+          {article.relatedLinks?.length ? <div className="pet-guide-links">
+            {article.relatedLinks.map(link => <a key={link.path} href={href(link.path)}>{link.label}</a>)}
+          </div> : null}
           {article.id === 'pet-flakes-quality' && <div className="blog-sources"><h2>{text.sources}</h2><a href="https://www.epbp.org/design-guidelines">{text.sourceNote}<ArrowUpRight size={16} aria-hidden="true" /></a></div>}
         </div>
         <aside className="blog-sidebar" aria-label={text.contents}>

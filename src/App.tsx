@@ -51,7 +51,7 @@ export default function App({ market, page = 'home', materialSlug, articleId, of
         : page === 'blog' ? <BlogPage {...content} market={market} />
         : page === 'article' && article ? <ArticlePage {...content} market={market} article={article} />
         : page === 'offer' && offer ? <OfferPage {...content} market={market} offer={offer} />
-        : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} locale={market.locale} offers={materialSlug === 'preform-regrind' ? <CurrentOffers {...content} market={market} /> : undefined} guide={<><RegionalMaterialGuide locale={market.locale} slug={copy.materials[materialIndex].slug} /><MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} /></>} />
+        : page === 'material' ? <MaterialPage {...content} materialIndex={materialIndex} locale={market.locale} offers={materialSlug === 'preform-regrind' ? <CurrentOffers {...content} market={market} /> : undefined} guide={<><RegionalMaterialGuide locale={market.locale} slug={copy.materials[materialIndex].slug} href={href} /><MaterialGuide {...content} market={market} materialSlug={copy.materials[materialIndex].slug} /></>} />
         : page === 'sell' || page === 'buy' ? <TradePage {...content} role={page} guide={<>
           {page === 'buy' && <PetGuide language={market.locale} page="buy" href={href} />}
           <TradeGuides {...content} market={market} role={page} />

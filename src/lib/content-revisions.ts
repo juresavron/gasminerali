@@ -7,16 +7,17 @@ import { TRADE_GUIDE_PUBLICATION_DATE } from '../blog/routes';
 export const REGIONAL_CONTENT_REVISION = '2026-12-07';
 export const TRADE_GUIDE_REVISION = TRADE_GUIDE_PUBLICATION_DATE;
 const buyerPageRevision = '2026-12-17';
-const revisedMaterials: Record<string, string> = {
-  at: 'pet-flakes',
-  de: 'preform-regrind',
-  rs: 'pet-flakes',
-  sk: 'pet-flakes',
+const revisedBuyerPaths: Record<string, readonly string[]> = {
+  at: ['/blog', '/materials/pet-flakes'],
+  de: ['/blog', '/materials/preform-regrind'],
+  rs: ['/blog', '/materials/pet-flakes'],
+  sk: ['/blog', '/materials/pet-flakes'],
+  si: ['/blog', '/buy-pet', '/sell-pet', '/materials/pet-flakes'],
+  hr: ['/blog', '/buy-pet', '/sell-pet', '/materials/pet-flakes', '/materials/pet-preforms'],
 };
 
 export function contentRevision(market: Market, path = '/'): string | undefined {
-  const revisedMaterial = revisedMaterials[market.id];
-  if (revisedMaterial && (path === '/blog' || path === `/materials/${revisedMaterial}`)) return buyerPageRevision;
+  if (revisedBuyerPaths[market.id]?.includes(path)) return buyerPageRevision;
   if (path.startsWith('/blog/')) {
     const article = getBlogCopy(market.locale).articles.find(item => path === `/blog/${item.id}`);
     if (article) return article.updatedAt ?? article.publishedAt;
