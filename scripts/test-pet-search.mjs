@@ -10,6 +10,13 @@ let layouts = 0;
 const buyerUpdates = {
   si: { material: '/materiali/pet-kosmici', buy: '/nakup-pet', sell: '/prodaja-pet', topic: 'Reciklirani PET kosmiči' },
   hr: { material: '/materijali/pet-pahuljice', buy: '/kupnja-pet', sell: '/prodaja-pet', topic: 'Reciklirane PET pahuljice' },
+  cz: { material: '/materialy/pet-vlocky', buy: '/nakup-pet', topic: 'Recyklované PET vločky' },
+  hu: { material: '/anyagok/pet-pehely', buy: '/pet-vasarlas', sell: '/pet-eladas', topic: 'Újrahasznosított PET-pehely' },
+};
+const preformUpdates = {
+  hr: { sell: '/prodaja-pet', material: '/materijali/pet-predforme' },
+  it: { sell: '/vendere-pet', material: '/materiali/preforme-pet' },
+  cz: { sell: '/prodej-pet', material: '/materialy/pet-predlisky' },
 };
 try {
   for (const [market, term] of Object.entries(markets)) {
@@ -64,7 +71,7 @@ try {
     if (update) {
       await page.goto(`${base}/materials/pet-flakes?market=${market}`, { waitUntil: 'networkidle' });
       assert.equal(await page.locator('h1').innerText(), update.topic);
-      for (const path of [update.buy, update.sell]) {
+      for (const path of [update.buy, update.sell].filter(Boolean)) {
         assert.equal(await page.locator(`[aria-labelledby="regional-material-heading"] a[href="${path}?market=${market}"]`).count(), 1);
       }
       await page.goto(`${base}/blog/pet-flakes-quality?market=${market}`, { waitUntil: 'networkidle' });
@@ -76,17 +83,34 @@ try {
       assert.equal(await buyerMaterial.locator('option[value="preforms"]').count(), 0);
       await page.keyboard.press('Escape');
     }
-    if (market === 'hr') {
+    const preformUpdate = preformUpdates[market];
+    if (preformUpdate) {
+      await page.goto(`${base}/materials/pet-preforms?market=${market}`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator(`[aria-labelledby="regional-material-heading"] a[href="${preformUpdate.sell}?market=${market}"]`).count(), 1);
       await page.goto(`${base}/blog/selling-pet-preforms?market=${market}`, { waitUntil: 'networkidle' });
-      assert.equal(await page.locator('.blog-article-body a[href="/prodaja-pet?market=hr"]').count(), 1);
+      for (const path of [preformUpdate.material, preformUpdate.sell]) {
+        assert.equal(await page.locator(`.blog-article-body a[href="${path}?market=${market}"]`).count(), 1);
+      }
       await page.locator('.blog-sidebar-material button').click();
       const supplierMaterial = page.locator('[name="material"]');
       await supplierMaterial.waitFor();
       assert.equal(await supplierMaterial.inputValue(), 'preforms');
       await page.keyboard.press('Escape');
     }
+    if (market === 'hu') {
+      await page.goto(`${base}/blog/preform-regrind?market=hu`, { waitUntil: 'networkidle' });
+      for (const path of ['/anyagok/eloforma-daralek', '/anyagok/pet-pehely', '/pet-vasarlas', '/pet-eladas']) {
+        assert.equal(await page.locator(`.blog-article-body a[href="${path}?market=hu"]`).count(), 1);
+      }
+      await page.locator('.blog-sidebar-material button').click();
+      const material = page.locator('[name="material"]');
+      await material.waitFor();
+      assert.equal(await material.inputValue(), 'regrind');
+      assert.equal(await material.locator('option[value="preforms"]').count(), 0);
+      await page.keyboard.press('Escape');
+    }
     assert.deepEqual(errors, [], `${market}: browser errors`);
     await page.close();
   }
-  console.log(`PET search content: 18 server-rendered pages, 9 buyer journeys, 3 localized guide enquiry journeys and ${layouts} responsive layouts passed.`);
+  console.log(`PET search content: 18 server-rendered pages, 9 buyer journeys, 8 localized guide enquiry journeys and ${layouts} responsive layouts passed.`);
 } finally { await browser.close(); }

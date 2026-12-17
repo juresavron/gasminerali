@@ -83,14 +83,20 @@ const guides: Record<string, GuideSet> = {
   it: {
     'recycled-pet-price': {
       title: 'Prezzo del PET riciclato al chilo e alla tonnellata: confrontare le offerte',
+      updatedAt: '2026-12-17',
       description: 'Confrontate i preventivi di scaglie PET e macinato di preforme per qualità, peso netto e costo a destinazione.',
       intro: 'Il prezzo unitario è il punto di partenza. Per capire quanto costa davvero il materiale in stabilimento, confrontate preventivi riferiti alla stessa qualità e allo stesso punto di consegna.',
       sections: [
         { title: 'Partire dalla specifica del lotto', text: 'Tenete distinti scaglie e macinato di preforme. Per lo stesso impiego confrontate provenienza, colore, trattamento e limiti rilevanti per la linea. Chiedete se umidità, impurità e granulometria sono valori tipici o misure del lotto offerto.' },
-        { title: 'Calcolare il costo sul peso netto', text: 'Portate le offerte alla stessa unità di misura. Sommate al prezzo le spese di trasporto, imballaggio e movimentazione fatturate a parte, poi dividete per il peso netto. Per confrontare FCA e DAP, verificate il luogo convenuto e considerate il costo fino alla stessa destinazione.' },
+        { title: 'Calcolare il costo sul peso netto', text: 'Portate le offerte alla stessa unità di misura. Sommate al prezzo le spese di trasporto, imballaggio e movimentazione fatturate a parte, poi dividete per il peso netto. Per confrontare FCA e DAP, verificate il luogo convenuto e considerate il costo fino alla stessa destinazione. Esempio ipotetico con due offerte da 20 tonnellate. Per lo stesso materiale e con la stessa specifica, 800 €/t FCA più 1.200 € di trasporto per 20 t nette equivalgono a 860 €/t fino a destinazione (0,86 €/kg). Un preventivo DAP di 835 €/t allo stesso indirizzo sarebbe inferiore di 25 €/t, a parità di imballo e degli altri costi. Per confrontare davvero le due offerte, verificate che entrambe le partite possano rispettare gli stessi criteri di accettazione. Le cifre sono ipotetiche.' },
         { title: 'Confermare disponibilità e scadenza', text: 'Chiedete fino a quando vale il preventivo, quale quantità netta è disponibile e quando può partire. Per forniture ricorrenti, precisate la quantità per consegna e la frequenza e chiedete conferma separata.' },
       ],
       takeaway: 'Indicate impiego, specifica, quantità netta e CAP dello stabilimento per ottenere un preventivo confrontabile.',
+      relatedLinks: [
+        { path: '/materials/pet-flakes', label: 'Scaglie di PET riciclato per l’industria' },
+        { path: '/materials/preform-regrind', label: 'Macinato di preforme PET' },
+        { path: '/buy-pet', label: 'Richiedete un’offerta con consegna' },
+      ],
     },
     'pet-lot-sampling': {
       title: 'Campioni di scaglie PET: dal prelievo all’accettazione del lotto',
@@ -190,6 +196,7 @@ const guides: Record<string, GuideSet> = {
   hu: {
     'recycled-pet-price': {
       title: 'Az újrahasznosított PET tonnánkénti ára: ajánlatok összehasonlítása',
+      updatedAt: '2026-12-17',
       description: 'Így hasonlítsa össze a PET-pehely és az előforma-darálék árát minőség, nettó tömeg és szállítás szerint.',
       intro: 'A tonnánkénti ár önmagában kevés a beszerzési döntéshez. A telephelyi összköltséghez azonos minőségre, nettó mennyiségre és szállítási pontra számolja át az ajánlatokat.',
       sections: [
@@ -198,6 +205,11 @@ const guides: Record<string, GuideSet> = {
         { title: 'Ellenőrizze az ajánlat érvényességét', text: 'Egyeztesse a rendelhető mennyiséget, az ajánlat érvényességét és a szállítási időszakot. Rendszeres igénynél adja meg a lehívásonkénti mennyiséget és ütemezést, hogy a következő tételekre is külön ajánlatot kaphasson.' },
       ],
       takeaway: 'A beszerzési kérésben adja meg a felhasználást, a minőségi feltételeket, a nettó mennyiséget és a célállomás irányítószámát.',
+      relatedLinks: [
+        { path: '/materials/pet-flakes', label: 'Újrahasznosított PET-pehely' },
+        { path: '/materials/preform-regrind', label: 'PET-előforma-darálék' },
+        { path: '/buy-pet', label: 'Szállítást is tartalmazó ajánlat kérése' },
+      ],
     },
     'pet-lot-sampling': {
       title: 'PET-pehely mintavétele és a tétel átvétele',

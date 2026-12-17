@@ -487,9 +487,9 @@ const it: SiteCopy = {
   "materials": [
     {
       "slug": "pet-flakes",
-      "name": "Scaglie di PET",
+      "name": "Scaglie di PET riciclato",
       "tag": "PET FLAKES",
-      "description": "Scaglie PET per successive lavorazioni.",
+      "description": "Scaglie di PET riciclato per lavorazioni industriali in Italia. Indicate impiego, quantità netta, specifica richiesta e CAP di consegna.",
       "properties": [
         "Colore e origine",
         "Umidità e contaminazioni",
@@ -509,9 +509,9 @@ const it: SiteCopy = {
     },
     {
       "slug": "pet-preforms",
-      "name": "Preforme PET — acquistiamo",
+      "name": "Acquistiamo preforme PET intere",
       "tag": "PET PREFORMS",
-      "description": "Acquistiamo preforme PET intere da imbottigliatori e produttori di preforme.",
+      "description": "Acquistiamo preforme PET intere da produttori e imbottigliatori. Per vendere un lotto in Italia, indicate colore, origine, peso netto, tipo di imballo e CAP di ritiro.",
       "properties": [
         "Colore e origine",
         "Condizioni delle preforme",
@@ -601,33 +601,33 @@ const it: SiteCopy = {
     "buyTitle": "Acquisto plastica PET – scaglie e macinato | Gas Minerali",
     "buyDescription": "Acquistate scaglie PET e macinato di preforme per uso industriale. Consultate le offerte e richiedete prezzo, specifica e condizioni di consegna.",
     "materialTitles": {
-      "pet-flakes": "Scaglie di PET – acquisto e vendita",
+      "pet-flakes": "Scaglie di PET riciclato per l’industria in Italia",
       "preform-regrind": "Macinato di preforme PET – acquisto e vendita",
-      "pet-preforms": "Acquisto di preforme PET intere"
+      "pet-preforms": "Vendere preforme PET intere in Italia"
     },
     "materialDescriptions": {
-      "pet-flakes": "Acquisto e vendita di scaglie PET per successive lavorazioni. Inviate un’offerta o richiesta con quantità, origine e specifiche del materiale.",
+      "pet-flakes": "Richiedete un’offerta di scaglie di PET riciclato con specifica del lotto, eventuale campione, imballaggio e consegna al vostro stabilimento.",
       "preform-regrind": "Acquisto e vendita di macinato di preforme PET. Offrite materiale o indicate specifiche e quantità richieste per reggette o film.",
-      "pet-preforms": "Vendete preforme PET intere a Gas Minerali. Acquistiamo da imbottigliatori e produttori: indicate quantità, colore, origine, condizioni e ubicazione."
+      "pet-preforms": "Proponete preforme PET intere a Gas Minerali. Inviate origine, colore, peso netto, foto del lotto, imballaggio e CAP del luogo di ritiro."
     }
   },
   "flow": {
     "sell": {
-      "title": "Acquisto di scaglie PET, macinato e preforme",
-      "description": "Proponete scaglie PET, macinato di preforme o preforme PET intere indicando origine, condizioni, colore, quantità, ubicazione e frequenza delle forniture.",
+      "title": "Vendere scaglie PET, macinato e preforme intere",
+      "description": "Se volete vendere preforme PET intere, scaglie o macinato, inviate origine, stato del materiale, colore e dati per il ritiro del lotto.",
       "details": [
         "Descrivete l’origine: imbottigliamento, produzione di preforme o altra lavorazione.",
         "Indicate colore, purezza, condizioni, quantità e frequenza delle forniture.",
-        "Dopo l’esame dell’offerta concordiamo specifiche, condizioni e logistica."
+        "Indicate tonnellate nette, imballaggio, CAP di ritiro, disponibilità e modalità di carico."
       ]
     },
     "buy": {
-      "title": "Acquistare plastica PET",
-      "description": "Per acquistare scaglie PET o macinato di preforme, indicate l’impiego in reggette o film, le proprietà richieste e i consumi previsti.",
+      "title": "Acquisto plastica PET – scaglie riciclate e macinato",
+      "description": "Per acquistare scaglie di PET riciclato o macinato di preforme, indicate l’applicazione, la specifica richiesta e i dati per la consegna in Italia.",
       "details": [
         "Scegliete scaglie PET o macinato di preforme.",
         "Descrivete l’impiego e i requisiti di colore, IV, umidità e contaminazioni.",
-        "Indicate quantità, Paese di consegna e tempistiche desiderate."
+        "Quantità netta, tipo di imballaggio, CAP di consegna e data richiesta. Indicate se serve un campione prima dell’ordine."
       ]
     }
   }
@@ -1045,9 +1045,9 @@ const additional: Record<string, SiteCopy> = {
     "materials": [
       {
         "slug": "pet-flakes",
-        "name": "PET-pehely",
+        "name": "Újrahasznosított PET-pehely",
         "tag": "FLAKES",
-        "description": "PET-pehely további feldolgozáshoz.",
+        "description": "Újrahasznosított PET-pehely ipari feldolgozáshoz. Nagy tételű beszerzéshez adja meg a minőségi követelményeket, a nettó mennyiséget és a szállítási irányítószámot.",
         "properties": [
           "Szín és eredet",
           "Nedvesség és szennyeződések",
@@ -1058,7 +1058,7 @@ const additional: Record<string, SiteCopy> = {
         "slug": "preform-regrind",
         "name": "PET-előforma-darálék",
         "tag": "REGRIND",
-        "description": "PET-előformák darálásából származó anyag.",
+        "description": "PET-előformákból készült darálék ipari feldolgozáshoz. Külön adja meg a szükséges színt, szemcseméretet, nettó mennyiséget és szállítási címet.",
         "properties": [
           "Az előformák eredete",
           "IV és szemcseméret",
@@ -1159,33 +1159,33 @@ const additional: Record<string, SiteCopy> = {
       "buyTitle": "PET műanyag vásárlása – pehely és darálék | Gas Minerali",
       "buyDescription": "PET-pehely és előforma-darálék vásárlása ipari feldolgozáshoz. Tekintse meg az aktuális ajánlatokat, és kérjen árat, specifikációt és szállítást.",
       "materialTitles": {
-        "pet-flakes": "PET-pehely felvásárlása és értékesítése",
-        "preform-regrind": "PET-előforma-darálék vétele és eladása",
+        "pet-flakes": "Újrahasznosított PET-pehely ipari felhasználásra",
+        "preform-regrind": "PET-előforma-darálék ipari feldolgozáshoz",
         "pet-preforms": "Egész PET-előformák felvásárlása"
       },
       "materialDescriptions": {
-        "pet-flakes": "PET-pehely felvásárlása és értékesítése további feldolgozáshoz. Küldjön ajánlatot vagy igényt a mennyiség, eredet és specifikáció megadásával.",
-        "preform-regrind": "PET-előforma-darálék felvásárlása és értékesítése. Kínáljon anyagot vagy adja meg a pántolószalaghoz, fóliához szükséges specifikációt és mennyiséget.",
+        "pet-flakes": "Kérjen ajánlatot nagy tételű PET-pehelyre magyarországi telephelyére. Adja meg az elvárt minőséget, a csomagolást és a mintavételi igényt.",
+        "preform-regrind": "Kérjen ajánlatot PET-előforma-darálékra. Adja meg a szemcseméretet, az elvárt minőséget, a nettó mennyiséget és a szállítási irányítószámot.",
         "pet-preforms": "Egész PET-előformák felvásárlása palackozóktól és előformagyártóktól. Adja meg a mennyiséget, színt, eredetet, állapotot és helyszínt a Gas Minerali részére."
       }
     },
     "flow": {
       "sell": {
-        "title": "PET-pehely, darálék és előformák felvásárlása",
-        "description": "Kínáljon PET-pelyhet, előforma-darálékot vagy egész PET-előformákat az eredet, állapot, szín, mennyiség, helyszín és szállítási gyakoriság megadásával.",
+        "title": "PET-pehely, darálék és ép előformák felvásárlása",
+        "description": "Ha PET-pelyhet, darálékot vagy ép előformákat kínál, küldje el az anyag eredetét, állapotát és az átvételhez szükséges adatokat.",
         "details": [
           "Adja meg, hogy PET-pelyhet, előforma-darálékot vagy egész PET-előformákat kínál.",
           "Írja le az eredetet, a színt, a tisztaságot, a mennyiséget és a csomagolást. Ha van, csatolja későbbi egyeztetéskor a specifikációt.",
-          "Jelezze az elszállítás helyét és azt, hogy egyszeri vagy rendszeres tételről van szó."
+          "Adja meg a nettó mennyiséget, a csomagok számát, a rakodási hely irányítószámát és az elérhető átvételi időpontot."
         ]
       },
       "buy": {
-        "title": "PET műanyag vásárlása",
-        "description": "PET-pehely vagy előforma-darálék vásárlásához adja meg a pántolószalag- vagy fóliagyártási felhasználást, az elvárt tulajdonságokat és a tervezett mennyiséget.",
+        "title": "PET műanyag vásárlása – újrahasznosított pehely és darálék",
+        "description": "PET-pehely vagy előforma-darálék beszerzéséhez írja le a felhasználást, az átvételi határértékeket és a magyarországi szállítási helyet.",
         "details": [
           "Válassza ki a felhasználást: pántolószalag, fólia vagy egyéb ipari feldolgozás.",
           "Adja meg a szükséges havi mennyiséget, a színt és az elvárt IV-t, nedvességet, tisztaságot vagy más fontos jellemzőt.",
-          "A konkrét minőséget, mintázást, rendelkezésre állást és szállítási feltételeket külön egyeztetjük."
+          "Adja meg a nettó mennyiséget, a csomagolást, a szállítási irányítószámot és az ütemezést. A mintaigényt jelezze az ajánlatkérésben."
         ]
       }
     },
@@ -1238,9 +1238,9 @@ const additional: Record<string, SiteCopy> = {
     "materials": [
       {
         "slug": "pet-flakes",
-        "name": "PET vločky",
+        "name": "Recyklované PET vločky",
         "tag": "FLAKES",
-        "description": "PET vločky pro další zpracování.",
+        "description": "Recyklované PET vločky pro průmyslové zpracování v Česku. Uveďte požadovanou kvalitu, čistou hmotnost, balení a PSČ dodání.",
         "properties": [
           "Barva a původ",
           "Vlhkost a nečistoty",
@@ -1260,9 +1260,9 @@ const additional: Record<string, SiteCopy> = {
       },
       {
         "slug": "pet-preforms",
-        "name": "PET předlisky — výkup",
+        "name": "Výkup celých PET předlisků",
         "tag": "PET PREFORMS",
-        "description": "Vykupujeme celé PET předlisky od stáčíren a výrobců předlisků.",
+        "description": "Vykupujeme celé PET předlisky od plníren a výrobců. Pro nabídku šarže v Česku uveďte původ, barvu, čistou hmotnost a PSČ místa odběru.",
         "properties": [
           "Barva a původ",
           "Stav předlisků",
@@ -1352,33 +1352,33 @@ const additional: Record<string, SiteCopy> = {
       "buyTitle": "Nákup PET plastu – vločky a drť | Gas Minerali",
       "buyDescription": "Nákup PET vloček a drti z předlisků pro průmyslové zpracování. Prohlédněte si aktuální nabídky a poptejte cenu, specifikaci a dopravu.",
       "materialTitles": {
-        "pet-flakes": "PET vločky – výkup a prodej",
+        "pet-flakes": "Recyklované PET vločky pro průmysl v Česku",
         "preform-regrind": "PET drť z preforem – výkup a prodej",
-        "pet-preforms": "Výkup celých PET preforem"
+        "pet-preforms": "Výkup PET předforem v Česku"
       },
       "materialDescriptions": {
-        "pet-flakes": "Výkup a prodej PET vloček pro další zpracování. Pošlete nabídku nebo poptávku s množstvím, původem a technickou specifikací materiálu.",
+        "pet-flakes": "Poptávejte recyklované PET vločky pro svůj provoz. Vyžádejte si specifikaci konkrétní šarže, vzorek, způsob balení a cenu dopravy.",
         "preform-regrind": "Výkup a prodej drti z PET předlisků. Nabídněte materiál nebo uveďte požadovanou specifikaci a množství pro vázací pásky či fólie.",
-        "pet-preforms": "Prodejte celé PET předlisky Gas Minerali. Vykupujeme od stáčíren a výrobců předlisků. Uveďte množství, barvu, původ, stav a místo odběru."
+        "pet-preforms": "Chcete prodat celé PET předlisky (preformy)? Pošlete původ, barvu, čistou hmotnost, fotografie balení a PSČ místa nakládky."
       }
     },
     "flow": {
       "sell": {
-        "title": "Výkup PET vloček, drti a předlisků",
-        "description": "Nabídněte PET vločky, drť z předlisků nebo celé PET předlisky s údaji o původu, stavu, barvě, množství, místě a četnosti dodávek.",
+        "title": "Výkup PET vloček, drti a celých předlisků",
+        "description": "Pokud prodáváte celé PET předlisky, vločky nebo drť, pošlete údaje o původu, barvě, čisté hmotnosti a místě odběru.",
         "details": [
           "Uveďte, zda nabízíte PET vločky, drť z předlisků nebo celé PET předlisky.",
           "Popište původ, barvu, čistotu, množství a balení. Dostupnou specifikaci lze doplnit při dalším jednání.",
-          "Sdělte místo odběru a informaci, zda jde o jednorázovou nebo pravidelnou dodávku."
+          "Uveďte počet a typ obalů, PSČ skladu, možnosti nakládky a nejbližší termín odběru."
         ]
       },
       "buy": {
-        "title": "Nákup PET plastu",
-        "description": "Při nákupu PET vloček nebo drti z předlisků uveďte použití pro pásky či fólie, požadované vlastnosti a očekávanou spotřebu.",
+        "title": "Nákup PET plastu – recyklované vločky a drť",
+        "description": "Pro nákup vloček nebo drti z PET předlisků uveďte způsob zpracování, požadovanou kvalitu a místo dodání v Česku.",
         "details": [
           "Zvolte použití: vázací pásky, fólie nebo jiné průmyslové zpracování.",
           "Uveďte měsíční potřebu, barvu a požadavky na IV, vlhkost, čistotu či jiné důležité parametry.",
-          "Konkrétní kvalitu, vzorkování, dostupnost a dodací podmínky vždy upřesníme samostatně."
+          "Připojte čistou hmotnost, požadované balení, PSČ dodání a termín. Uveďte, pokud potřebujete vzorek před objednávkou."
         ]
       }
     },

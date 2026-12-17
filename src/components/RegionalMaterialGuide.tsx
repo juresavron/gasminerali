@@ -38,6 +38,66 @@ const guides: Record<string, Partial<Record<MaterialSlug, Guide>>> = {
       links: [{ path: '/sell-pet', label: 'Ponudite cijele predforme za otkup' }],
     },
   },
+  'it-IT': {
+    'pet-preforms': {
+      title: 'Come proporre preforme PET intere per il ritiro',
+      paragraphs: [
+        'Per vendere preforme PET intere, indicate lo stabilimento di provenienza, il colore, il peso unitario se noto e lo stato delle preforme. Allegate una foto ravvicinata e una dei colli pronti al ritiro. Se sono presenti lotti, colori o tipologie diversi, descriveteli separatamente.',
+        'Indicate tonnellate nette, numero e tipo di colli, CAP del luogo di ritiro in Italia e modalità di carico. Specificate quando il lotto è disponibile e se prevedete forniture ricorrenti. La necessità di un campione, il prezzo e le condizioni di ritiro si concordano dopo la valutazione del lotto.',
+      ],
+      links: [{ path: '/sell-pet', label: 'Proponete le vostre preforme PET' }],
+    },
+    'pet-flakes': {
+      title: 'Richiedere scaglie di PET riciclato per uno stabilimento in Italia',
+      paragraphs: [
+        'Per un preventivo, indicate la lavorazione prevista, il colore, l’origine e il trattamento richiesti. Per i parametri critici, come umidità, granulometria, impurità o viscosità intrinseca (IV), indicate i limiti e il metodo di prova. Chiedete la scheda tecnica disponibile e i risultati riferiti al lotto proposto.',
+        'Comunicate il fabbisogno in tonnellate nette, l’imballaggio richiesto, il CAP di consegna e le modalità di scarico. Precisate se serve un campione prima dell’ordine. Disponibilità, campione, specifiche e trasporto sono da confermare per il singolo lotto.',
+      ],
+      links: [{ path: '/buy-pet', label: 'Richiedete un’offerta per scaglie PET' }],
+    },
+  },
+  'cs-CZ': {
+    'pet-preforms': {
+      title: 'Jak nabídnout celé PET předlisky k výkupu',
+      paragraphs: [
+        'Pokud chcete prodat celé PET předlisky (preformy), uveďte jejich původ, barvu, stav a známou hmotnost kusu. Přiložte detail materiálu a fotografii zabalené šarže. Různé typy a barvy popište zvlášť. Drcený materiál evidujte jako samostatnou položku.',
+        'Připojte čistou hmotnost v tunách, počet a druh obalů, PSČ místa nakládky v Česku a způsob nakládky. Uveďte, od kdy je šarže k dispozici a zda jde o jednorázovou nebo pravidelnou nabídku. Cenu, případný vzorek a podmínky odběru dohodneme po posouzení šarže.',
+      ],
+      links: [{ path: '/sell-pet', label: 'Nabídněte celé PET předlisky k výkupu' }],
+    },
+    'pet-flakes': {
+      title: 'Poptávka recyklovaných PET vloček pro český provoz',
+      paragraphs: [
+        'Popište způsob zpracování a požadovanou barvu, původ a úpravu vloček. Pokud jsou pro výrobu rozhodující vlhkost, velikost částic, nečistoty nebo IV, uveďte přijatelné meze a způsob měření. Vyžádejte si výsledky ke konkrétní šarži a dohodněte postup vzorkování.',
+        'Pro nabídku dopravy připojte čisté množství, požadované balení, PSČ místa dodání a možnosti vykládky. Pokud má vzorek dorazit před objednávkou, uveďte termín a potřebnou velikost vzorku. Specifikaci a dodací podmínky potvrdíme u nabízené šarže.',
+      ],
+      links: [{ path: '/buy-pet', label: 'Poptat PET vločky pro průmyslové zpracování' }],
+    },
+  },
+  'hu-HU': {
+    'pet-flakes': {
+      title: 'Nagy tételű PET-pehely beszerzése magyarországi telephelyre',
+      paragraphs: [
+        'Ajánlatkéréskor adja meg a felhasználást, az elvárt színt, az alapanyag eredetére és a mosásra vonatkozó követelményeket. Ha a feldolgozás szempontjából fontos a nedvességtartalom, a szemcseméret, a szennyeződések aránya vagy az IV-érték, adja meg a határértékeket és a vizsgálati módszert.',
+        'Tüntesse fel a nettó tonnamennyiséget, a csomagolást, a szállítási irányítószámot és a lerakodás feltételeit. Rendszeres beszerzésnél adja meg a szállításonkénti mennyiséget és a gyakoriságot. Ha mintát kér a rendelés előtt, ezt jelezze az ajánlatkérésben. A tétel elérhetőségét és jellemzőit az ajánlatban egyeztetjük.',
+      ],
+      links: [
+        { path: '/buy-pet', label: 'Ajánlatkérés PET-pehely beszerzésére' },
+        { path: '/sell-pet', label: 'Kínáljon fel PET-pelyhet felvásárlásra' },
+      ],
+    },
+    'preform-regrind': {
+      title: 'PET-előforma-darálék beszerzési és átvételi adatai',
+      paragraphs: [
+        'A darálék ajánlatában legyen egyértelmű az előformák eredete, a szín és a szemcseméret. Vevőként adja meg az alkalmazást és az átvételi határértékeket. Eladóként írja le az anyag elkülönítését, a nettó tömeget, a csomagolást és a rakodási lehetőséget.',
+        'A minta és a rendelkezésre álló vizsgálati adatok ugyanahhoz a tételhez tartozzanak. Szállítási ajánlathoz adja meg az irányítószámot és a kívánt ütemezést. Az ép előformák felvásárlásához külön tételként adja meg az anyagot.',
+      ],
+      links: [
+        { path: '/buy-pet', label: 'Ajánlatkérés PET-előforma-darálékra' },
+        { path: '/sell-pet', label: 'PET-darálék felajánlása' },
+      ],
+    },
+  },
   'de-DE': {
     'pet-flakes': {
       title: 'PET-Flakes für einen deutschen Produktionsstandort',
