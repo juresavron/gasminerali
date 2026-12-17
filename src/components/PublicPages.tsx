@@ -3,6 +3,7 @@ import { MaterialCatalog, MaterialSpecifications } from './MaterialCatalog';
 import { TradePartners, TradeContact } from './TradingSections';
 import { materialValue, type PageContentProps } from './types';
 import type { ReactNode } from 'react';
+import { MaterialDetails } from './MaterialDetails';
 
 /** Three sections: what GAS trades, the materials, and the two commercial journeys. */
 export function HomePage({ blog, offers, guide, ...content }: PageContentProps & { blog?: ReactNode; offers?: ReactNode; guide?: ReactNode }) {
@@ -28,11 +29,13 @@ export function TradePage({ role, offers, guide, ...content }: PageContentProps 
 }
 
 /** Separate known identity, lot requirements, and discovery of the other material. */
-export function MaterialPage({ materialIndex, guide, ...content }: PageContentProps & { materialIndex: number; guide?: ReactNode }) {
+export function MaterialPage({ materialIndex, locale, offers, guide, ...content }: PageContentProps & { materialIndex: number; locale: string; offers?: ReactNode; guide?: ReactNode }) {
   const material = content.copy.materials[materialIndex];
 
   return <>
     <InnerHero {...content} page="material" materialIndex={materialIndex} />
+    {offers}
+    <MaterialDetails copy={content.copy} material={material} locale={locale} />
     <MaterialSpecifications copy={content.copy} material={material} />
     {guide}
     <MaterialCatalog {...content} excludeSlug={material.slug} />

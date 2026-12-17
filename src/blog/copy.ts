@@ -1,23 +1,31 @@
 import type { BlogCopy } from './types';
 import { regionalBlogCopy } from './regional-copy';
+import { getTradeGuideCopy } from './trade-guide-copy';
+import { TRADE_GUIDE_IDS, TRADE_GUIDE_PUBLICATION_DATE } from './routes';
 
 const copy: Record<string, BlogCopy> = {
   sl: {
-    nav: 'Blog', eyebrow: 'Znanje o materialih', title: 'Boljše poznavanje PET. Jasnejši dogovori.',
+    nav: 'Blog', eyebrow: 'Znanje o materialih', title: 'Vodnik po PET kosmičih, mlevcu in predoblikah',
     description: 'Praktični vodniki za nabavo, prodajo in pripravo specifikacij PET kosmičev, mletih predoblik in predoblik.',
     all: 'Vsi članki', read: 'Preberi članek', back: 'Nazaj na blog', contents: 'V tem članku', related: 'Povezani članki',
-    takeaway: 'Za lažji dogovor', minute: 'min branja', published: 'Objavljeno', sources: 'Strokovni viri',
+    takeaway: 'Za lažji dogovor', minute: 'min branja', published: 'Objavljeno', updated: 'Posodobljeno', sources: 'Strokovni viri',
     sourceNote: 'EPBP: smernice za načrtovanje PET embalaže za recikliranje.',
     ctaTitle: 'Pogovorimo se o vašem materialu.', ctaText: 'Pošljite razpoložljivo količino, izvor in specifikacijo. Nadaljnje pogoje uskladimo za posamezno serijo.', materialLink: 'Več o materialu',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET kosmiči', title: 'PET kosmiči: katere podatke preveriti pred dogovorom',
-        description: 'Izvor, barva, pranje, nečistoče in embalaža: praktičen pregled podatkov za primerjavo ponudb PET kosmičev.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET kosmiči', title: 'Kako preveriti kakovost recikliranih PET kosmičev',
+        updatedAt: '2026-12-17', inquiryRole: 'buy',
+        description: 'Kako pri nakupu recikliranih PET kosmičev preveriti izvor, meritve, vzorec in dokumentacijo ter opraviti prevzem posamezne serije.',
         intro: 'Opis »PET kosmiči« pove obliko materiala, ne pa celotne kakovosti posamezne serije. Za uporaben pogovor o nakupu ali prodaji potrebujete podatke, s katerimi lahko obe strani preverita, ali material ustreza predvideni uporabi.',
         takeaway: 'Pošljite podatke za konkretno serijo. Kar ni izmerjeno ali potrjeno, označite kot neznano.',
+        relatedLinks: [
+          { path: '/materials/pet-flakes', label: 'Reciklirani PET kosmiči in povpraševanje po seriji' },
+          { path: '/buy-pet', label: 'Podatki za nakup PET materiala' },
+        ],
         sections: [
           { title: 'Začnite z izvorom in barvo', text: 'Navedite, iz česa kosmiči izvirajo, ter ločite brezbarvni, svetlo moder, obarvan in mešan material. Barva in drugi sestavni deli embalaže vplivajo na recikliranje; fotografija sama ne potrjuje sestave. Če se izvor ali barvna sestava med serijami spreminjata, to napišite že v povpraševanju.' },
           { title: 'Opišite obdelavo in priložite meritve', text: 'Navedite, ali je material pran, kako je bil obdelan in kateri izvidi so na voljo. Če imate podatke o vlagi, velikosti kosmičev, finih delcih ali nečistočah, dodajte enote, metodo in datum meritve. Rezultatov ene serije ne predstavljajte kot zagotovilo za vse prihodnje dobave. Sprejemljive meje uskladite s kupcem glede na njegovo uporabo.' },
-          { title: 'Povežite vzorec z dobavo', text: 'Zapišite oznako serije, neto količino, lokacijo in način pakiranja. Dodajte fotografije kosmičev od blizu in zaprtih vreč ali big bagov. Pred odpremo se dogovorite o reprezentativnem vzorcu, načinu prevzema in preverjanju kakovosti. Iz videza materiala ne sklepajte o primernosti za stik z živili; za predvideno uporabo potrebujete ustrezna dokazila.' },
+          { title: 'Preverite serijo ob dostavi', text: 'Pred odpremo se dogovorite, iz katere serije bo odvzet vzorec, katere meritve potrebujete in kako boste preverili dobavo. Pri uporabi, ki zahteva posebna dokazila, jih zahtevajte za konkretno serijo. Naslednji primer prikazuje, kaj preveriti, ko vozilo prispe v skladišče.',
+            points: ['Pred razkladom primerjajte oznako na vreči z dobavnico in izvidom analize. Če so oznake različne, prosite dobavitelja, da potrdi povezavo z vzorcem.', 'Preverite število enot, stanje embalaže in neto maso. Odstopanje zabeležite in fotografirajte pred uporabo materiala.', 'Če je dogovorjeno vzorčenje ob prevzemu, označite kontrolni vzorec s serijo in datumom ter ga primerjajte z dogovorjeno specifikacijo.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Mlete predoblike', title: 'Mlete predoblike ali PET kosmiči: zakaj je izvor pomemben',
         description: 'Kako v ponudbi jasno ločiti mlete predoblike, PET kosmiče in cele predoblike ter opisati posamezno serijo.',
@@ -70,7 +78,7 @@ const copy: Record<string, BlogCopy> = {
     ],
   },
   it: {
-    nav: 'Blog', eyebrow: 'Conoscere i materiali', title: 'Conoscere il PET. Accordi più chiari.', description: 'Guide pratiche per acquistare, vendere e definire le specifiche di scaglie PET, macinato di preforme e preforme.',
+    nav: 'Blog', eyebrow: 'Conoscere i materiali', title: 'Guide a scaglie, macinato e preforme in PET', description: 'Guide pratiche per acquistare, vendere e definire le specifiche di scaglie PET, macinato di preforme e preforme.',
     all: 'Tutti gli articoli', read: 'Leggi l’articolo', back: 'Torna al blog', contents: 'In questo articolo', related: 'Articoli correlati', takeaway: 'Prima dell’accordo', minute: 'min di lettura', published: 'Pubblicato', sources: 'Fonti tecniche', sourceNote: 'EPBP: linee guida per la riciclabilità degli imballaggi PET.',
     ctaTitle: 'Parliamo del vostro materiale.', ctaText: 'Indicate quantità disponibile, origine e specifiche. Concordiamo i requisiti per ogni singolo lotto.', materialLink: 'Scopri il materiale',
     articles: [
@@ -86,11 +94,15 @@ const copy: Record<string, BlogCopy> = {
           { title: 'Non presumere una qualità equivalente', text: 'La dicitura «scarto di produzione» non certifica da sola purezza, uniformità cromatica o specifiche. Spiegate come sono stati separati i materiali, se i lotti sono miscelati e se vi sono altri componenti. Dichiarate i dati sconosciuti. Allegate la scheda tecnica, se disponibile, distinguendola dalle analisi del lotto effettivo.' },
           { title: 'Allineare i requisiti prima dei prezzi', text: 'Confrontate offerte con la stessa descrizione, quantità, confezionamento e luogo di ritiro. Comunicate granulometria e disponibilità di un campione. GAS acquista preforme PET intere; ai clienti propone scaglie PET e macinato di preforme. Disponibilità, qualità e condizioni commerciali vanno confermate per ogni operazione.' },
         ] },
-      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Acquisto e vendita', title: 'Vendere preforme PET: cosa preparare per l’acquirente', description: 'Volete vendere preforme PET intere? Preparate dati del lotto, quantità, colore, imballaggio e ubicazione per la richiesta di acquisto.', intro: 'Una richiesta ben preparata riduce i passaggi e permette di confrontare opzioni concrete. Non è necessario conoscere subito ogni parametro tecnico, ma è utile distinguere fatti confermati, stime e questioni aperte.', takeaway: 'Iniziate da materiale, quantità e ubicazione. Aggiungete poi documenti, foto e domande aperte.',
+      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Vendita di preforme', inquiryRole: 'sell', updatedAt: '2026-12-17', title: 'Come vendere preforme PET intere', description: 'Checklist per proporre un lotto di preforme PET a Gas Minerali: origine, peso netto, foto, imballaggio e CAP di ritiro.', intro: 'Gas Minerali valuta lotti di preforme PET intere proposti da produttori e imbottigliatori. Per ricevere una valutazione, descrivete il materiale disponibile e il punto di carico in Italia.', takeaway: 'Inviate quantità netta, tipo e numero di colli, foto, CAP e data di disponibilità. Aggiungete il peso della singola preforma quando è noto.',
+        relatedLinks: [
+          { path: '/materials/pet-preforms', label: 'Acquisto di preforme PET intere' },
+          { path: '/sell-pet', label: 'Proponete il vostro lotto per il ritiro' },
+        ],
         sections: [
-          { title: 'Precisare cosa vendete o cercate', text: 'Indicate se volete vendere materiale a GAS oppure acquistarlo da GAS. Distinguete scaglie PET, macinato di preforme e preforme intere. Le preforme intere sono oggetto di acquisto da parte di GAS. Aggiungete colore, origine e informazioni sul lotto effettivamente disponibili.' },
-          { title: 'Preparare le informazioni essenziali', text: 'Questi dati aiutano nella prima valutazione. Segnalate le quantità stimate e confermate successivamente il peso netto.', points: ['Quantità in tonnellate e fornitura singola o ricorrente.', 'Città e paese di ritiro o consegna.', 'Disponibilità e periodo desiderato.', 'Imballaggio, fotografie e scheda tecnica o analisi.', 'Contatto aziendale ed eventuali esigenze particolari.'] },
-          { title: 'Confermare i dettagli prima della spedizione', text: 'Concordate per iscritto specifiche, controllo del campione, prezzo, trasporto, pagamento e gestione delle difformità qualitative. Per le preforme intere allegate foto del lotto completo e dell’imballaggio, oltre a peso o tipologia se noti. Una richiesta online avvia il confronto; non conferma un acquisto, la disponibilità a magazzino o un’offerta definitiva.' },
+          { title: 'Identificare il materiale', text: 'Indicate stabilimento di provenienza, colore, stato e codice del lotto, se disponibile. Per tipi o colori differenti, riportate quantità e imballaggio per ciascun lotto. Le foto devono mostrare sia il materiale sia l’etichetta e lo stato dei colli.' },
+          { title: 'Preparare una proposta per il ritiro', text: 'Separate la quantità già pronta dalle possibili forniture future. Segnalate se il peso netto è stimato. Per organizzare il ritiro, indicate come sono disposti e movimentati i colli.', points: ['Quantità netta in tonnellate, tipo e numero di colli.', 'CAP, luogo di ritiro, data di disponibilità e orari di carico.', 'Foto del lotto e degli imballi, con peso o tipo di preforma se noti.', 'Frequenza e quantità per ritiro se il materiale è disponibile con regolarità.', 'Recapito del referente aziendale e del magazzino.'] },
+          { title: 'Concordare il campione e la verifica', text: 'Prima del ritiro, concordate se occorre un campione, chi lo preleva e come viene identificato. Confermate per iscritto il peso, le modalità di carico, il prezzo e come gestire eventuali differenze tra il materiale descritto e quello consegnato.' },
         ] },
     ],
   },
@@ -120,15 +132,20 @@ const copy: Record<string, BlogCopy> = {
     ],
   },
   hr: {
-    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Upoznajte PET. Dogovarajte jasnije.', description: 'Praktični vodiči za nabavu, prodaju i specifikaciju PET pahuljica, mljevenih predformi i predformi.',
-    all: 'Svi članci', read: 'Pročitajte članak', back: 'Povratak na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Prije dogovora', minute: 'min čitanja', published: 'Objavljeno', sources: 'Stručni izvori', sourceNote: 'EPBP: smjernice za oblikovanje PET ambalaže za recikliranje.',
+    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Vodiči za PET pahuljice, mljevene i cijele predforme', description: 'Praktični vodiči za nabavu, prodaju i specifikaciju PET pahuljica, mljevenih predformi i predformi.',
+    all: 'Svi članci', read: 'Pročitajte članak', back: 'Povratak na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Prije dogovora', minute: 'min čitanja', published: 'Objavljeno', updated: 'Ažurirano', sources: 'Stručni izvori', sourceNote: 'EPBP: smjernice za oblikovanje PET ambalaže za recikliranje.',
     ctaTitle: 'Razgovarajmo o vašem materijalu.', ctaText: 'Pošaljite raspoloživu količinu, podrijetlo i specifikaciju. Ostale uvjete usklađujemo za svaku seriju.', materialLink: 'Više o materijalu',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'PET pahuljice: što provjeriti prije dogovora', description: 'Podrijetlo, boja, pranje, nečistoće i pakiranje: podaci za usporedbu ponuda PET pahuljica.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i cjelokupnu kvalitetu pojedine serije. Za koristan razgovor o kupnji ili prodaji trebaju podaci kojima obje strane mogu procijeniti odgovara li materijal planiranoj primjeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmjerene ili nepotvrđene podatke označite kao nepoznate.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'Kako provjeriti reciklirane PET pahuljice prije narudžbe', updatedAt: '2026-12-17', inquiryRole: 'buy', description: 'Vodič za kupnju PET pahuljica u Hrvatskoj s provjerama podrijetla, analize serije, pakiranja i dokumentacije na isporuci.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i cjelokupnu kvalitetu pojedine serije. Za koristan razgovor o kupnji ili prodaji trebaju podaci kojima obje strane mogu procijeniti odgovara li materijal planiranoj primjeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmjerene ili nepotvrđene podatke označite kao nepoznate.',
+        relatedLinks: [
+          { path: '/materials/pet-flakes', label: 'Reciklirane PET pahuljice i upit za konkretnu seriju' },
+          { path: '/buy-pet', label: 'Podaci za kupnju PET materijala' },
+        ],
         sections: [
           { title: 'Krenite od podrijetla i boje', text: 'Navedite od čega pahuljice potječu i razlikujte prozirni, svijetloplavi, obojeni i miješani materijal. Boja i drugi dijelovi ambalaže utječu na recikliranje; fotografija ne potvrđuje sastav. Ako se podrijetlo ili mješavina boja razlikuju među serijama, napomenite to već u prvom upitu.' },
           { title: 'Opišite obradu i priložite mjerenja', text: 'Navedite je li materijal pran, kako je obrađen i koje su analize dostupne. Za vlagu, veličinu pahuljica, sitne čestice ili nečistoće dodajte jedinice, metodu i datum mjerenja. Rezultat jedne serije nije jamstvo za buduće isporuke. Prihvatljive granice uskladite s kupcem za predviđenu primjenu.' },
-          { title: 'Povežite uzorak s isporukom', text: 'Zabilježite oznaku serije, neto količinu, lokaciju i pakiranje. Dodajte fotografije izbliza te zatvorenih vreća ili big bagova. Prije otpreme dogovorite reprezentativan uzorak, preuzimanje i provjeru kvalitete. Izgled ne dokazuje prikladnost za dodir s hranom; potrebna je odgovarajuća dokumentacija za planiranu uporabu.' },
+          { title: 'Provjerite seriju pri zaprimanju', text: 'Prije narudžbe dogovorite kako se uzima uzorak i koji dokument potvrđuje svojstva dogovorena za tu seriju. Pri preuzimanju provjerite pakiranje i vezu između isporuke i odobrenog uzorka. Ako je za primjenu potrebna posebna dokumentacija, zatražite je za konkretnu seriju.',
+            points: ['Usporedite oznaku šarže na pakiranju s oznakom na otpremnici i analizi. Ako se oznake razlikuju, zatražite potvrdu prije prerade.', 'Prebrojite pakiranja i provjerite neto masu prema isporučenim dokumentima. Oštećene ili otvorene vreće izdvojite i zabilježite prije istovara.', 'Kad je dogovoreno kontrolno uzorkovanje, označite uzorak šaržom i datumom te dokumentirajte odstupanja od prihvaćene specifikacije.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Mljevene predforme', title: 'Mljevene predforme i PET pahuljice: zašto je podrijetlo važno', description: 'Kako u ponudi razlikovati mljevene predforme, PET pahuljice i cijele predforme te opisati pojedinu seriju.', intro: 'Slična veličina čestica ne znači jednak materijal. Za poslovni dogovor korisno je razlikovati podrijetlo, oblik i stvarno stanje serije umjesto da sve obuhvatimo općim nazivom „reciklirani PET”.', takeaway: 'Najprije opišite od čega je materijal nastao, zatim obradu, boju i dostupne dokumente.',
         sections: [
@@ -136,24 +153,28 @@ const copy: Record<string, BlogCopy> = {
           { title: 'Ne pretpostavljajte jednaku kvalitetu', text: 'Naziv „proizvodni ostatak” sam ne potvrđuje čistoću, jednoliku boju ili specifikaciju. Opišite odvajanje materijala, eventualno miješanje serija i prisutnost drugih dijelova. Jasno navedite nepoznate podatke. Priložite tehnički list ako postoji i razlikujte opće podatke od mjerenja konkretne serije.' },
           { title: 'Uskladite zahtjeve prije usporedbe cijena', text: 'Uspoređujte ponude s istim opisom materijala, pakiranjem, količinom i mjestom preuzimanja. Navedite veličinu čestica i raspoloživost uzorka. GAS otkupljuje cijele PET predforme; kupcima nudi PET pahuljice i mljevene predforme. Raspoloživost, kvaliteta i komercijalni uvjeti potvrđuju se za svaki posao.' },
         ] },
-      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Kupnja i prodaja', title: 'Prodaja PET predformi: što pripremiti za otkup', description: 'Želite prodati cijele PET predforme? Pripremite podatke o seriji, količini, boji, pakiranju i lokaciji za razgovor o otkupu.', intro: 'Dobro pripremljen upit smanjuje dopisivanje i omogućuje usporedbu konkretnih mogućnosti. Nije nužno odmah poznavati svaki tehnički podatak, ali treba razlikovati potvrđene činjenice, procjene i otvorena pitanja.', takeaway: 'Krenite od materijala, količine i lokacije. Dodajte dokumente, fotografije i otvorena pitanja.',
+      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Otkup PET predformi', title: 'Kako ponuditi cijele PET predforme za otkup u Hrvatskoj', updatedAt: '2026-12-17', inquiryRole: 'sell', description: 'Pripremite podatke o šarži, težini komada, pakiranju i utovaru prije nego što ponudite cijele PET predforme za otkup u Hrvatskoj.', intro: 'Za otkup cijelih PET predformi Gas Minerali treba podatke o materijalu i mjestu preuzimanja. Navedite podrijetlo i stanje predformi. Ako su količina ili težina komada procijenjene, označite ih kao procjenu kako bi se podaci mogli provjeriti prije ponude.', takeaway: 'Navedite oblik materijala, neto količinu, broj pakiranja i poštanski broj mjesta preuzimanja. Dodajte fotografije i specifikaciju ako je imate.',
+        relatedLinks: [
+          { path: '/materials/pet-preforms', label: 'Otkup cijelih PET predformi' },
+          { path: '/sell-pet', label: 'Pošaljite ponudu materijala za otkup' },
+        ],
         sections: [
-          { title: 'Navedite što prodajete ili tražite', text: 'Odaberite smjer: prodajete materijal GAS-u ili kupujete od GAS-a. Razlikujte PET pahuljice, mljevene predforme i cijele predforme. Cijele predforme predmet su otkupa GAS-a. Dodajte boju, podrijetlo i podatke o seriji kojima raspolažete.' },
-          { title: 'Pripremite osnovne podatke', text: 'Za početnu procjenu korisni su sljedeći podaci. Procijenjene količine označite i naknadno potvrdite neto težinu.', points: ['Količina u tonama i jednokratna ili redovita isporuka.', 'Grad i država preuzimanja ili dostave.', 'Raspoloživost i željeni termin.', 'Pakiranje, fotografije i tehnički list ili analiza.', 'Kontakt tvrtke i posebni zahtjevi.'] },
-          { title: 'Potvrdite detalje prije otpreme', text: 'Pisano uskladite specifikaciju, pregled uzorka, cijenu, prijevoz, plaćanje i postupanje s odstupanjima kvalitete. Za cijele predforme dodajte fotografije cijele serije i pakiranja te poznate podatke o težini ili tipu. Mrežni upit otvara razgovor; sam ne potvrđuje otkup, stanje zalihe ni konačnu ponudu.' },
+          { title: 'Opišite cijele predforme koje nudite', text: 'Navedite dolaze li predforme iz proizvodnje, punionice ili drugog izvora. Dodajte boju, stanje, oznaku serije te masu komada i izvedbu grla ako su poznate. Ako nudite više vrsta predformi, označite ih odvojeno kako bi se svaka količina mogla procijeniti.' },
+          { title: 'Pripremite podatke za preuzimanje', text: 'Prije dogovora o utovaru uskladite mjesto, pakiranje i količinu. Procijenjene količine označite i naknadno potvrdite neto masu materijala.', points: ['Neto količina u tonama te podatak o jednokratnoj ili redovitoj ponudi.', 'Adresa i poštanski broj mjesta preuzimanja u Hrvatskoj.', 'Broj i dimenzije pakiranja te mogućnosti utovara.', 'Fotografije predformi i pakiranja, tehnički list ako je dostupan.', 'Termin preuzimanja i kontakt osobe na mjestu utovara.'] },
+          { title: 'Dogovorite uvjete otkupa', text: 'Prije pripreme otpreme potvrdite koja je serija predmet ponude, treba li uzorak te tko organizira utovar i prijevoz. Ako se nakon vaganja promijeni količina ili se razlikuju uvjeti utovara, pošaljite nove podatke kako bi se ponuda mogla uskladiti.' },
         ] },
     ],
   },
   sr: {
-    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Upoznajte PET. Dogovarajte jasnije.', description: 'Praktični vodiči za nabavku, prodaju i specifikaciju PET pahuljica, mlevenih predformi i predformi.',
-    all: 'Svi članci', read: 'Pročitajte članak', back: 'Nazad na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Pre dogovora', minute: 'min čitanja', published: 'Objavljeno', sources: 'Stručni izvori', sourceNote: 'EPBP: smernice za oblikovanje PET ambalaže za reciklažu.',
+    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Vodiči za PET pahuljice, mlevene i cele predforme', description: 'Vodiči za nabavku PET pahuljica i mlevenih predformi, uzorkovanje serije i prodaju celih PET predformi.',
+    all: 'Svi članci', read: 'Pročitajte članak', back: 'Nazad na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Pre dogovora', minute: 'min čitanja', published: 'Objavljeno', updated: 'Ažurirano', sources: 'Stručni izvori', sourceNote: 'EPBP: smernice za oblikovanje PET ambalaže za reciklažu.',
     ctaTitle: 'Razgovarajmo o vašem materijalu.', ctaText: 'Pošaljite raspoloživu količinu, poreklo i specifikaciju. Ostale uslove usklađujemo za svaku seriju.', materialLink: 'Više o materijalu',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'PET pahuljice: šta proveriti pre dogovora', description: 'Poreklo, boja, pranje, nečistoće i pakovanje: podaci za poređenje ponuda PET pahuljica.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i celokupan kvalitet pojedinačne serije. Za koristan razgovor o kupovini ili prodaji potrebni su podaci pomoću kojih obe strane mogu proceniti da li materijal odgovara planiranoj primeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmerene ili nepotvrđene podatke označite kao nepoznate.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'PET pahuljice: šta proveriti pre dogovora', updatedAt: '2026-12-17', description: 'Kontrolna lista za nabavku PET pahuljica u Srbiji: poreklo, specifikacija, uzorak, pakovanje i isporuka.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i celokupan kvalitet pojedinačne serije. Za koristan razgovor o kupovini ili prodaji potrebni su podaci pomoću kojih obe strane mogu proceniti da li materijal odgovara planiranoj primeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmerene ili nepotvrđene podatke označite kao nepoznate.',
         sections: [
           { title: 'Počnite od porekla i boje', text: 'Navedite od čega pahuljice potiču i razlikujte prozirni, svetloplavi, obojeni i mešani materijal. Boja i drugi delovi ambalaže utiču na reciklažu; fotografija ne potvrđuje sastav. Ako se poreklo ili mešavina boja menjaju između serija, navedite to već u prvom upitu.' },
           { title: 'Opišite obradu i priložite merenja', text: 'Navedite da li je materijal pran, kako je obrađen i koje analize postoje. Za vlagu, veličinu pahuljica, sitne čestice ili nečistoće dodajte jedinice, metodu i datum merenja. Rezultat jedne serije nije garancija za buduće isporuke. Prihvatljive granice uskladite sa kupcem za predviđenu primenu.' },
-          { title: 'Povežite uzorak sa isporukom', text: 'Zabeležite oznaku serije, neto količinu, lokaciju i pakovanje. Dodajte fotografije izbliza i zatvorenih vreća ili big bagova. Pre otpreme dogovorite reprezentativan uzorak, preuzimanje i proveru kvaliteta. Izgled ne dokazuje pogodnost za kontakt sa hranom; potrebni su odgovarajući dokazi za planiranu upotrebu.' },
+          { title: 'Povežite uzorak sa isporukom', text: 'Zabeležite oznaku serije, neto količinu, lokaciju i pakovanje. Dodajte fotografije izbliza i zatvorenih vreća ili big bagova. Pre otpreme dogovorite reprezentativan uzorak, preuzimanje i proveru kvaliteta. Izgled ne dokazuje pogodnost za kontakt sa hranom; potrebni su odgovarajući dokazi za planiranu upotrebu.', points: ['Pre zahteva za ponudu: navedite primenu, tražene granice i neto tone po isporuci.', 'Pre narudžbine: uskladite oznaku serije na uzorku, tehničkom listu i ponudi.', 'Za isporuku u Srbiju: potvrdite adresu, pakovanje, uslove istovara i dokumenta koja ćete primiti.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Mlevene predforme', title: 'Mlevene predforme i PET pahuljice: zašto je poreklo važno', description: 'Kako u ponudi razlikovati mlevene predforme, PET pahuljice i cele predforme i opisati pojedinačnu seriju.', intro: 'Slična veličina čestica ne znači jednak materijal. U poslovnom dogovoru korisno je razlikovati poreklo, oblik i stvarno stanje serije umesto da se sve obuhvati opštim nazivom „reciklirani PET”.', takeaway: 'Prvo opišite od čega je materijal nastao, zatim obradu, boju i dostupnu dokumentaciju.',
         sections: [
@@ -170,15 +191,20 @@ const copy: Record<string, BlogCopy> = {
     ],
   },
   cs: {
-    nav: 'Blog', eyebrow: 'Znalost materiálů', title: 'Rozumějte PET. Domlouvejte se přesněji.', description: 'Praktické průvodce nákupem, prodejem a specifikací PET vloček, drti z předlisků a předlisků.',
+    nav: 'Blog', eyebrow: 'Znalost materiálů', title: 'Průvodce PET vločkami, drtí a předlisky', description: 'Praktické průvodce nákupem, prodejem a specifikací PET vloček, drti z předlisků a předlisků.',
     all: 'Všechny články', read: 'Přečíst článek', back: 'Zpět na blog', contents: 'V tomto článku', related: 'Související články', takeaway: 'Před dohodou', minute: 'min čtení', published: 'Zveřejněno', sources: 'Odborné zdroje', sourceNote: 'EPBP: pokyny pro návrh recyklovatelných PET obalů.',
     ctaTitle: 'Proberme váš materiál.', ctaText: 'Uveďte dostupné množství, původ a specifikaci. Další požadavky dohodneme pro každou šarži.', materialLink: 'Více o materiálu',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET vločky', title: 'PET vločky: co ověřit před uzavřením dohody', description: 'Původ, barva, praní, nečistoty a balení: údaje pro porovnání nabídek PET vloček.', intro: 'Označení „PET vločky“ popisuje formu materiálu, nikoli úplnou kvalitu konkrétní šarže. Pro věcný rozhovor o nákupu nebo prodeji jsou potřeba údaje, podle kterých obě strany posoudí vhodnost pro zamýšlené použití.', takeaway: 'Poskytněte údaje pro konkrétní šarži. Neměřené či nepotvrzené informace označte jako neznámé.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET vločky', inquiryRole: 'buy', updatedAt: '2026-12-17', title: 'Co ověřit před nákupem recyklovaných PET vloček', description: 'Jak porovnat šarže recyklovaných PET vloček podle původu, měření, vzorku, balení a podmínek dodání.', intro: 'Při nákupu PET vloček pro výrobu si nejdříve stanovte požadavky své linky. Každou nabídku pak posuzujte podle údajů a vzorku skutečné šarže.', takeaway: 'Pošlete dodavateli použití, limity kvality, potřebnou hmotnost a PSČ dodání. Domluvte také vzorkování a kontrolu při příjmu.',
+        relatedLinks: [
+          { path: '/materials/pet-flakes', label: 'Recyklované PET vločky pro průmysl' },
+          { path: '/blog/pet-lot-sampling', label: 'Jak odebrat a ověřit vzorek šarže' },
+          { path: '/buy-pet', label: 'Poptat PET vločky s dodáním' },
+        ],
         sections: [
-          { title: 'Začněte původem a barvou', text: 'Uveďte, z čeho vločky pocházejí, a rozlišujte čirý, světle modrý, barevný a směsný materiál. Barva a další součásti obalu ovlivňují recyklaci; samotná fotografie složení nepotvrzuje. Pokud se původ nebo barevné složení mezi šaržemi mění, upozorněte na to již v první poptávce.' },
-          { title: 'Popište zpracování a přiložte měření', text: 'Uveďte, zda je materiál praný, jak byl zpracován a jaké analýzy máte. U vlhkosti, velikosti vloček, jemných částic nebo nečistot přidejte jednotky, metodu a datum měření. Výsledek jedné šarže není zárukou všech budoucích dodávek. Přijatelné limity dohodněte s kupujícím pro jeho konkrétní použití.' },
-          { title: 'Propojte vzorek s dodávkou', text: 'Zaznamenejte označení šarže, čisté množství, místo a balení. Přiložte detailní fotografie i snímky uzavřených pytlů nebo big bagů. Před expedicí dohodněte reprezentativní vzorek, odběr a kontrolu kvality. Vzhled neprokazuje vhodnost pro styk s potravinami; pro zamýšlené použití potřebujete odpovídající doklady.' },
+          { title: 'Stanovte požadavky výroby', text: 'Popište zamýšlené použití a požadovanou barvu, původ a zpracování vloček. Pro vlastnosti jako vlhkost, velikost vloček, podíl nečistot nebo IV stanovte limit, jednotku a metodu. U hodnot, které dodavatel neměřil, domluvte další ověření.' },
+          { title: 'Ověřte vzorek proti nabízené šarži', text: 'Vyžádejte si číslo šarže, dostupné zkušební výsledky a údaje o tom, odkud byl vzorek odebrán. Pro více obalů určete, kolik jednotek se zahrne do odběru. Při příjmu porovnejte označení obalů s dokumenty a potvrzenou objednávkou.' },
+          { title: 'Upřesněte balení a dodání', text: 'Uveďte čistou hmotnost, očekávaný počet dodávek, vhodné balení a PSČ. Je-li součástí dohody dodání do provozu, doplňte podmínky vykládky. Před objednáním si potvrďte, které hodnoty se kontrolují při příjmu a jak se řeší odchylka.' },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Drť z předlisků', title: 'Drť z předlisků a PET vločky: proč záleží na původu', description: 'Jak v nabídce odlišit drť z předlisků, PET vločky a celé předlisky a popsat konkrétní šarži.', intro: 'Podobná velikost částic neznamená rovnocenný materiál. Při obchodní dohodě rozlišujte původ, fyzickou formu a skutečný stav šarže místo společného označení „recyklovaný PET“.', takeaway: 'Nejdříve popište vstupní materiál, potom zpracování, barvu a dostupné doklady.',
         sections: [
@@ -186,24 +212,28 @@ const copy: Record<string, BlogCopy> = {
           { title: 'Nepředpokládejte stejnou kvalitu', text: 'Označení „výrobní zbytek“ samo nepotvrzuje čistotu, barevnou jednotnost ani specifikaci. Vysvětlete oddělování materiálů, případné míchání šarží a přítomnost dalších součástí. Neznámé údaje přiznejte. Přiložte dostupný technický list a rozlišujte obecné produktové údaje od měření konkrétní šarže.' },
           { title: 'Sjednoťte požadavky před porovnáním cen', text: 'Porovnávejte nabídky se stejným popisem, balením, množstvím a místem odběru. Uveďte velikost částic a možnost vzorku. GAS vykupuje celé PET předlisky; odběratelům nabízí PET vločky a drť z předlisků. Dostupnost, kvalitu a obchodní podmínky je třeba potvrdit pro každý obchod.' },
         ] },
-      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Nákup a prodej', title: 'Prodej PET předlisků: podklady pro výkup', description: 'Chcete prodat celé PET předlisky? Připravte údaje o šarži, množství, barvě, balení a místě pro jednání o výkupu.', intro: 'Dobře připravená poptávka omezuje doplňující dotazy a pomáhá porovnat konkrétní možnosti. Nemusíte hned znát každý technický parametr, ale je důležité oddělit ověřená fakta, odhady a otevřené otázky.', takeaway: 'Začněte materiálem, množstvím a místem. Přidejte dokumenty, fotografie a otevřené otázky.',
+      { id: 'selling-pet-preforms', material: 'pet-preforms', category: 'Výkup předlisků', inquiryRole: 'sell', updatedAt: '2026-12-17', title: 'Prodej PET předlisků a podklady pro výkup', description: 'Co poslat při prodeji celých PET předlisků: čistou hmotnost, původ, fotografie šarže, typ balení a PSČ nakládky.', intro: 'Chcete prodat celé PET předlisky nebo preformy z výroby či plnírny? Pro posouzení nabídky potřebujeme vědět, jaký materiál máte, kolik je připraveno a odkud se bude odvážet.', takeaway: 'Připravte čistou hmotnost, původ, barvu, fotografie obalů a PSČ nakládky. Je-li hmotnost odhadnutá, uveďte to v nabídce.',
+        relatedLinks: [
+          { path: '/materials/pet-preforms', label: 'Výkup celých PET předlisků' },
+          { path: '/sell-pet', label: 'Nabídněte šarži k výkupu' },
+        ],
         sections: [
-          { title: 'Uveďte, co prodáváte nebo hledáte', text: 'Zvolte směr: prodáváte materiál společnosti GAS, nebo jej od GAS nakupujete. Rozlišujte PET vločky, drť z předlisků a celé předlisky. Celé předlisky GAS vykupuje. Přidejte barvu, původ a údaje o šarži, které skutečně máte.' },
-          { title: 'Připravte základní údaje', text: 'Pro první posouzení pomohou následující informace. Odhadované množství označte a čistou hmotnost potvrďte později.', points: ['Množství v tunách a jednorázová či pravidelná dodávka.', 'Město a země odběru nebo dodání.', 'Dostupnost a požadovaný termín.', 'Balení, fotografie a technický list či analýza.', 'Firemní kontakt a zvláštní požadavky.'] },
-          { title: 'Před expedicí potvrďte podrobnosti', text: 'Písemně dohodněte specifikaci, ověření vzorku, cenu, dopravu, platbu a řešení odchylek kvality. U celých předlisků přidejte snímky celé šarže a balení i známé údaje o hmotnosti nebo typu. Online poptávka zahajuje jednání; sama nepotvrzuje výkup, skladovou dostupnost ani konečnou nabídku.' },
+          { title: 'Popište celou šarži', text: 'Uveďte původ materiálu, barvu, stav a dostupný údaj o hmotnosti jednotlivého kusu. Jestliže máte více typů nebo barev, popište je jako samostatné položky. Připojte snímky předlisků, obalu a dostupného označení šarže.' },
+          { title: 'Doplňte údaje pro odvoz', text: 'Odběr lze posoudit až podle skutečného množství, obalů a možností nakládky. Při opakovaných nabídkách uveďte, které množství je připraveno nyní a jaký objem očekáváte příště.', points: ['Čistá hmotnost v tunách, počet a typ obalů.', 'PSČ a adresa skladu, dostupný termín a způsob nakládky.', 'Kontaktní osoba pro předání materiálu.', 'Fotografie šarže a balení.', 'Dostupné technické údaje a označení šarže.'] },
+          { title: 'Dohodněte posouzení před nakládkou', text: 'Ujasněte si, zda má být zaslán vzorek a kdo ho odebere. Předem potvrďte cenu, hmotnost, způsob předání i postup při odlišné barvě, stavu nebo složení materiálu.' },
         ] },
     ],
   },
   sk: {
-    nav: 'Blog', eyebrow: 'Poznanie materiálov', title: 'Rozumejte PET. Dohodnite sa presnejšie.', description: 'Praktické návody na nákup, predaj a špecifikáciu PET vločiek, drte z predliskov a predliskov.',
-    all: 'Všetky články', read: 'Prečítať článok', back: 'Späť na blog', contents: 'V tomto článku', related: 'Súvisiace články', takeaway: 'Pred dohodou', minute: 'min čítania', published: 'Zverejnené', sources: 'Odborné zdroje', sourceNote: 'EPBP: pokyny na navrhovanie recyklovateľných PET obalov.',
+    nav: 'Blog', eyebrow: 'Poznanie materiálov', title: 'Sprievodca PET vločkami, drťou a predliskami', description: 'Návody na nákup PET vločiek a drte, odber vzorky konkrétnej šarže a predaj celých PET predliskov.',
+    all: 'Všetky články', read: 'Prečítať článok', back: 'Späť na blog', contents: 'V tomto článku', related: 'Súvisiace články', takeaway: 'Pred dohodou', minute: 'min čítania', published: 'Zverejnené', updated: 'Aktualizované', sources: 'Odborné zdroje', sourceNote: 'EPBP: pokyny na navrhovanie recyklovateľných PET obalov.',
     ctaTitle: 'Porozprávajme sa o vašom materiáli.', ctaText: 'Uveďte dostupné množstvo, pôvod a špecifikáciu. Ďalšie požiadavky dohodneme pre každú šaržu.', materialLink: 'Viac o materiáli',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET vločky', title: 'PET vločky: čo overiť pred uzavretím dohody', description: 'Pôvod, farba, pranie, nečistoty a balenie: údaje na porovnanie ponúk PET vločiek.', intro: 'Označenie „PET vločky“ opisuje formu materiálu, nie úplnú kvalitu konkrétnej šarže. Na vecný rozhovor o nákupe alebo predaji treba údaje, podľa ktorých obe strany posúdia vhodnosť pre zamýšľané použitie.', takeaway: 'Poskytnite údaje pre konkrétnu šaržu. Nemerané alebo nepotvrdené informácie označte ako neznáme.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET vločky', title: 'PET vločky: čo overiť pred uzavretím dohody', updatedAt: '2026-12-17', description: 'Kontrolný zoznam pre nákup recyklovaných PET vločiek: údaje o šarži, vzorkovanie a kontrola dodávky.', intro: 'Označenie „PET vločky“ opisuje formu materiálu, nie úplnú kvalitu konkrétnej šarže. Na vecný rozhovor o nákupe alebo predaji treba údaje, podľa ktorých obe strany posúdia vhodnosť pre zamýšľané použitie.', takeaway: 'Poskytnite údaje pre konkrétnu šaržu. Nemerané alebo nepotvrdené informácie označte ako neznáme.',
         sections: [
           { title: 'Začnite pôvodom a farbou', text: 'Uveďte, z čoho vločky pochádzajú, a rozlišujte číry, svetlomodrý, farebný a zmiešaný materiál. Farba a ďalšie súčasti obalu ovplyvňujú recykláciu; fotografia sama nepotvrdzuje zloženie. Ak sa pôvod alebo farebná zmes medzi šaržami menia, upozornite na to už v prvom dopyte.' },
           { title: 'Opíšte spracovanie a priložte merania', text: 'Uveďte, či je materiál praný, ako bol spracovaný a ktoré analýzy sú dostupné. Pri vlhkosti, veľkosti vločiek, jemných časticiach alebo nečistotách pridajte jednotky, metódu a dátum merania. Výsledok jednej šarže nie je zárukou budúcich dodávok. Prijateľné limity dohodnite s kupujúcim pre konkrétne použitie.' },
-          { title: 'Prepojte vzorku s dodávkou', text: 'Zaznamenajte označenie šarže, čisté množstvo, miesto a balenie. Priložte detailné fotografie aj snímky uzavretých vriec alebo big bagov. Pred expedíciou dohodnite reprezentatívnu vzorku, odber a kontrolu kvality. Vzhľad nepreukazuje vhodnosť na styk s potravinami; pre zamýšľané použitie potrebujete zodpovedajúce doklady.' },
+          { title: 'Prepojte vzorku s dodávkou', text: 'Zaznamenajte označenie šarže, čisté množstvo, miesto a balenie. Priložte detailné fotografie aj snímky uzavretých vriec alebo big bagov. Pred expedíciou dohodnite reprezentatívnu vzorku, odber a kontrolu kvality. Vzhľad nepreukazuje vhodnosť na styk s potravinami; pre zamýšľané použitie potrebujete zodpovedajúce doklady.', points: ['Pri príjme porovnajte označenie šarže na obale s objednávkou a protokolom o skúške.', 'Overte stav obalov a čistú hmotnosť. Rozdiely zdokumentujte pred spracovaním.', 'Ak sa výsledok odchyľuje od dohodnutej hranice, oddeľte šaržu a použite dohodnutý postup opakovanej skúšky.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Drť z predliskov', title: 'Drť z predliskov a PET vločky: prečo záleží na pôvode', description: 'Ako v ponuke odlíšiť drť z predliskov, PET vločky a celé predlisky a opísať konkrétnu šaržu.', intro: 'Podobná veľkosť častíc neznamená rovnocenný materiál. Pri obchodnej dohode rozlišujte pôvod, fyzickú formu a skutočný stav šarže namiesto spoločného označenia „recyklovaný PET“.', takeaway: 'Najskôr opíšte vstupný materiál, potom spracovanie, farbu a dostupné doklady.',
         sections: [
@@ -220,17 +250,28 @@ const copy: Record<string, BlogCopy> = {
     ],
   },
   hu: {
-    nav: 'Blog', eyebrow: 'Anyagismeret', title: 'Ismerje meg a PET-et. Egyeztessen pontosabban.', description: 'Gyakorlati útmutatók PET-pehely, előforma-darálék és előformák beszerzéséhez, értékesítéséhez és specifikálásához.',
+    nav: 'Blog', eyebrow: 'Anyagismeret', title: 'Útmutató a PET-pehelyhez, darálékhoz és előformákhoz', description: 'Gyakorlati útmutatók PET-pehely, előforma-darálék és előformák beszerzéséhez, értékesítéséhez és specifikálásához.',
     all: 'Összes cikk', read: 'Cikk elolvasása', back: 'Vissza a bloghoz', contents: 'A cikk tartalma', related: 'Kapcsolódó cikkek', takeaway: 'Megállapodás előtt', minute: 'perc olvasás', published: 'Közzétéve', sources: 'Szakmai források', sourceNote: 'EPBP: a PET-csomagolások újrahasznosíthatósági tervezési útmutatója.',
     ctaTitle: 'Beszéljünk az Ön anyagáról.', ctaText: 'Adja meg az elérhető mennyiséget, az eredetet és a specifikációt. A további feltételeket tételenként egyeztetjük.', materialLink: 'Bővebben az anyagról',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET-pehely', title: 'PET-pehely: mit ellenőrizzen a megállapodás előtt?', description: 'Eredet, szín, mosás, szennyeződések és csomagolás: a PET-pehely-ajánlatok összehasonlításához szükséges adatok.', intro: 'A „PET-pehely” elnevezés az anyag formáját írja le, nem egy adott tétel teljes minőségét. Érdemi vételi vagy eladási egyeztetéshez olyan adatok kellenek, amelyek alapján mindkét fél megítélheti a tervezett felhasználásra való alkalmasságot.', takeaway: 'Az adott tétel adatait küldje el. A nem mért vagy nem igazolt értékeket jelölje ismeretlenként.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET-pehely', inquiryRole: 'buy', updatedAt: '2026-12-17', title: 'Mit kérjen a beszállítótól újrahasznosított PET-pehely vásárlása előtt?', description: 'Beszerzési ellenőrzőlista PET-pehelyhez: tételazonosító, műszaki határértékek, mintavétel, csomagolás és szállítás.', intro: 'Kérje meg a beszállítót, hogy az ajánlatot a felhasználáshoz és a ténylegesen szállítható tételhez adja meg. A tételazonosító, a mérési adatok és a minta alapján dönthető el, szükség van-e további vizsgálatra.', takeaway: 'Az ajánlatkérésben legyen benne a felhasználás, a minőségi határérték, a nettó mennyiség, a csomagolás és a szállítási irányítószám.',
+        relatedLinks: [
+          { path: '/materials/pet-flakes', label: 'Újrahasznosított PET-pehely ipari felhasználásra' },
+          { path: '/blog/pet-lot-sampling', label: 'Útmutató a PET-pehely mintavételéhez' },
+          { path: '/buy-pet', label: 'Ajánlatkérés PET-pehely vásárlására' },
+        ],
         sections: [
-          { title: 'Kezdje az eredettel és a színnel', text: 'Adja meg, miből származik a pehely, és különítse el a víztiszta, világoskék, színes és vegyes anyagot. A szín és a csomagolás más összetevői befolyásolják az újrahasznosítást; egy fénykép nem igazolja az összetételt. Ha az eredet vagy a színkeverék tételenként változik, jelezze már az első megkeresésben.' },
-          { title: 'Írja le a feldolgozást és a méréseket', text: 'Jelezze, hogy mosott-e az anyag, hogyan dolgozták fel, és milyen vizsgálatok érhetők el. Nedvesség, szemcseméret, finomrész vagy szennyeződés esetén adja meg a mértékegységet, a módszert és a dátumot. Egy tétel eredménye nem jelent garanciát minden későbbi szállításra. Az elfogadható határértékeket a vevővel, a felhasználáshoz igazítva egyeztesse.' },
-          { title: 'Kapcsolja a mintát a szállítmányhoz', text: 'Rögzítse a tételazonosítót, a nettó mennyiséget, a helyszínt és a csomagolást. Mellékeljen közeli képeket, valamint fotókat a lezárt zsákokról vagy big bagekről. Feladás előtt egyeztesse a reprezentatív mintát, az átvételt és a minőségellenőrzést. A megjelenés nem igazolja az élelmiszerrel való érintkezésre való alkalmasságot; ehhez megfelelő dokumentáció szükséges.' },
+          { title: 'Kérje el az adott tétel adatait', text: 'Egyeztesse az anyag eredetét, a színt és az alkalmazott feldolgozást. Kérjen tételazonosítót és a tételhez kapcsolódó vizsgálati adatokat. A nedvességtartalom, szemcseméret, szennyeződések és IV esetén rögzítse a határértéket, mértékegységet és módszert.' },
+          { title: 'Egyeztesse a mintát és az átvételi ellenőrzést', text: 'Határozza meg, mely csomagokból és milyen mennyiségben szükséges mintát venni. A minta azonosítója egyezzen a nyilvántartott tételével. Ha később másik tétel érkezik, kérjen új adatokat, és egyeztesse, szükséges-e újabb mintavizsgálat.' },
+          { title: 'Pontosítsa a szállítási ajánlatot', text: 'Adja meg a nettó tonnamennyiséget, a fogadható csomagolást, a telephely irányítószámát és a lerakodás módját. Rendszeres ellátásnál tüntesse fel a mennyiséget szállításonként és az ütemezést. A rendelés előtt erősítse meg, hogy ki jelzi az átvételkor észlelt eltérést, és milyen határidővel.' },
         ] },
-      { id: 'preform-regrind', material: 'preform-regrind', category: 'Előforma-darálék', title: 'Előforma-darálék és PET-pehely: miért fontos az eredet?', description: 'Az előforma-darálék, a PET-pehely és az ép előformák megkülönböztetése az ajánlatban, tételszintű leírással.', intro: 'A hasonló szemcseméret nem tesz két anyagot egyenértékűvé. Kereskedelmi megállapodásnál érdemes külön kezelni az eredetet, a fizikai formát és a tétel tényleges állapotát az általános „újrahasznosított PET” megnevezés helyett.', takeaway: 'Először az alapanyag eredetét, majd a feldolgozást, a színt és az elérhető igazolásokat írja le.',
+      { id: 'preform-regrind', material: 'preform-regrind', category: 'Előforma-darálék', inquiryRole: 'buy', updatedAt: '2026-12-17', title: 'Előforma-darálék és PET-pehely: miért fontos az eredet?', description: 'Az előforma-darálék, a PET-pehely és az ép előformák megkülönböztetése az ajánlatban, tételszintű leírással.', intro: 'A hasonló szemcseméret nem tesz két anyagot egyenértékűvé. Kereskedelmi megállapodásnál érdemes külön kezelni az eredetet, a fizikai formát és a tétel tényleges állapotát az általános „újrahasznosított PET” megnevezés helyett.', takeaway: 'Először az alapanyag eredetét, majd a feldolgozást, a színt és az elérhető igazolásokat írja le.',
+        relatedLinks: [
+          { path: '/materials/preform-regrind', label: 'PET-előforma-darálék' },
+          { path: '/materials/pet-flakes', label: 'Újrahasznosított PET-pehely' },
+          { path: '/buy-pet', label: 'Ajánlatkérés vásárláshoz' },
+          { path: '/sell-pet', label: 'Anyag felajánlása eladásra' },
+        ],
         sections: [
           { title: 'Válassza külön a formát és az eredetet', text: 'Előforma-daráléknál jelezze, hogy darált PET-előformákból származik az anyag, és írja le ezek eredetét. Pehelynél nevezze meg az igazolt bemeneti anyagáramot, például a palackokat. Az ép előformákat a daráléktól külön ajánlja fel. Így a másik fél már a minta és a részletes specifikáció előtt megérti az ajánlatot.' },
           { title: 'Ne feltételezzen azonos minőséget', text: 'A „gyártási maradék” megjelölés önmagában nem igazol tisztaságot, egységes színt vagy adott specifikációt. Ismertesse az elkülönítést, az esetleges tételkeverést és más összetevők jelenlétét. Az ismeretlen adatokat jelezze. Csatoljon műszaki adatlapot, ha van, és különböztesse meg az általános termékadatokat a konkrét tétel méréseitől.' },
@@ -246,8 +287,33 @@ const copy: Record<string, BlogCopy> = {
   },
 };
 
+const guideSettings = {
+  'recycled-pet-price': { material: 'preform-regrind', inquiryRole: 'buy' },
+  'pet-lot-sampling': { material: 'pet-flakes', inquiryRole: 'buy', updatedAt: '2026-12-17' },
+  'pet-shipment-checklist': { material: 'pet-preforms', inquiryRole: 'sell' },
+} as const;
+
+const localizedCopy = new Map<string, BlogCopy>();
+
 export function getBlogCopy(language: string): BlogCopy {
   const locale = language.toLowerCase().replace('_', '-');
   const base = locale.split('-')[0];
-  return regionalBlogCopy(locale, Object.hasOwn(copy, base) ? copy[base] : copy.en);
+  const key = locale === 'de-at' || locale === 'de-de' ? locale : Object.hasOwn(copy, base) ? base : 'en';
+  const cached = localizedCopy.get(key);
+  if (cached) return cached;
+
+  const blog = regionalBlogCopy(key, copy[Object.hasOwn(copy, base) ? base : 'en']);
+  const guideCopy = getTradeGuideCopy(key);
+  const guides = TRADE_GUIDE_IDS.map(id => {
+    const guide = { ...guideSettings[id], ...guideCopy[id] };
+    return {
+      ...guide,
+      id,
+      category: blog.articles.find(article => article.material === guide.material)!.category,
+      publishedAt: TRADE_GUIDE_PUBLICATION_DATE,
+    };
+  });
+  const result = { ...blog, articles: [...blog.articles, ...guides] };
+  localizedCopy.set(key, result);
+  return result;
 }

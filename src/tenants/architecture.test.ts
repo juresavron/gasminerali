@@ -75,7 +75,7 @@ describe("market SEO", () => {
 
   it("uses native canonical paths and only configured markets in reciprocal alternates", async () => {
     vi.stubEnv("VITE_MARKET_DOMAINS", '{"si":"slovenia.example","it":"italy.example","global":"global.example"}');
-    const { TENANTS } = await import("./index");
+    const { TENANTS, PUBLIC_ROUTES } = await import("./index");
     const { buildSeo, canonicalUrl, sitemapXml, robotsText } = await import("../lib/seo");
     const seo = buildSeo({ market: TENANTS.it, path: "/buy-pet", title: "PET", description: "PET material", url: "https://italy.example/acquistare-pet" });
     expect(seo.links).toContainEqual({ rel: "canonical", href: "https://italy.example/acquistare-pet" });
@@ -83,7 +83,7 @@ describe("market SEO", () => {
     expect(seo.links).toContainEqual({ rel: "alternate", hrefLang: "x-default", href: "https://global.example/buy-pet" });
     expect(seo.meta).toContainEqual({ name: "robots", content: "index, follow" });
     expect(canonicalUrl(TENANTS.it, "//untrusted.example/path")).toBeNull();
-    expect(sitemapXml(TENANTS.it, "https://italy.example/sitemap.xml").match(/<url>/g)).toHaveLength(10);
+    expect(sitemapXml(TENANTS.it, "https://italy.example/sitemap.xml").match(/<url>/g)).toHaveLength(PUBLIC_ROUTES.length);
     expect(sitemapXml(TENANTS.it, "https://italy.example/sitemap.xml")).toContain("/materiali/preforme-pet");
     expect(robotsText(TENANTS.it, "https://italy.example/robots.txt")).toContain("Sitemap: https://italy.example/sitemap.xml");
     expect(buildSeo({ market: TENANTS.it, title: "PET", description: "PET", url: "http://localhost/" }).links).toEqual([]);

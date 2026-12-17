@@ -59,6 +59,11 @@
 .blog-checklist { display: grid; gap: 12px; list-style: none; margin: 24px 0 0; padding: 0; }
 .blog-checklist li { display: flex; align-items: start; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.75; }
 .blog-checklist svg { flex-shrink: 0; color: var(--blue); margin-top: 6px; }
+.lot-checkpoints { display: grid; gap: 16px; margin-block: 20px; padding-inline-start: 24px; }
+.lot-checkpoints > li { padding-inline-start: 6px; }
+.lot-checkpoints h3 { font-weight: 650; }
+#lot-acceptance-checklist .button { max-width: 100%; white-space: normal; }
+#lot-acceptance-checklist .button svg { flex-shrink: 0; }
 .blog-takeaway { padding: 26px; margin-top: 36px; border-left: 3px solid var(--blue); border-radius: 0 14px 14px 0; background: var(--blue-light); }
 .blog-takeaway > p { margin-top: 12px; color: var(--ink); }
 .blog-sources { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 32px; }

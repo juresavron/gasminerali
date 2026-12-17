@@ -11,6 +11,9 @@ export type Article = {
   intro: string;
   takeaway: string;
   sections: ArticleSection[];
+  publishedAt?: string;
+  inquiryRole?: 'buy' | 'sell';
+  relatedLinks?: { path: string; label: string }[];
   updatedAt?: string;
 };
 export type BlogCopy = {

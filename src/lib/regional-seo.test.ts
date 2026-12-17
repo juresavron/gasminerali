@@ -6,10 +6,12 @@ import { getPetGuide } from '../i18n/pet-guide';
 import { getBlogCopy } from '../blog/copy';
 import { articleSchema, getArticle, PUBLISHED_DATE } from '../blog/model';
 import { RegionalMaterialGuide } from '../components/RegionalMaterialGuide';
-import { REGIONAL_CONTENT_REVISION } from './content-revisions';
+import { REGIONAL_CONTENT_REVISION, TRADE_GUIDE_REVISION } from './content-revisions';
 import domains from '../../config/markets.selected.json';
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+
+const identityPath = (path: string) => path;
 
 describe('German and Austrian regional pages', () => {
   it('uses the full locale for distinct commercial copy and keeps whole preforms purchase-only', () => {
@@ -17,6 +19,10 @@ describe('German and Austrian regional pages', () => {
     const austria = getCopy('de_AT');
     expect(germany.seo.homeTitle).toContain('Deutschland');
     expect(austria.seo.homeTitle).toContain('Österreich');
+    for (const title of Object.values(germany.seo.materialTitles)) expect(title).toContain('Deutschland');
+    for (const title of Object.values(austria.seo.materialTitles)) expect(title).toContain('Österreich');
+    expect(germany.seo.materialTitles['pet-preforms']).toMatch(/^Ankauf ganzer PET-Preforms/);
+    expect(austria.seo.materialTitles['pet-preforms']).toMatch(/^Ankauf ganzer PET-Preforms/);
     expect(germany.heroDescription).not.toBe(austria.heroDescription);
     for (const role of ['sell', 'buy'] as const) {
       expect(germany.flow[role].title).not.toBe(austria.flow[role].title);
@@ -30,11 +36,11 @@ describe('German and Austrian regional pages', () => {
       expect(copy.materials.filter(material => !material.purchaseOnly).map(material => material.slug)).toEqual(['pet-flakes', 'preform-regrind']);
       expect(copy.materials.find(material => material.slug === 'pet-preforms')?.purchaseOnly).toBe(true);
       for (const material of copy.materials) {
-        const html = renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: material.slug }));
+        const html = renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: material.slug, href: identityPath }));
         expect(html).toContain('regional-material-heading');
         expect(html).toContain('<p>');
         const other = locale === 'de-DE' ? 'de-AT' : 'de-DE';
-        expect(html).not.toBe(renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale: other, slug: material.slug })));
+        expect(html).not.toBe(renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale: other, slug: material.slug, href: identityPath })));
       }
     }
     expect(getPetGuide('de-DE').questions).not.toEqual(getPetGuide('de-AT').questions);
@@ -54,26 +60,31 @@ describe('German and Austrian regional pages', () => {
         const schema = articleSchema(market, article);
         expect(schema.headline).toBe(article.title);
         expect(schema.inLanguage).toBe(locale);
-        expect(schema.datePublished).toBe(PUBLISHED_DATE);
-        expect(schema.dateModified).toBe(REGIONAL_CONTENT_REVISION);
+        expect(schema.datePublished).toBe(article.inquiryRole ? TRADE_GUIDE_REVISION : PUBLISHED_DATE);
+        const buyerRevision = article.id === 'pet-lot-sampling'
+          || (id === 'at' && article.id === 'recycled-pet-price')
+          || (id === 'de' && article.id === 'preform-regrind');
+        expect(schema.dateModified).toBe(buyerRevision ? '2026-12-17' : article.inquiryRole ? undefined : REGIONAL_CONTENT_REVISION);
         expect(schema.url).toContain(`https://${domains[id]}/blog/`);
       }
     }
   });
 
-  it('preserves the other seven markets and does not add regional blocks there', () => {
+  it('uses the language defaults outside Germany and Austria', () => {
     for (const locale of ['sl-SI', 'it-IT', 'hu-HU', 'hr-HR', 'cs-CZ', 'sk-SK', 'sr-Latn-RS']) {
       const language = locale.split('-')[0];
       expect(getCopy(locale)).toBe(getCopy(language));
       expect(getBlogCopy(locale)).toBe(getBlogCopy(language));
       expect(getPetGuide(locale)).toBe(getPetGuide(language));
-      expect(renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: 'pet-preforms' }))).toBe('');
+      const preforms = renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: 'pet-preforms', href: identityPath }));
+      if (['hr-HR', 'it-IT', 'cs-CZ'].includes(locale)) expect(preforms).toContain('href="/sell-pet"');
+      else expect(preforms).toBe('');
     }
   });
 
-  it('keeps all 90 sitemap URLs on their canonical market and dates only revised content', async () => {
+  it('keeps sitemap URLs on their canonical market and dates only revised content', async () => {
     vi.stubEnv('VITE_MARKET_DOMAINS', JSON.stringify(domains));
-    const { MARKETS, PUBLIC_ROUTES } = await import('../tenants');
+    const { MARKETS, PUBLIC_ROUTES, localizedPath } = await import('../tenants');
     const { sitemapXml } = await import('./seo');
     const locations: string[] = [];
     for (const market of MARKETS.filter(item => item.domain)) {
@@ -90,11 +101,18 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.hash).toBe('');
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
-      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 10 : 0);
-      if (['de', 'at'].includes(market.id)) expect(xml).toContain(`<lastmod>${REGIONAL_CONTENT_REVISION}</lastmod>`);
+      const revisedRoutes = ['/blog', '/blog/pet-lot-sampling', `/materials/${market.id === 'de' ? 'preform-regrind' : 'pet-flakes'}`];
+      if (['si', 'hr', 'it', 'cz', 'hu'].includes(market.id)) revisedRoutes.push('/buy-pet', '/sell-pet');
+      if (['hr', 'it', 'cz'].includes(market.id)) revisedRoutes.push('/materials/pet-preforms');
+      if (market.id === 'hu') revisedRoutes.push('/materials/preform-regrind');
+      for (const route of revisedRoutes) {
+        expect(xml).toContain(`<loc>https://${market.domain}${localizedPath(market, route)}</loc>\n    <lastmod>2026-12-17</lastmod>`);
+      }
+      const lastmodCount = ['de', 'at'].includes(market.id) ? 14 : ['hr', 'cz', 'hu'].includes(market.id) ? 13 : 12;
+      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(lastmodCount);
       locations.push(...urls);
     }
-    expect(locations).toHaveLength(90);
-    expect(new Set(locations).size).toBe(90);
+    expect(locations).toHaveLength(9 * PUBLIC_ROUTES.length);
+    expect(new Set(locations).size).toBe(locations.length);
   });
 });

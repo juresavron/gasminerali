@@ -105,7 +105,12 @@ describe('production SEO for configured country domains', () => {
 
   it('publishes three procurement forms while offering only flakes and regrind for sale', async () => {
     const { MARKETS, PUBLIC_ROUTES, getCopy, organizationSchema, websiteSchema } = await configured();
-    expect(PUBLIC_ROUTES).toEqual(['/', '/sell-pet', '/buy-pet', '/materials/pet-flakes', '/materials/preform-regrind', '/materials/pet-preforms', '/blog', '/blog/pet-flakes-quality', '/blog/preform-regrind', '/blog/selling-pet-preforms']);
+    expect(PUBLIC_ROUTES).toEqual([
+      '/', '/sell-pet', '/buy-pet', '/materials/pet-flakes', '/materials/preform-regrind', '/materials/pet-preforms',
+      '/blog', '/blog/pet-flakes-quality', '/blog/preform-regrind', '/blog/selling-pet-preforms',
+      '/blog/recycled-pet-price', '/blog/pet-lot-sampling', '/blog/pet-shipment-checklist',
+      '/offers/clear-preform-regrind-2026-11-30',
+    ]);
     for (const market of MARKETS) {
       const copy = getCopy(market.language);
       expect(copy.materials.map(material => material.slug)).toEqual(['pet-flakes', 'preform-regrind', 'pet-preforms']);

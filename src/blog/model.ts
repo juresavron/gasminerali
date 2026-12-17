@@ -5,6 +5,10 @@ import type { Article } from './types';
 
 // Actual first publication; never automatically reset to the current day.
 export const PUBLISHED_DATE = '2026-11-29';
+export function articlePublicationDate(article: Article): string {
+  return article.publishedAt ?? PUBLISHED_DATE;
+}
+
 export function getArticle(language: string, id: string): Article | undefined {
   return getBlogCopy(language).articles.find(article => article.id === id);
 }
@@ -18,9 +22,10 @@ export function formattedDate(locale: string, date = PUBLISHED_DATE): string {
 export function articleSchema(market: Market, article: Article) {
   const url = canonicalUrl(market, `/blog/${article.id}`);
   const home = canonicalUrl(market);
+  const datePublished = articlePublicationDate(article);
   return {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title,
-    description: article.description, datePublished: PUBLISHED_DATE, inLanguage: market.locale,
+    description: article.description, datePublished, inLanguage: market.locale,
     ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
     author: { '@type': 'Organization', name: 'Gas Minerali', ...(home ? { '@id': `${home}#organization` } : {}) },
     publisher: { '@type': 'Organization', name: 'Gas Minerali', ...(home ? { '@id': `${home}#organization` } : {}) },

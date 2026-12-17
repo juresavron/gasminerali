@@ -16,4 +16,4 @@ export type CoreRouteKey =
   | "/materials/preform-regrind"
   | "/materials/pet-preforms";
 
-export type InternalRouteKey = CoreRouteKey | import('../blog/routes').BlogRouteKey;
+export type InternalRouteKey = CoreRouteKey | import('../blog/routes').BlogRouteKey | import('../offers/routes').OfferRouteKey;
