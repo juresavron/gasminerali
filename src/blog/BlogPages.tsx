@@ -15,10 +15,12 @@ type BlogProps = PageContentProps & { market: Market };
 export function MaterialGuide({ market, href, materialSlug }: BlogProps & { materialSlug: MaterialSlug }) {
   const text = getBlogCopy(market.locale);
   const article = text.articles.find(item => item.material === materialSlug)!;
-  const tradeGuide = text.articles.find(item => item.material === materialSlug && item.inquiryRole);
+  const tradeGuides = text.articles.filter(item => item.material === materialSlug && item.inquiryRole);
   return <section className="material-guide section-wrap" aria-labelledby="material-guide-title">
     <div><span className="eyebrow">{text.eyebrow}</span><h2 id="material-guide-title">{article.title}</h2><p>{article.description}</p>
-      {tradeGuide && <div className="pet-guide-links"><a href={href(`/blog/${tradeGuide.id}`)}>{tradeGuide.title}</a></div>}
+      {tradeGuides.length > 0 && <div className="pet-guide-links">
+        {tradeGuides.map(guide => <a key={guide.id} href={href(`/blog/${guide.id}`)}>{guide.title}</a>)}
+      </div>}
     </div>
     <a className="button button-outline" href={href(`/blog/${article.id}`)}>{text.read}<ArrowUpRight size={18} aria-hidden="true" /></a>
   </section>;

@@ -148,14 +148,14 @@ const copy: Record<string, BlogCopy> = {
   },
   sr: {
     nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Upoznajte PET. Dogovarajte jasnije.', description: 'Praktični vodiči za nabavku, prodaju i specifikaciju PET pahuljica, mlevenih predformi i predformi.',
-    all: 'Svi članci', read: 'Pročitajte članak', back: 'Nazad na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Pre dogovora', minute: 'min čitanja', published: 'Objavljeno', sources: 'Stručni izvori', sourceNote: 'EPBP: smernice za oblikovanje PET ambalaže za reciklažu.',
+    all: 'Svi članci', read: 'Pročitajte članak', back: 'Nazad na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Pre dogovora', minute: 'min čitanja', published: 'Objavljeno', updated: 'Ažurirano', sources: 'Stručni izvori', sourceNote: 'EPBP: smernice za oblikovanje PET ambalaže za reciklažu.',
     ctaTitle: 'Razgovarajmo o vašem materijalu.', ctaText: 'Pošaljite raspoloživu količinu, poreklo i specifikaciju. Ostale uslove usklađujemo za svaku seriju.', materialLink: 'Više o materijalu',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'PET pahuljice: šta proveriti pre dogovora', description: 'Poreklo, boja, pranje, nečistoće i pakovanje: podaci za poređenje ponuda PET pahuljica.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i celokupan kvalitet pojedinačne serije. Za koristan razgovor o kupovini ili prodaji potrebni su podaci pomoću kojih obe strane mogu proceniti da li materijal odgovara planiranoj primeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmerene ili nepotvrđene podatke označite kao nepoznate.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET pahuljice', title: 'PET pahuljice: šta proveriti pre dogovora', updatedAt: '2026-12-17', description: 'Kontrolna lista za nabavku PET pahuljica u Srbiji: poreklo, specifikacija, uzorak, pakovanje i isporuka.', intro: 'Naziv „PET pahuljice” opisuje oblik materijala, ali ne i celokupan kvalitet pojedinačne serije. Za koristan razgovor o kupovini ili prodaji potrebni su podaci pomoću kojih obe strane mogu proceniti da li materijal odgovara planiranoj primeni.', takeaway: 'Dostavite podatke za konkretnu seriju. Neizmerene ili nepotvrđene podatke označite kao nepoznate.',
         sections: [
           { title: 'Počnite od porekla i boje', text: 'Navedite od čega pahuljice potiču i razlikujte prozirni, svetloplavi, obojeni i mešani materijal. Boja i drugi delovi ambalaže utiču na reciklažu; fotografija ne potvrđuje sastav. Ako se poreklo ili mešavina boja menjaju između serija, navedite to već u prvom upitu.' },
           { title: 'Opišite obradu i priložite merenja', text: 'Navedite da li je materijal pran, kako je obrađen i koje analize postoje. Za vlagu, veličinu pahuljica, sitne čestice ili nečistoće dodajte jedinice, metodu i datum merenja. Rezultat jedne serije nije garancija za buduće isporuke. Prihvatljive granice uskladite sa kupcem za predviđenu primenu.' },
-          { title: 'Povežite uzorak sa isporukom', text: 'Zabeležite oznaku serije, neto količinu, lokaciju i pakovanje. Dodajte fotografije izbliza i zatvorenih vreća ili big bagova. Pre otpreme dogovorite reprezentativan uzorak, preuzimanje i proveru kvaliteta. Izgled ne dokazuje pogodnost za kontakt sa hranom; potrebni su odgovarajući dokazi za planiranu upotrebu.' },
+          { title: 'Povežite uzorak sa isporukom', text: 'Zabeležite oznaku serije, neto količinu, lokaciju i pakovanje. Dodajte fotografije izbliza i zatvorenih vreća ili big bagova. Pre otpreme dogovorite reprezentativan uzorak, preuzimanje i proveru kvaliteta. Izgled ne dokazuje pogodnost za kontakt sa hranom; potrebni su odgovarajući dokazi za planiranu upotrebu.', points: ['Pre zahteva za ponudu: navedite primenu, tražene granice i neto tone po isporuci.', 'Pre narudžbine: uskladite oznaku serije na uzorku, tehničkom listu i ponudi.', 'Za isporuku u Srbiju: potvrdite adresu, pakovanje, uslove istovara i dokumenta koja ćete primiti.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Mlevene predforme', title: 'Mlevene predforme i PET pahuljice: zašto je poreklo važno', description: 'Kako u ponudi razlikovati mlevene predforme, PET pahuljice i cele predforme i opisati pojedinačnu seriju.', intro: 'Slična veličina čestica ne znači jednak materijal. U poslovnom dogovoru korisno je razlikovati poreklo, oblik i stvarno stanje serije umesto da se sve obuhvati opštim nazivom „reciklirani PET”.', takeaway: 'Prvo opišite od čega je materijal nastao, zatim obradu, boju i dostupnu dokumentaciju.',
         sections: [
@@ -198,14 +198,14 @@ const copy: Record<string, BlogCopy> = {
   },
   sk: {
     nav: 'Blog', eyebrow: 'Poznanie materiálov', title: 'Rozumejte PET. Dohodnite sa presnejšie.', description: 'Praktické návody na nákup, predaj a špecifikáciu PET vločiek, drte z predliskov a predliskov.',
-    all: 'Všetky články', read: 'Prečítať článok', back: 'Späť na blog', contents: 'V tomto článku', related: 'Súvisiace články', takeaway: 'Pred dohodou', minute: 'min čítania', published: 'Zverejnené', sources: 'Odborné zdroje', sourceNote: 'EPBP: pokyny na navrhovanie recyklovateľných PET obalov.',
+    all: 'Všetky články', read: 'Prečítať článok', back: 'Späť na blog', contents: 'V tomto článku', related: 'Súvisiace články', takeaway: 'Pred dohodou', minute: 'min čítania', published: 'Zverejnené', updated: 'Aktualizované', sources: 'Odborné zdroje', sourceNote: 'EPBP: pokyny na navrhovanie recyklovateľných PET obalov.',
     ctaTitle: 'Porozprávajme sa o vašom materiáli.', ctaText: 'Uveďte dostupné množstvo, pôvod a špecifikáciu. Ďalšie požiadavky dohodneme pre každú šaržu.', materialLink: 'Viac o materiáli',
     articles: [
-      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET vločky', title: 'PET vločky: čo overiť pred uzavretím dohody', description: 'Pôvod, farba, pranie, nečistoty a balenie: údaje na porovnanie ponúk PET vločiek.', intro: 'Označenie „PET vločky“ opisuje formu materiálu, nie úplnú kvalitu konkrétnej šarže. Na vecný rozhovor o nákupe alebo predaji treba údaje, podľa ktorých obe strany posúdia vhodnosť pre zamýšľané použitie.', takeaway: 'Poskytnite údaje pre konkrétnu šaržu. Nemerané alebo nepotvrdené informácie označte ako neznáme.',
+      { id: 'pet-flakes-quality', material: 'pet-flakes', category: 'PET vločky', title: 'PET vločky: čo overiť pred uzavretím dohody', updatedAt: '2026-12-17', description: 'Kontrolný zoznam pre nákup recyklovaných PET vločiek: údaje o šarži, vzorkovanie a kontrola dodávky.', intro: 'Označenie „PET vločky“ opisuje formu materiálu, nie úplnú kvalitu konkrétnej šarže. Na vecný rozhovor o nákupe alebo predaji treba údaje, podľa ktorých obe strany posúdia vhodnosť pre zamýšľané použitie.', takeaway: 'Poskytnite údaje pre konkrétnu šaržu. Nemerané alebo nepotvrdené informácie označte ako neznáme.',
         sections: [
           { title: 'Začnite pôvodom a farbou', text: 'Uveďte, z čoho vločky pochádzajú, a rozlišujte číry, svetlomodrý, farebný a zmiešaný materiál. Farba a ďalšie súčasti obalu ovplyvňujú recykláciu; fotografia sama nepotvrdzuje zloženie. Ak sa pôvod alebo farebná zmes medzi šaržami menia, upozornite na to už v prvom dopyte.' },
           { title: 'Opíšte spracovanie a priložte merania', text: 'Uveďte, či je materiál praný, ako bol spracovaný a ktoré analýzy sú dostupné. Pri vlhkosti, veľkosti vločiek, jemných časticiach alebo nečistotách pridajte jednotky, metódu a dátum merania. Výsledok jednej šarže nie je zárukou budúcich dodávok. Prijateľné limity dohodnite s kupujúcim pre konkrétne použitie.' },
-          { title: 'Prepojte vzorku s dodávkou', text: 'Zaznamenajte označenie šarže, čisté množstvo, miesto a balenie. Priložte detailné fotografie aj snímky uzavretých vriec alebo big bagov. Pred expedíciou dohodnite reprezentatívnu vzorku, odber a kontrolu kvality. Vzhľad nepreukazuje vhodnosť na styk s potravinami; pre zamýšľané použitie potrebujete zodpovedajúce doklady.' },
+          { title: 'Prepojte vzorku s dodávkou', text: 'Zaznamenajte označenie šarže, čisté množstvo, miesto a balenie. Priložte detailné fotografie aj snímky uzavretých vriec alebo big bagov. Pred expedíciou dohodnite reprezentatívnu vzorku, odber a kontrolu kvality. Vzhľad nepreukazuje vhodnosť na styk s potravinami; pre zamýšľané použitie potrebujete zodpovedajúce doklady.', points: ['Pri príjme porovnajte označenie šarže na obale s objednávkou a protokolom o skúške.', 'Overte stav obalov a čistú hmotnosť. Rozdiely zdokumentujte pred spracovaním.', 'Ak sa výsledok odchyľuje od dohodnutej hranice, oddeľte šaržu a použite dohodnutý postup opakovanej skúšky.'] },
         ] },
       { id: 'preform-regrind', material: 'preform-regrind', category: 'Drť z predliskov', title: 'Drť z predliskov a PET vločky: prečo záleží na pôvode', description: 'Ako v ponuke odlíšiť drť z predliskov, PET vločky a celé predlisky a opísať konkrétnu šaržu.', intro: 'Podobná veľkosť častíc neznamená rovnocenný materiál. Pri obchodnej dohode rozlišujte pôvod, fyzickú formu a skutočný stav šarže namiesto spoločného označenia „recyklovaný PET“.', takeaway: 'Najskôr opíšte vstupný materiál, potom spracovanie, farbu a dostupné doklady.',
         sections: [
@@ -265,13 +265,15 @@ export function getBlogCopy(language: string): BlogCopy {
 
   const blog = regionalBlogCopy(key, copy[Object.hasOwn(copy, base) ? base : 'en']);
   const guideCopy = getTradeGuideCopy(key);
-  const guides = TRADE_GUIDE_IDS.map(id => ({
-    ...guideCopy[id],
-    ...guideSettings[id],
-    id,
-    category: blog.articles.find(article => article.material === guideSettings[id].material)!.category,
-    publishedAt: TRADE_GUIDE_PUBLICATION_DATE,
-  }));
+  const guides = TRADE_GUIDE_IDS.map(id => {
+    const guide = { ...guideSettings[id], ...guideCopy[id] };
+    return {
+      ...guide,
+      id,
+      category: blog.articles.find(article => article.material === guide.material)!.category,
+      publishedAt: TRADE_GUIDE_PUBLICATION_DATE,
+    };
+  });
   const result = { ...blog, articles: [...blog.articles, ...guides] };
   localizedCopy.set(key, result);
   return result;

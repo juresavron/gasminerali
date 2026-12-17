@@ -1,7 +1,7 @@
 import type { Article } from './types';
 import type { TradeGuideId } from './routes';
 
-type GuideCopy = Pick<Article, 'title' | 'description' | 'intro' | 'sections' | 'takeaway'>;
+type GuideCopy = Pick<Article, 'title' | 'description' | 'intro' | 'sections' | 'takeaway'> & Partial<Pick<Article, 'material' | 'updatedAt'>>;
 type GuideSet = Record<TradeGuideId, GuideCopy>;
 
 const guides: Record<string, GuideSet> = {
@@ -113,11 +113,13 @@ const guides: Record<string, GuideSet> = {
   'de-at': {
     'recycled-pet-price': {
       title: 'Recycling-PET in Österreich: Preise je Tonne richtig vergleichen',
+      updatedAt: '2026-12-17',
+      material: 'pet-flakes',
       description: 'So vergleichen österreichische Verarbeiter Angebote für PET-Flakes und Preform-Mahlgut bis zur Warenannahme.',
       intro: 'Der Tonnenpreis für eine Partie PET sagt wenig über die Gesamtkosten an Ihrem Werkstor aus. Für einen Vergleich brauchen Sie dieselbe Materialbasis, die Nettomenge und den konkreten Lieferort in Österreich.',
       sections: [
         { title: 'Die gleiche Qualität anfragen', text: 'Beschreiben Sie Anwendung, Farbe und Aufbereitung. Lassen Sie sich die Grenzwerte nennen, die für Ihren Prozess zählen. Fragen Sie bei Angaben zu Feuchte oder Fremdstoffen, ob ein Prüfbericht zur angebotenen Partie vorliegt.' },
-        { title: 'Angebote bis zum selben Ort rechnen', text: 'Bei FCA und DAP geben Sie den benannten Ort jeweils vollständig an. Rechnen Sie separat verrechnete Fracht, Verpackung und allfällige Umschlagkosten hinzu. Teilen Sie den Gesamtbetrag durch die Nettotonnen PET und prüfen Sie, wer die Entladung am österreichischen Werk organisiert.' },
+        { title: 'Angebote bis zum selben Ort rechnen', text: 'Bei FCA und DAP geben Sie den benannten Ort jeweils vollständig an. Rechnen Sie separat verrechnete Fracht, Verpackung und allfällige Umschlagkosten hinzu. Teilen Sie den Gesamtbetrag durch die Nettotonnen PET und prüfen Sie, wer die Entladung am österreichischen Werk organisiert.', points: ['Rechenbeispiel mit fiktiven Preisen: 20 t zu 520 €/t plus 1.200 € Fracht und 200 € Verpackung ergeben 11.800 € oder 590 €/t geliefert.', 'Ein vergleichbares DAP-Angebot zu 585 €/t ohne weitere Kosten liegt im Beispiel 5 €/t niedriger. Prüfen Sie vor der Entscheidung, ob Materialqualität, Entladung und Lieferfenster übereinstimmen.'] },
         { title: 'Verlade- und Lieferfenster abgleichen', text: 'Fragen Sie, wann welche Menge bereitsteht und bis wann das Preisangebot gilt. Ein enger Annahmetermin oder Sondervorgaben für Big Bags gehören in die Anfrage. Wenn Sie laufenden Bedarf haben, nennen Sie Abrufmenge und Rhythmus getrennt.' },
       ],
       takeaway: 'Für eine Offerte an Ihren österreichischen Standort nennen Sie Postleitzahl, Anwendung, Nettobedarfsmenge und Lieferfenster.',
