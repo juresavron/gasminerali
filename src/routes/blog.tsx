@@ -7,8 +7,7 @@ export const Route = createFileRoute('/blog')({
   head: ({ match }) => {
     const { market, requestUrl } = match.context;
     const blog = getBlogCopy(market.locale);
-    const title = ['cs', 'de', 'hr', 'hu', 'it', 'sl'].includes(market.language) ? blog.title : blog.nav;
-    return buildSeo({ market, url: requestUrl, path: '/blog', title: `${title} · Gas Minerali`, description: blog.description });
+    return buildSeo({ market, url: requestUrl, path: '/blog', title: `${blog.title} · Gas Minerali`, description: blog.description });
   },
   component: () => {
     const { market, requestUrl } = Route.useRouteContext();

@@ -166,7 +166,7 @@ const copy: Record<string, BlogCopy> = {
     ],
   },
   sr: {
-    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Upoznajte PET. Dogovarajte jasnije.', description: 'Praktični vodiči za nabavku, prodaju i specifikaciju PET pahuljica, mlevenih predformi i predformi.',
+    nav: 'Blog', eyebrow: 'Poznavanje materijala', title: 'Vodiči za PET pahuljice, mlevene i cele predforme', description: 'Vodiči za nabavku PET pahuljica i mlevenih predformi, uzorkovanje serije i prodaju celih PET predformi.',
     all: 'Svi članci', read: 'Pročitajte članak', back: 'Nazad na blog', contents: 'U ovom članku', related: 'Povezani članci', takeaway: 'Pre dogovora', minute: 'min čitanja', published: 'Objavljeno', updated: 'Ažurirano', sources: 'Stručni izvori', sourceNote: 'EPBP: smernice za oblikovanje PET ambalaže za reciklažu.',
     ctaTitle: 'Razgovarajmo o vašem materijalu.', ctaText: 'Pošaljite raspoloživu količinu, poreklo i specifikaciju. Ostale uslove usklađujemo za svaku seriju.', materialLink: 'Više o materijalu',
     articles: [
@@ -225,7 +225,7 @@ const copy: Record<string, BlogCopy> = {
     ],
   },
   sk: {
-    nav: 'Blog', eyebrow: 'Poznanie materiálov', title: 'Rozumejte PET. Dohodnite sa presnejšie.', description: 'Praktické návody na nákup, predaj a špecifikáciu PET vločiek, drte z predliskov a predliskov.',
+    nav: 'Blog', eyebrow: 'Poznanie materiálov', title: 'Sprievodca PET vločkami, drťou a predliskami', description: 'Návody na nákup PET vločiek a drte, odber vzorky konkrétnej šarže a predaj celých PET predliskov.',
     all: 'Všetky články', read: 'Prečítať článok', back: 'Späť na blog', contents: 'V tomto článku', related: 'Súvisiace články', takeaway: 'Pred dohodou', minute: 'min čítania', published: 'Zverejnené', updated: 'Aktualizované', sources: 'Odborné zdroje', sourceNote: 'EPBP: pokyny na navrhovanie recyklovateľných PET obalov.',
     ctaTitle: 'Porozprávajme sa o vašom materiáli.', ctaText: 'Uveďte dostupné množstvo, pôvod a špecifikáciu. Ďalšie požiadavky dohodneme pre každú šaržu.', materialLink: 'Viac o materiáli',
     articles: [
@@ -289,7 +289,7 @@ const copy: Record<string, BlogCopy> = {
 
 const guideSettings = {
   'recycled-pet-price': { material: 'preform-regrind', inquiryRole: 'buy' },
-  'pet-lot-sampling': { material: 'pet-flakes', inquiryRole: 'buy' },
+  'pet-lot-sampling': { material: 'pet-flakes', inquiryRole: 'buy', updatedAt: '2026-12-17' },
   'pet-shipment-checklist': { material: 'pet-preforms', inquiryRole: 'sell' },
 } as const;
 

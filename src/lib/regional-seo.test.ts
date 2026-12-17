@@ -61,7 +61,8 @@ describe('German and Austrian regional pages', () => {
         expect(schema.headline).toBe(article.title);
         expect(schema.inLanguage).toBe(locale);
         expect(schema.datePublished).toBe(article.inquiryRole ? TRADE_GUIDE_REVISION : PUBLISHED_DATE);
-        const buyerRevision = (id === 'at' && article.id === 'recycled-pet-price')
+        const buyerRevision = article.id === 'pet-lot-sampling'
+          || (id === 'at' && article.id === 'recycled-pet-price')
           || (id === 'de' && article.id === 'preform-regrind');
         expect(schema.dateModified).toBe(buyerRevision ? '2026-12-17' : article.inquiryRole ? undefined : REGIONAL_CONTENT_REVISION);
         expect(schema.url).toContain(`https://${domains[id]}/blog/`);
@@ -100,7 +101,7 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.hash).toBe('');
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
-      const revisedRoutes = ['/blog', `/materials/${market.id === 'de' ? 'preform-regrind' : 'pet-flakes'}`];
+      const revisedRoutes = ['/blog', '/blog/pet-lot-sampling', `/materials/${market.id === 'de' ? 'preform-regrind' : 'pet-flakes'}`];
       if (['si', 'hr', 'it', 'cz', 'hu'].includes(market.id)) revisedRoutes.push('/buy-pet', '/sell-pet');
       if (['hr', 'it', 'cz'].includes(market.id)) revisedRoutes.push('/materials/pet-preforms');
       if (market.id === 'hu') revisedRoutes.push('/materials/preform-regrind');
