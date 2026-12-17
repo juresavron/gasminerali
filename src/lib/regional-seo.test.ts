@@ -76,7 +76,7 @@ describe('German and Austrian regional pages', () => {
       expect(getBlogCopy(locale)).toBe(getBlogCopy(language));
       expect(getPetGuide(locale)).toBe(getPetGuide(language));
       const preforms = renderToStaticMarkup(createElement(RegionalMaterialGuide, { locale, slug: 'pet-preforms', href: identityPath }));
-      if (locale === 'hr-HR') expect(preforms).toContain('href="/sell-pet"');
+      if (['hr-HR', 'it-IT', 'cs-CZ'].includes(locale)) expect(preforms).toContain('href="/sell-pet"');
       else expect(preforms).toBe('');
     }
   });
@@ -100,18 +100,14 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.hash).toBe('');
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
-      const buyerPage = ['at', 'rs', 'sk', 'si', 'hr'].includes(market.id) ? 'pet-flakes' : market.id === 'de' ? 'preform-regrind' : null;
-      expect(xml).toContain(`<loc>https://${market.domain}/blog</loc>\n    <lastmod>${buyerPage ? '2026-12-17' : TRADE_GUIDE_REVISION}</lastmod>`);
-      if (buyerPage) {
-        const path = localizedPath(market, `/materials/${buyerPage}`);
-        expect(xml).toContain(`<loc>https://${market.domain}${path}</loc>\n    <lastmod>2026-12-17</lastmod>`);
+      const revisedRoutes = ['/blog', `/materials/${market.id === 'de' ? 'preform-regrind' : 'pet-flakes'}`];
+      if (['si', 'hr', 'it', 'cz', 'hu'].includes(market.id)) revisedRoutes.push('/buy-pet', '/sell-pet');
+      if (['hr', 'it', 'cz'].includes(market.id)) revisedRoutes.push('/materials/pet-preforms');
+      if (market.id === 'hu') revisedRoutes.push('/materials/preform-regrind');
+      for (const route of revisedRoutes) {
+        expect(xml).toContain(`<loc>https://${market.domain}${localizedPath(market, route)}</loc>\n    <lastmod>2026-12-17</lastmod>`);
       }
-      if (market.id === 'si' || market.id === 'hr') {
-        for (const route of ['/buy-pet', '/sell-pet'] as const) {
-          expect(xml).toContain(`<loc>https://${market.domain}${localizedPath(market, route)}</loc>\n    <lastmod>2026-12-17</lastmod>`);
-        }
-      }
-      const lastmodCount = ['de', 'at'].includes(market.id) ? 14 : market.id === 'hr' ? 13 : buyerPage ? 12 : 11;
+      const lastmodCount = ['de', 'at'].includes(market.id) ? 14 : ['hr', 'cz', 'hu'].includes(market.id) ? 13 : 12;
       expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(lastmodCount);
       locations.push(...urls);
     }

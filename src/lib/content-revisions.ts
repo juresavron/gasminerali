@@ -14,6 +14,9 @@ const revisedBuyerPaths: Record<string, readonly string[]> = {
   sk: ['/blog', '/materials/pet-flakes'],
   si: ['/blog', '/buy-pet', '/sell-pet', '/materials/pet-flakes'],
   hr: ['/blog', '/buy-pet', '/sell-pet', '/materials/pet-flakes', '/materials/pet-preforms'],
+  it: ['/blog', '/buy-pet', '/sell-pet', '/materials/pet-flakes', '/materials/pet-preforms'],
+  cz: ['/blog', '/buy-pet', '/sell-pet', '/materials/pet-flakes', '/materials/pet-preforms'],
+  hu: ['/blog', '/buy-pet', '/sell-pet', '/materials/pet-flakes', '/materials/preform-regrind'],
 };
 
 export function contentRevision(market: Market, path = '/'): string | undefined {
