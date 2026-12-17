@@ -1433,7 +1433,7 @@ const additional: Record<string, SiteCopy> = {
         "slug": "pet-flakes",
         "name": "PET vločky",
         "tag": "FLAKES",
-        "description": "PET vločky na ďalšie spracovanie.",
+        "description": "Recyklované PET vločky pre priemyselné spracovanie na Slovensku. Vyžiadajte si ponuku podľa šarže, požadovaného balenia a miesta dodania.",
         "properties": [
           "Farba a pôvod",
           "Vlhkosť a nečistoty",
@@ -1545,12 +1545,12 @@ const additional: Record<string, SiteCopy> = {
       "buyTitle": "Nákup PET plastu – vločky a drť | Gas Minerali",
       "buyDescription": "Nákup PET vločiek a drte z predliskov na priemyselné spracovanie. Pozrite si aktuálne ponuky a vyžiadajte si cenu, špecifikáciu a dopravu.",
       "materialTitles": {
-        "pet-flakes": "PET vločky – výkup a predaj",
+        "pet-flakes": "Recyklované PET vločky – predaj a výkup",
         "preform-regrind": "PET drvina z predliskov – výkup a predaj",
         "pet-preforms": "Výkup celých PET predliskov"
       },
       "materialDescriptions": {
-        "pet-flakes": "Výkup a predaj PET vločiek na ďalšie spracovanie. Pošlite ponuku alebo dopyt s množstvom, pôvodom a technickou špecifikáciou materiálu.",
+        "pet-flakes": "Predaj a výkup recyklovaných PET vločiek na Slovensku. Zadajte množstvo, špecifikáciu, balenie a PSČ dodania pre ponuku konkrétnej šarže.",
         "preform-regrind": "Výkup a predaj drti z PET predliskov. Ponúknite materiál alebo uveďte požadovanú špecifikáciu a množstvo na viazacie pásky či fólie.",
         "pet-preforms": "Predajte celé PET predlisky Gas Minerali. Vykupujeme od plniarní a výrobcov predliskov. Uveďte množstvo, farbu, pôvod, stav a miesto odberu."
       }
@@ -1626,7 +1626,7 @@ const additional: Record<string, SiteCopy> = {
         "slug": "pet-flakes",
         "name": "PET pahuljice",
         "tag": "FLAKES",
-        "description": "PET pahuljice za dalju preradu.",
+        "description": "Reciklirane PET pahuljice za industrijsku preradu u Srbiji. Zatražite ponudu za količinu, pakovanje i mesto isporuke koje su vam potrebne.",
         "properties": [
           "Boja i poreklo",
           "Vlaga i nečistoće",
@@ -1738,12 +1738,12 @@ const additional: Record<string, SiteCopy> = {
       "buyTitle": "Kupovina PET plastike – pahuljice i mlevene predforme | Gas Minerali",
       "buyDescription": "Kupovina PET pahuljica i mlevenih predformi za industrijsku preradu. Pogledajte aktuelne ponude i zatražite cenu, specifikaciju i isporuku.",
       "materialTitles": {
-        "pet-flakes": "PET pahuljice – otkup i prodaja",
+        "pet-flakes": "Reciklirane PET pahuljice – prodaja i otkup",
         "preform-regrind": "Mlevene PET predforme – otkup i prodaja",
         "pet-preforms": "Otkup celih PET predformi"
       },
       "materialDescriptions": {
-        "pet-flakes": "Otkup i prodaja PET pahuljica za dalju preradu. Pošaljite ponudu ili upit sa količinom, poreklom i tehničkom specifikacijom materijala.",
+        "pet-flakes": "Prodaja i otkup recikliranih PET pahuljica za industriju u Srbiji. Navedite neto količinu, traženu specifikaciju, pakovanje i mesto isporuke.",
         "preform-regrind": "Otkup i prodaja mlevenih PET predformi. Ponudite materijal ili navedite traženu specifikaciju i količinu za trake za vezivanje ili foliju.",
         "pet-preforms": "Otkup celih PET predformi od punionica i proizvođača. Prodajte nam PET predforme: navedite količinu, boju, poreklo, stanje i lokaciju."
       }

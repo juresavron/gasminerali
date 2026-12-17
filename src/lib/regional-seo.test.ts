@@ -59,7 +59,9 @@ describe('German and Austrian regional pages', () => {
         expect(schema.headline).toBe(article.title);
         expect(schema.inLanguage).toBe(locale);
         expect(schema.datePublished).toBe(article.inquiryRole ? TRADE_GUIDE_REVISION : PUBLISHED_DATE);
-        expect(schema.dateModified).toBe(article.inquiryRole ? undefined : REGIONAL_CONTENT_REVISION);
+        const buyerRevision = (id === 'at' && article.id === 'recycled-pet-price')
+          || (id === 'de' && article.id === 'preform-regrind');
+        expect(schema.dateModified).toBe(buyerRevision ? '2026-12-17' : article.inquiryRole ? undefined : REGIONAL_CONTENT_REVISION);
         expect(schema.url).toContain(`https://${domains[id]}/blog/`);
       }
     }
@@ -77,7 +79,7 @@ describe('German and Austrian regional pages', () => {
 
   it('keeps sitemap URLs on their canonical market and dates only revised content', async () => {
     vi.stubEnv('VITE_MARKET_DOMAINS', JSON.stringify(domains));
-    const { MARKETS, PUBLIC_ROUTES } = await import('../tenants');
+    const { MARKETS, PUBLIC_ROUTES, localizedPath } = await import('../tenants');
     const { sitemapXml } = await import('./seo');
     const locations: string[] = [];
     for (const market of MARKETS.filter(item => item.domain)) {
@@ -94,8 +96,14 @@ describe('German and Austrian regional pages', () => {
         expect(parsed.hash).toBe('');
         expect(parsed.pathname).not.toMatch(/admin|api|privacy|unsubscribe|photo-credits/);
       }
-      expect(xml).toContain(`<loc>https://${market.domain}/blog</loc>\n    <lastmod>${TRADE_GUIDE_REVISION}</lastmod>`);
-      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(['de', 'at'].includes(market.id) ? 14 : 11);
+      const buyerPage = ['at', 'rs', 'sk'].includes(market.id) ? 'pet-flakes' : market.id === 'de' ? 'preform-regrind' : null;
+      expect(xml).toContain(`<loc>https://${market.domain}/blog</loc>\n    <lastmod>${buyerPage ? '2026-12-17' : TRADE_GUIDE_REVISION}</lastmod>`);
+      if (buyerPage) {
+        const path = localizedPath(market, `/materials/${buyerPage}`);
+        expect(xml).toContain(`<loc>https://${market.domain}${path}</loc>\n    <lastmod>2026-12-17</lastmod>`);
+      }
+      const lastmodCount = ['de', 'at'].includes(market.id) ? 14 : buyerPage ? 12 : 11;
+      expect(xml.match(/<lastmod>/g)?.length ?? 0).toBe(lastmodCount);
       locations.push(...urls);
     }
     expect(locations).toHaveLength(9 * PUBLIC_ROUTES.length);

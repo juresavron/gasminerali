@@ -7,10 +7,10 @@ export function regionalSiteCopy(locale: string, base: SiteCopy): SiteCopy {
   const country = germany ? 'Deutschland' : 'Österreich';
   const materialDescriptions: Record<MaterialSlug, string> = germany ? {
     'pet-flakes': 'PET-Flakes für Verarbeiter in Deutschland: Herkunft, Aufbereitung und Chargenqualität abstimmen. Bedarf oder Verkaufsangebot mit Menge und Standort senden.',
-    'preform-regrind': 'PET-Preform-Mahlgut für Folien, Platten und Umreifungsbänder in Deutschland. Spezifikation, Bemusterung und Lieferort für die konkrete Charge anfragen.',
+    'preform-regrind': 'PET-Mahlgut aus Preforms für Betriebe in Deutschland. Fragen Sie Chargenspezifikation, Muster und ein Angebot für Menge und Lieferort an.',
     'pet-preforms': 'PET-Preforms aus deutscher Abfüllung oder Vorformproduktion zum Ankauf anbieten. Ganze Preforms mit Fotos, Nettomenge und Abholort beschreiben.',
   } : {
-    'pet-flakes': 'PET-Flakes in Österreich kaufen oder anbieten: Farbe, Aufbereitung, Menge und Standort angeben. Qualität und Transport je Charge mit GAS Minerali abstimmen.',
+    'pet-flakes': 'Recycelte PET-Flakes für Österreich anfragen oder zur Abholung anbieten. Spezifikation, Nettomenge, Verpackung und Lieferort je Partie abstimmen.',
     'preform-regrind': 'Preform-Mahlgut für österreichische Verarbeiter anfragen oder als Lieferant anbieten. Ausgangsmaterial, Korngröße und verfügbare Unterlagen übermitteln.',
     'pet-preforms': 'Ganze PET-Preforms aus Österreich verkaufen. GAS Minerali prüft Angebote von Abfüllern und Herstellern anhand von Zustand, Menge, Verpackung und Standort.',
   };
@@ -69,10 +69,10 @@ export function regionalSiteCopy(locale: string, base: SiteCopy): SiteCopy {
         : 'PET-Flakes und Preform-Mahlgut für Österreich anfragen. Anwendung, Prüfwerte, Menge und Lieferfenster nennen; Qualität und Bedingungen je Charge vereinbaren.',
       materialTitles: germany ? {
         'pet-flakes': 'PET-Flakes für Verarbeiter in Deutschland',
-        'preform-regrind': 'PET-Preform-Mahlgut für Deutschland',
+        'preform-regrind': 'PET-Mahlgut aus Preforms für Deutschland',
         'pet-preforms': 'Ankauf ganzer PET-Preforms in Deutschland',
       } : {
-        'pet-flakes': 'PET-Flakes in Österreich kaufen oder anbieten',
+        'pet-flakes': 'Recycelte PET-Flakes in Österreich kaufen',
         'preform-regrind': 'PET-Preform-Mahlgut für Österreich',
         'pet-preforms': 'Ankauf ganzer PET-Preforms in Österreich',
       },
